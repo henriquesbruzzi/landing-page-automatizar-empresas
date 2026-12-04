@@ -13,6 +13,7 @@ import ContactPage from './components/ContactPage';
 import FAQPage from './components/FAQPage';
 import CookieBanner from './components/CookieBanner';
 import BotaoContactoFlutuante from './components/BotaoContactoFlutuante';
+import NexuFoodPage from './pages/NexuFoodPage';
 
 // Páginas que quase nenhum visitante abre vêm num ficheiro à parte, que só
 // descarrega quando alguém as pede. Até 21/09/2026 iam no ficheiro principal, e
@@ -118,6 +119,29 @@ function App() {
             <>
               <SEO lang="en" page="faq" />
               <FAQPage />
+            </>
+          }
+        />
+
+        {/* NexuFood, a app para restaurantes. No ficheiro principal, e não à
+            parte como a política de privacidade: vem já desenhada no HTML
+            (scripts/pre-renderizar.js), e o React tem de a ter à mão para a
+            aproveitar. */}
+        <Route
+          path="/nexufood"
+          element={
+            <>
+              <SEO lang="pt" page="nexufood" />
+              <NexuFoodPage />
+            </>
+          }
+        />
+        <Route
+          path="/us/nexufood"
+          element={
+            <>
+              <SEO lang="en" page="nexufood" />
+              <NexuFoodPage />
             </>
           }
         />

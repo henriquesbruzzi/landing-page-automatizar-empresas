@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useAncora } from '../hooks/useAncora';
 import Entrada from './Entrada';
 
 // Espera entre as quatro colunas, para entrarem em cadeia
@@ -40,6 +41,9 @@ function Footer() {
   const { lang, t } = useLanguage();
   const navigate = useNavigate();
   const f = t.footer;
+  // Na página da NexuFood, que usa este mesmo rodapé, as ligações às secções
+  // levam à página inicial
+  const ancora = useAncora();
   const redes = Object.keys(ICONES_REDES).filter((rede) => REDES[rede]);
 
   return (
@@ -55,7 +59,7 @@ function Footer() {
 
           {/* Coluna 1 — Brand */}
           <Entrada className="lg:col-span-1">
-            <a href="#home" className="font-orbitron text-azul-medio text-2xl font-bold tracking-[0.2em] hover:text-azul-profundo transition-colors duration-300 block mb-4">
+            <a href={ancora('#home')} className="font-orbitron text-azul-medio text-2xl font-bold tracking-[0.2em] hover:text-azul-profundo transition-colors duration-300 block mb-4">
               {f.brand.name}
             </a>
             <p className="text-texto text-sm leading-relaxed mb-6">
@@ -98,7 +102,7 @@ function Footer() {
               {f.links.items.map((link, index) => (
                 <li key={index}>
                   <a
-                    href={link.href}
+                    href={ancora(link.href)}
                     className="text-texto text-sm hover:text-azul-medio transition-colors duration-300 flex items-center gap-2 group"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-azul-claro group-hover:bg-azul-medio transition-colors duration-300"></span>
@@ -136,7 +140,7 @@ function Footer() {
               {t.exemplos.blocos.map((bloco) => (
                 <li key={bloco.id}>
                   <a
-                    href={`#${bloco.id}`}
+                    href={ancora(`#${bloco.id}`)}
                     className="text-texto text-sm hover:text-azul-medio transition-colors duration-300 flex items-center gap-2 group"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-azul-claro group-hover:bg-azul-medio transition-colors duration-300"></span>

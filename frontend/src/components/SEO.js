@@ -8,7 +8,7 @@ import { semDestaques } from '../utils/destaques';
  *
  * Props:
  *  - lang: 'pt' | 'en'
- *  - page: 'home' | 'contact' | 'faq' | 'privacy'
+ *  - page: 'home' | 'contact' | 'faq' | 'privacy' | 'nexufood'
  *    (o 'about' saiu a 02/10/2026, com a página do Sobre: o /sobre leva agora
  *    à secção da página inicial, que usa o SEO da 'home')
  *
@@ -77,6 +77,15 @@ const seoData = {
       alternate: `${BASE_URL}/us/privacy`,
       ogLocale: 'pt_PT',
     },
+    // A app para restaurantes. Só o que a página diz: os cinco pontos e o preço.
+    nexufood: {
+      title: 'NexuFood, a app para restaurantes da Nexugal',
+      description:
+        'Traga os clientes até ao seu restaurante. E faça-os voltar. Menu digital com vídeos dos pratos, pedidos direto para a cozinha e reservas online. A partir de 19,95 €/mês.',
+      canonical: `${BASE_URL}/nexufood`,
+      alternate: `${BASE_URL}/us/nexufood`,
+      ogLocale: 'pt_PT',
+    },
   },
   en: {
     home: {
@@ -110,6 +119,14 @@ const seoData = {
       alternate: `${BASE_URL}/privacidade`,
       ogLocale: 'en_US',
     },
+    nexufood: {
+      title: 'NexuFood, the restaurant app by Nexugal',
+      description:
+        'Bring customers to your restaurant. And keep them coming back. Digital menu with videos of the dishes, orders straight to the kitchen and online reservations. From €19.95/month.',
+      canonical: `${BASE_URL}/us/nexufood`,
+      alternate: `${BASE_URL}/nexufood`,
+      ogLocale: 'en_US',
+    },
   },
 };
 
@@ -130,6 +147,15 @@ const ALT_IMAGEM = {
 // public/index.html.
 const IMAGEM = `${BASE_URL}/images/nexugal-partilha-5.jpg`;
 
+// A página da NexuFood tem a sua imagem de partilha, com o logótipo dela. O
+// mesmo formato da outra (JPEG de 2400 por 1260), porque o tipo e as medidas
+// estão escritos uma vez só, no public/index.html, para todas as páginas.
+const IMAGEM_NEXUFOOD = `${BASE_URL}/images/nexufood-partilha-1.jpg`;
+const ALT_IMAGEM_NEXUFOOD = {
+  pt: 'Logótipo da NexuFood.',
+  en: 'NexuFood logo.',
+};
+
 /**
  * O que o cabeçalho de uma página diz: título, descrição, endereços, língua e
  * imagem de partilha. Usado pelo efeito do SEO, no browser, e pelo
@@ -138,6 +164,7 @@ const IMAGEM = `${BASE_URL}/images/nexugal-partilha-5.jpg`;
 export function cabecalhoDaPagina(lang = 'pt', page = 'home') {
   const l = seoData[lang] ? lang : 'pt';
   const data = seoData[l][page] || seoData[l].home;
+  const nexufood = data === seoData[l].nexufood;
   return {
     titulo: data.title,
     descricao: data.description,
@@ -146,8 +173,8 @@ export function cabecalhoDaPagina(lang = 'pt', page = 'home') {
     htmlLang: l === 'pt' ? 'pt-PT' : 'en-US',
     ogLocale: data.ogLocale,
     ogLocaleAlternativo: l === 'pt' ? 'en_US' : 'pt_PT',
-    imagem: IMAGEM,
-    altImagem: ALT_IMAGEM[l],
+    imagem: nexufood ? IMAGEM_NEXUFOOD : IMAGEM,
+    altImagem: nexufood ? ALT_IMAGEM_NEXUFOOD[l] : ALT_IMAGEM[l],
   };
 }
 
@@ -277,6 +304,15 @@ function getBreadcrumbs(lang, page) {
       position: 2,
       name: lang === 'pt' ? 'Privacidade' : 'Privacy',
       item: lang === 'pt' ? `${BASE_URL}/privacidade` : `${BASE_URL}/us/privacy`,
+    });
+  }
+
+  if (page === 'nexufood') {
+    items.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: 'NexuFood',
+      item: lang === 'pt' ? `${BASE_URL}/nexufood` : `${BASE_URL}/us/nexufood`,
     });
   }
 

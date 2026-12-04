@@ -1,10 +1,11 @@
 import React, { useRef, useState } from 'react';
 import { useAntesDePintar } from '../utils/antesDePintar';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import VisualExemplo from './VisuaisExemplos';
 import VideoNexugal from './VideoNexugal';
+import { BOTAO_NEXUFOOD, CAPA_PRATO, Novo, Telemovel, enderecoNexuFood } from './NexuFood';
 
 /**
  * Secção de exemplos.
@@ -132,6 +133,49 @@ function Bloco({ bloco, par }) {
 
           <div className={desenhoAEsquerda ? 'lg:order-1' : ''}>
             <VisualExemplo visual={bloco.visual} arte={bloco.arte} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * A entrada para a página da NexuFood, a app para restaurantes: o último
+ * bloco da secção. Tem a forma dos outros (texto de um lado, desenho do
+ * outro), mas o desenho é o telemóvel com o menu, e o botão leva à página.
+ */
+function BlocoNexuFood({ dados, destino }) {
+  return (
+    <div className="bg-white">
+      <div className="mx-auto w-full max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
+          <div>
+            <span className="mb-3 flex items-center gap-2.5 font-display text-xs font-semibold uppercase tracking-[0.22em] text-nf-escuro">
+              {dados.rotulo}
+              <Novo>{dados.novo}</Novo>
+            </span>
+            <h3 className="font-display text-2xl font-bold leading-snug tracking-[0.02em] text-azul-profundo md:text-3xl">
+              {dados.titulo}
+            </h3>
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-texto md:text-base">{dados.texto}</p>
+            <Link to={destino} className={`mt-8 ${BOTAO_NEXUFOOD}`}>
+              {dados.botao}
+            </Link>
+          </div>
+
+          <div className="flex justify-center">
+            <Telemovel className="[--w:210px]">
+              <img
+                src={CAPA_PRATO}
+                alt={dados.imagem}
+                width="600"
+                height="1298"
+                loading="lazy"
+                decoding="async"
+                className="block h-full w-full object-cover"
+              />
+            </Telemovel>
           </div>
         </div>
       </div>
@@ -272,6 +316,17 @@ function Exemplos() {
                 </button>
               </li>
             ))}
+            {/* A última etiqueta não salta para um bloco: leva à página da
+                NexuFood, a app para restaurantes. */}
+            <li>
+              <Link
+                to={enderecoNexuFood(lang)}
+                className="inline-flex items-center gap-2 rounded-full border border-nf-vermelho bg-white px-4 py-2 text-xs font-medium text-nf-escuro transition-colors duration-300 hover:border-nf-escuro hover:text-nf-preto sm:text-sm"
+              >
+                {e.nexufood.indice}
+                <Novo>{e.nexufood.novo}</Novo>
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>
@@ -281,6 +336,7 @@ function Exemplos() {
         {e.blocos.map((bloco, i) => (
           <Bloco key={bloco.id} bloco={bloco} par={i % 2 === 1} />
         ))}
+        <BlocoNexuFood dados={e.nexufood} destino={enderecoNexuFood(lang)} />
       </div>
 
       {/* ---------------- convite a fechar ---------------- */}

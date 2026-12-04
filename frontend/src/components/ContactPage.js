@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import Dropdown from './Dropdown';
 
@@ -14,6 +14,14 @@ const FOLHA_CONTACTOS_URL = 'https://script.google.com/macros/s/AKfycbw5kGZvVElJ
 // desiste e mostra o aviso com o email. O contacto pode ter ficado gravado na
 // mesma, e nesse caso chega repetido, o que é melhor do que perdê-lo.
 const LIMITE_ESPERA_MS = 40000;
+
+// Quem chega pelo "Falar connosco" da página da NexuFood traz ?assunto=nexufood
+// no endereço. O formulário não mostra campo de assunto (decisão do Rui,
+// 04/12/2026): o contacto segue com a marca no início da mensagem, que é o que
+// a folha grava e o email de aviso mostra. Fica na mensagem, e não num campo
+// novo, porque o script da folha só lê os campos que já conhece e mudá-lo
+// obriga a implantá-lo outra vez (CLAUDE.md, 7.36).
+const ASSUNTOS = { nexufood: 'NexuFood' };
 
 // O backend recusa um pedido inválido com um campo `detail`, que tanto pode ser
 // uma frase como a lista de erros do FastAPI: cada item traz o campo recusado
@@ -127,7 +135,9 @@ const contarDigitos = (valor) => String(valor).replace(/\D/g, '').length;
 function ContactPage() {
   const { lang, t } = useLanguage();
   const navigate = useNavigate();
+  const { search } = useLocation();
   const f = t.contact.form;
+  const assunto = ASSUNTOS[(new URLSearchParams(search).get('assunto') || '').toLowerCase()] || '';
 
   const [formData, setFormData] = useState({
     name: '',
@@ -266,7 +276,7 @@ function ContactPage() {
           telefone: formData.phone,
           empresa: formData.company,
           origem,
-          mensagem,
+          mensagem: assunto ? `[${assunto}] ${mensagem}`.trim() : mensagem,
           idioma: lang,
         }),
       });

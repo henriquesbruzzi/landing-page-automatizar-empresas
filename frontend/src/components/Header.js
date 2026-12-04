@@ -1,13 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { anunciarMenu } from '../utils/menuTelemovel';
+import { useAncora } from '../hooks/useAncora';
+import { Novo, enderecoNexuFood } from './NexuFood';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const { lang, t, toggleLanguage } = useLanguage();
   const navigate = useNavigate();
+  // Na página inicial, o HOME, o EXEMPLOS e o SOBRE descem até à secção. Na
+  // página da NexuFood, que usa este mesmo menu, levam à página inicial.
+  const ancora = useAncora();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -76,24 +81,38 @@ function Header() {
 
           {/* Desktop Navigation. Só a partir de 1024px (lg): abaixo disso
               o menu inteiro, a 15px, não cabe ao lado do logótipo (pede
-              cerca de 975px em português) e passa ao menu de telemóvel. */}
-          <nav className="hidden lg:flex items-center gap-10" aria-label="Navegação principal">
+              cerca de 975px em português) e passa ao menu de telemóvel.
+              Até 1279px os itens ficam a 32px uns dos outros, e não a 40:
+              com o item da NexuFood, a 1024px sobravam 29px entre o logótipo
+              e o HOME. */}
+          <nav className="hidden lg:flex items-center gap-8 xl:gap-10" aria-label="Navegação principal">
             <a
-              href="#home"
+              href={ancora('#home')}
               className="text-texto text-sm tracking-[0.15em] hover:text-azul-profundo transition-all duration-300 relative group"
             >
               {t.nav.home}
               <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-azul-medio group-hover:w-full transition-all duration-300"></span>
             </a>
             <a
-              href="#exemplos"
+              href={ancora('#exemplos')}
               className="text-texto text-sm tracking-[0.15em] hover:text-azul-profundo transition-all duration-300 relative group"
             >
               {t.nav.services}
               <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-azul-medio group-hover:w-full transition-all duration-300"></span>
             </a>
+            {/* A NexuFood, a app para restaurantes: página própria. A etiqueta
+                "Novo" está fora do fluxo, por cima do espaço entre itens, para
+                não gastar largura: aos 1024px o menu está no limite. */}
+            <Link
+              to={enderecoNexuFood(lang)}
+              className="text-nf-preto text-sm font-semibold tracking-[0.15em] transition-all duration-300 relative group"
+            >
+              {t.nav.nexufood}
+              <Novo className="absolute -top-[15px] -right-[26px]">{t.nav.novo}</Novo>
+              <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-nf-vermelho group-hover:w-full transition-all duration-300"></span>
+            </Link>
             <a
-              href="#sobre"
+              href={ancora('#sobre')}
               className="text-texto text-sm tracking-[0.15em] hover:text-azul-profundo transition-all duration-300 relative group"
             >
               {t.nav.about}
@@ -159,7 +178,10 @@ function Header() {
           telemóvel deitado) a lista não cabe com 40px entre itens: o HOME
           ficava cortado em cima e a bandeira em baixo. Aí a lista centra-se
           abaixo da faixa do logótipo (pt-20, a altura do cabeçalho) e os
-          itens ficam a 12px. */}
+          itens ficam a 6px (eram 12px até 04/12/2026, antes de entrar o
+          item da NexuFood). Entre 501 e 600px de altura (um telemóvel
+          pequeno ao alto, 320x568) ficam a 24px, pela mesma razão: com 40px
+          o HOME subia para trás do logótipo. */}
       <div
         className={`lg:hidden fixed inset-0 w-screen h-screen bg-white z-40 transition-all duration-300 flex flex-col justify-center items-center [@media(max-height:500px)]:pt-20 ${
           isMenuOpen
@@ -167,23 +189,31 @@ function Header() {
             : 'opacity-0 pointer-events-none'
         }`}
       >
-        <nav className="flex flex-col items-center justify-center gap-10 [@media(max-height:500px)]:gap-3">
+        <nav className="flex flex-col items-center justify-center gap-10 [@media_(min-height:501px)_and_(max-height:600px)]:gap-6 [@media(max-height:500px)]:gap-1.5">
           <a
-            href="#home"
+            href={ancora('#home')}
             onClick={() => setIsMenuOpen(false)}
             className="text-texto text-xl tracking-widest text-center sm:text-2xl sm:tracking-[0.2em] hover:text-azul-medio transition-all duration-300"
           >
             {t.nav.home}
           </a>
           <a
-            href="#exemplos"
+            href={ancora('#exemplos')}
             onClick={() => setIsMenuOpen(false)}
             className="text-texto text-xl tracking-widest text-center sm:text-2xl sm:tracking-[0.2em] hover:text-azul-medio transition-all duration-300"
           >
             {t.nav.services}
           </a>
+          <Link
+            to={enderecoNexuFood(lang)}
+            onClick={() => setIsMenuOpen(false)}
+            className="relative text-nf-preto text-xl font-semibold tracking-widest text-center sm:text-2xl sm:tracking-[0.2em] transition-all duration-300"
+          >
+            {t.nav.nexufood}
+            <Novo className="absolute left-full top-1/2 ml-2 -translate-y-1/2">{t.nav.novo}</Novo>
+          </Link>
           <a
-            href="#sobre"
+            href={ancora('#sobre')}
             onClick={() => setIsMenuOpen(false)}
             className="text-texto text-xl tracking-widest text-center sm:text-2xl sm:tracking-[0.2em] hover:text-azul-medio transition-all duration-300"
           >
@@ -214,7 +244,7 @@ function Header() {
               setIsMenuOpen(false);
               toggleLanguage();
             }}
-            className="w-10 h-10 rounded-full overflow-hidden border border-linha hover:border-azul-medio mt-4 transition-all duration-300"
+            className="w-10 h-10 rounded-full overflow-hidden border border-linha hover:border-azul-medio mt-4 [@media(max-height:500px)]:mt-1 [@media(max-height:500px)]:w-8 [@media(max-height:500px)]:h-8 transition-all duration-300"
             title={flagAlt}
           >
             <img

@@ -58,6 +58,24 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- NexuFood PT -->
+  <url>
+    <loc>https://www.nexugal.com/nexufood</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.nexugal.com/nexufood" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexugal.com/us/nexufood" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- NexuFood EN -->
+  <url>
+    <loc>https://www.nexugal.com/us/nexufood</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.nexugal.com/nexufood" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexugal.com/us/nexufood" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <!-- Privacidade PT -->
   <url>
     <loc>https://www.nexugal.com/privacidade</loc>
