@@ -40,15 +40,20 @@ está na secção 7.
     final), `BotaoContactoFlutuante`, `Footer`, `CookieBanner`
   - `ContactPage`, `FAQPage`, `Dropdown` (lista de escolha do formulário de
     contacto). O `About`, o "quem somos" da página do Sobre, saiu a 02/10 (7.18)
+  - `NexuFood` (as peças da NexuFood, a app para restaurantes: o logótipo, a
+    moldura do telemóvel, a etiqueta "Novo" e o botão vermelho; desde 04/12, 7.42)
   - `SEO` (título, descrição, canonical e JSON-LD de cada página), `Entrada`
     (invólucro que hoje não anima nada, ver 7.4)
 - `src/pages/`: `PrivacyPolicyPage`, `AdminLoginPage`, `AdminLeadsPage`.
   Desde 21/09 (no ramo `rui/velocidade`) a política de privacidade e as duas do
   admin vêm em ficheiros à parte, só quando são abertas (7.11). A `SobrePage`
-  saiu a 02/10 (7.18)
+  saiu a 02/10 (7.18). A `NexuFoodPage` (a página da NexuFood, desde 04/12,
+  7.42) vai no ficheiro principal, porque vem já desenhada no HTML
 - `src/hooks/`: `useTypewriter` (o título do hero a escrever-se),
   `usePrefersReducedMotion`, `useAncoraAoChegar` (quem chega com `/#sobre` cai
-  na secção, 7.18), `useRevealOnScroll` (sem uso, ver 7.4)
+  na secção, 7.18), `useAncora` (no menu e no rodapé, faz as ligações às
+  secções levarem à página inicial quando se está noutra página, 7.42),
+  `useRevealOnScroll` (sem uso, ver 7.4)
 - `src/utils/`: `avisoCookies.js` (liga o aviso de cookies ao botão flutuante),
   `menuTelemovel.js` (diz ao aviso de cookies que saia do ecrã enquanto o menu
   de telemóvel está aberto; desde 18/10, 7.30),
@@ -76,14 +81,17 @@ está na secção 7.
 - `tailwind.config.js`: cores e tipografia. As cores estão repetidas em
   `src/index.css` (ver 7.1)
 
-Rotas: `/`, `/contacto`, `/faq`, `/privacidade`; em inglês `/us`,
-`/us/contact`, `/us/faq`, `/us/privacy`; e `/admin/login`, `/admin/leads`.
+Rotas: `/`, `/contacto`, `/faq`, `/privacidade`, `/nexufood`; em inglês `/us`,
+`/us/contact`, `/us/faq`, `/us/privacy`, `/us/nexufood`; e `/admin/login`,
+`/admin/leads`. A `/nexufood` é a página da NexuFood, a app para restaurantes
+da Nexugal (desde 04/12, 7.42).
 O `/sobre` e o `/us/about` já não são páginas: desde 02/10 levam à secção
 `#sobre` da página inicial (7.18).
 
 **Desde 07/11 (7.32), `/`, `/us`, `/faq` e `/us/faq` chegam já desenhadas no
 HTML**, geradas no fim do `npm run build` por `frontend/scripts/pre-renderizar.js`.
 As outras rotas recebem o `build/app.html`, com o `#root` vazio, como antes.
+**Desde 04/12 (7.42), também a `/nexufood` e a `/us/nexufood`.**
 
 ### Backend (`backend/`)
 
@@ -456,6 +464,22 @@ comandos vão um por linha. Ver 7.5.
     www.nexugal.com e o nexugal.com nos `Aliases`). A publicação anterior era a
     `dpl_wHdkHDtHd7BbN5sSSGZMhvEwkgGD` (a do PR #31). Para voltar a ela, na
     pasta principal: `npx vercel rollback dpl_wHdkHDtHd7BbN5sSSGZMhvEwkgGD --yes`.
+  - **A 04/12/2026, à 01h44 (Lisboa), o Claude publicou o `main` com o PR #37**
+    (o merge `3b76555`: a página da NexuFood, 7.42), com `npx vercel --prod
+    --yes`. O Rui mandou construir e publicar nessa noite, sem pré-visualização
+    ("Constrói e publica já, que eu vou dormir"): deployment
+    `dpl_GbyGQyFnEu6P7SforBUCU5aj2YK5`, em
+    `https://nexusgal-laddingpage-ko127x4u2-nexugal.vercel.app`. O site serve o
+    `main.3f3f5621.js`. **Passou à primeira** (confirmado com `npx vercel
+    inspect`: `target production` e o www.nexugal.com e o nexugal.com nos
+    `Aliases`). As duas páginas novas chegam com o `#root` preenchido: o
+    `pre-renderizar` correu no build da Vercel.
+    A publicação anterior era a `dpl_6FS8dYwKf7x77236Mnzargo9awg6` (a do PR
+    #35, de 11/11, em `https://nexusgal-laddingpage-l8v335x6z-nexugal.vercel.app`).
+    Para voltar a ela, na pasta principal:
+    `npx vercel rollback dpl_6FS8dYwKf7x77236Mnzargo9awg6 --yes`. Isso tira do
+    site a página da NexuFood e tudo o resto do PR #37 de uma vez (o menu volta
+    a "EXEMPLOS DE SERVIÇOS"); depois, ler o ponto do rollback, logo abaixo.
   - **Voltar atrás (rollback): o que é preciso saber**, segundo a documentação da
     Vercel, lida a 06/10:
     - no plano Hobby só se pode voltar à publicação de produção imediatamente
@@ -1877,7 +1901,25 @@ Não apagar sem o Rui decidir.
   e aos 1024px sobram 42px entre o logótipo e o HOME. Um item novo, ou um texto
   mais comprido, parte-o outra vez sem erro nenhum à vista: refazer a conta e,
   se for preciso, subir o corte (`lg:` nos três sítios do `Header.js` e no
-  `matchMedia` que fecha o menu).
+  `matchMedia` que fecha o menu). **Desde 04/12 (7.42)**, com o item da
+  NexuFood e "EXEMPLOS" no lugar de "EXEMPLOS DE SERVIÇOS", pede 678px em
+  português, com os itens a 32px uns dos outros até 1279px (40px a partir daí),
+  e aos 1024px sobram 77px (88px em inglês).
+- **O menu e o rodapé já não vivem só na página inicial** (7.42): a página da
+  NexuFood usa os dois. Uma ligação nova a uma secção (`#qualquer-coisa`) passa
+  pelo `ancora()` do `useAncora`, como as outras; escrita à mão, na página da
+  NexuFood não leva a lado nenhum, sem erro à vista. E a bandeira só fica na
+  mesma página se a página estiver em `PARES`, no `LanguageContext.js`; senão
+  leva à página inicial da outra língua.
+- **A marca "[NexuFood]" dos contactos está na mensagem, não num campo** (7.42).
+  O script da folha só grava os campos que conhece. Um campo novo obriga a
+  mudar o script e a implantá-lo outra vez (7.36).
+- **Nos testes com o Playwright, não ler o corpo da resposta do script da
+  folha** (`response.text()` num `waitForResponse` ao `script.google.com`): a
+  resposta vem por um redirecionamento e a leitura nunca acaba. A ferramenta
+  ficou presa 30 minutos, duas vezes, a 04/12. Para saber o que o Google
+  respondeu, fazer o pedido dentro da página (`fetch` num `evaluate`) com um
+  limite de tempo, ou olhar para o que o formulário mostra.
 - **O `/sobre` e o `/us/about` são redirecionados em dois sítios** (7.19): no
   `vercel.json` da raiz, com um 308, que é o que vale no site publicado; e no
   `App.js`, que é o que vale no `npm start` (não lê o `vercel.json`) e apanha o
@@ -4740,4 +4782,147 @@ está na Hostinger.
 no Gerenciador, um "Processando" (fica) e um "Verificação obrigatória" (para
 apagar). Ao mudar alguma coisa no perfil, mudar também no site, e o contrário:
 horário, telefone e o que a empresa faz têm de bater certo nos dois.
+
+### 7.42 A página da NexuFood, a app para restaurantes (04/12/2026)
+
+Ramo `rui/nexufood`, PR #37, junto ao `main` no `3b76555` e **publicado a
+04/12, à 01h44** (secção 6). O Rui escolheu o desenho em imagens (três
+maquetas, no computador e no telemóvel, com dois logótipos) e mandou construir e
+publicar nessa noite, sem pré-visualização. As maquetas e os ficheiros de origem
+estão na pasta dele, `C:\Users\ruipe\Downloads\nexufood-site`.
+
+#### As regras do Rui para esta página (não reabrir sem ele)
+
+- **Não promete nada além dos cinco pontos e do preço**, e **não tem ligação
+  para a demo**.
+- **Nada de cookies nem rastreio novos**: o vídeo e as imagens vêm do próprio
+  site, e a página não tem o aviso de cookies (como a FAQ e o contacto).
+- O título é dele: "Traga os clientes até ao seu restaurante. E faça-os voltar."
+- **Desenho 2, "a montra", com o logótipo B** ("Food" a vermelho) em fundo branco.
+- **O formulário não tem campo de assunto.** O contacto chega marcado.
+- O menu de cima diz "EXEMPLOS", e não "EXEMPLOS DE SERVIÇOS", para caber tudo
+  nos portáteis pequenos.
+
+#### A página (`pages/NexuFoodPage.js`, `/nexufood` e `/us/nexufood`)
+
+- O menu e o rodapé são os da Nexugal. O corpo é branco, com vermelho e preto.
+- **Em cima:** o logótipo com "um produto Nexugal", o título, e a montra: o
+  telemóvel ao centro com o vídeo de um prato a correr, três pontos à esquerda
+  e dois à direita, cada um ligado ao telemóvel por um fio vermelho. Por baixo,
+  "A partir de 19,95 €/mês" e o botão "Falar connosco". Abaixo de 1024px o
+  telemóvel fica primeiro e os cinco pontos em lista.
+- **Faixa preta:** "Cada restaurante com o seu visual." e o menu nos quatro
+  estilos (Cartaz, Programa, Mosaico e Créditos), em quatro telemóveis (dois a
+  dois no telemóvel). Fecha com o logótipo, o preço e o botão outra vez.
+- **Os cinco pontos**, em `nexufood.pontos` no `translations.js`: menu digital e
+  dinâmico, com vídeos dos pratos; ligação à equipa do restaurante, com os
+  avisos na hora; pedidos, direto para a cozinha; reservas, online; contactar os
+  clientes, registo para descontos.
+- **O inglês foi escrito pelo Claude, e o Rui ficou de o rever.** As capturas da
+  app são as portuguesas nas duas línguas.
+- **Cores**, em `nf` no `tailwind.config.js`: vermelho `#D7261E` (5,0 para 1
+  sobre branco), `#B01D16` para texto pequeno, `#F0392E` sobre o preto (só em
+  letra grande), preto `#171212`. **Não é a cor de alerta** (7.3), que continua
+  só onde alguma coisa está mal.
+- **Logótipo** (`LogoNexuFood`, em `components/NexuFood.js`): o N da Nexugal
+  passado a vermelho (`images/nexufood/n-132.png`, feito do
+  `nexugal-n.png` original, que está no histórico do git) e o nome em Space
+  Grotesk, "Nexu" a preto e "Food" a vermelho; em fundo preto, branco e vermelho.
+
+#### O vídeo
+
+- `video/nexufood-prato.mp4`: o `Polvo-feed.mp4` do Rui reduzido a 540 × 1168
+  (era 780 × 1688), 15,75 s, sem faixa de som, 1,1 MB (eram 2 MB). O fim liga
+  com o princípio.
+- Corre sozinho, sem som e em repetição, sem controlos. **O HTML traz só a
+  capa** (`images/nexufood/prato-600.webp`, o primeiro quadro), e o vídeo só é
+  pedido depois de a página acabar de carregar. Fora do ecrã, para.
+- Fica pela capa quem pediu menos movimento ou poupança de dados no sistema, e
+  quem tem um telemóvel que não deixa os vídeos arrancar sozinhos.
+- É um `<video>` simples, não o `VideoNexugal.js` da secção de exemplos.
+
+#### As entradas na página inicial
+
+- **Menu de cima** (`Header.js`): "NEXUFOOD" a seguir a "EXEMPLOS", a preto e a
+  negrito, com a etiqueta vermelha "Novo" (EN "New"). No menu de telemóvel, o
+  mesmo. Com mais um item, a lista do menu de telemóvel ficou a 6px entre itens
+  em ecrãs até 500px de altura (eram 12px) e a 24px entre 501 e 600px.
+- **Etiqueta A** (`Exemplos.js`): "Restaurantes", com "Novo", no fim do índice.
+  Não salta para um bloco, leva à página.
+- **Bloco B:** o último da secção, com o título da página, "NexuFood, um produto
+  Nexugal.", o botão "Conhecer a NexuFood" e o telemóvel com a capa do vídeo.
+- Os textos estão em `exemplos.nexufood`, **fora de `exemplos.blocos`** de
+  propósito: os blocos são também a lista de serviços do rodapé e os saltos do
+  índice.
+
+#### O formulário
+
+Quem carrega em "Falar connosco" vai para `/contacto?assunto=nexufood` (EN
+`/us/contact?assunto=nexufood`). O `ContactPage.js` não mostra nada de novo, e
+envia a mensagem com **`[NexuFood]` no início**. É o que a folha grava na coluna
+"Mensagem" e o que o email de aviso mostra no corpo. **O assunto do email não
+muda** ("Novo contacto Nexugal: nome"): para o mudar era preciso mexer no script
+da folha e implantá-lo outra vez (7.36), e o Rui estava a dormir.
+
+#### O que o WhatsApp lê
+
+A `/nexufood` e a `/us/nexufood` vêm já desenhadas (`PAGINAS` no
+`pre-renderizar.js` e duas reescritas no `vercel.json`), com o seu título
+("NexuFood, a app para restaurantes da Nexugal", EN "NexuFood, the restaurant app
+by Nexugal"), a sua descrição e **a sua imagem de partilha**,
+`images/nexufood-partilha-1.jpg`: o N vermelho e o nome, em branco, dentro do
+quadrado central que o WhatsApp corta. JPEG de 2400 × 1260, como a da Nexugal,
+porque o tipo e as medidas estão escritos uma vez só no `public/index.html`. No
+`SEO.js`, a página é a `nexufood`. O `sitemap.xml` ganhou as duas páginas.
+
+#### Testado
+
+Em local, com um servidor que segue o `vercel.json` (`.claude/servidor-vercel.js`,
+configuração `nexugal-vercel` do `launch.json`, porta 4180; fora do git) e o
+Playwright, e depois no site publicado:
+
+- `CI=true npm run build` e teste de contraste, 18 de 18.
+- **Tamanhos:** 320, 375, 414, 768, 820, 1023, 1024, 1152, 1279, 1280, 1440 e
+  1920px, em PT e EN, na página nova e na inicial: sem scroll para o lado, sem
+  erros na consola, os textos dos pontos sem tocar no telemóvel. Menu de
+  telemóvel aberto a 375×812, 320×568, 844×390, 740×360, 667×375 e 568×320: cabe
+  em todos.
+- **Caminhos:** o item do menu (no computador e no telemóvel), a etiqueta e o
+  bloco levam à página, que abre no topo; a bandeira troca de língua na própria
+  página, com o vídeo a continuar; o EXEMPLOS do menu, a partir da página nova,
+  leva à secção da página inicial; "Falar connosco" abre o formulário.
+- **Vídeo**, num telemóvel emulado (Chrome a fazer de iPhone, rede 4G lenta e
+  processador 4 vezes mais lento): primeira imagem aos 1,6 s, fim do
+  carregamento aos 3,8 s, vídeo pedido só depois disso e a correr aos 4,9 s, sem
+  som. Com "menos movimento", o vídeo nem é pedido. **Não foi visto num iPhone
+  verdadeiro.**
+- **Envio de teste**, pelo formulário, a partir do botão da página: a linha
+  chegou à folha "Contactos Nexugal" a 04/12 à 01h12, com o nome "TESTE Claude
+  (apagar)" e a mensagem a começar por `[NexuFood]`. **O email não foi
+  confirmado:** a caixa `geral@nexugal.com` está na Hostinger e o Claude não a
+  abre. No site publicado, o pedido de arranque do formulário respondeu
+  `{"ok":true}` em 2 s.
+- **O resto do site:** as secções da página inicial, a FAQ, o contacto e a
+  política de privacidade medidas peça a peça contra o site que estava
+  publicado, a 375, 1024 e 1280px: 213 medidas iguais, e só o texto total da
+  página inicial diferente (o que entrou). Auditoria de contraste de 7.5 sem
+  falhas na página nova e na inicial, a 380, 1024, 1280 e 1920px, PT e EN.
+- **No site publicado:** as duas páginas com o `#root` preenchido, o `lang`, o
+  título e a imagem de cada uma, pedidas como WhatsApp e como Facebook; a imagem
+  de partilha igual byte a byte à do repositório; o vídeo a responder `206` a um
+  pedido do meio; o `/contacto` com o `#root` vazio e o `/sobre` com 308, como
+  antes.
+
+#### Fica por fazer
+
+- **O Rui rever o inglês.**
+- **Apagar a linha de teste** da folha (a de 04/12, "TESTE Claude (apagar)").
+- **Confirmar que o email de aviso chegou** ao `geral@nexugal.com`.
+- **Ver a pré-visualização no WhatsApp num telemóvel**, esperando que o cartão
+  apareça antes de enviar (7.34). O Claude só confirmou o que o WhatsApp lê.
+- **Ver o vídeo num iPhone verdadeiro.**
+- Se o Rui quiser "NexuFood" também no **assunto** do email: mudar o `avisar`
+  do `google-sheets-contactos.gs`, colar no Apps Script e implantar uma versão
+  nova (7.36).
+- Pedir ao Google, no Search Console, para indexar a `/nexufood`.
 
