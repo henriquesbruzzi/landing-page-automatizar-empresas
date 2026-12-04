@@ -9,6 +9,8 @@
     { "source": "/us", "destination": "/us/index.html" },
     { "source": "/faq", "destination": "/faq/index.html" },
     { "source": "/us/faq", "destination": "/us/faq/index.html" },
+    { "source": "/nexufood", "destination": "/nexufood/index.html" },
+    { "source": "/us/nexufood", "destination": "/us/nexufood/index.html" },
     { "source": "/(.*)", "destination": "/app.html" }
   ],
   "headers": [

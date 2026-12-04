@@ -2,7 +2,9 @@ const translations = {
   pt: {
     nav: {
       home: 'HOME',
-      services: 'EXEMPLOS DE SERVIÇOS',
+      services: 'EXEMPLOS',
+      nexufood: 'NEXUFOOD',
+      novo: 'Novo',
       about: 'SOBRE',
       faq: 'FAQ',
       contact: 'CONTACTO',
@@ -86,6 +88,19 @@ const translations = {
       // tudo o que a Nexugal faz, e não está.
       subtitulo: 'Alguns exemplos do que fazemos.',
       indiceTitulo: 'Saltar para',
+      // A entrada para a página da NexuFood (/nexufood), a app para
+      // restaurantes: uma etiqueta no índice, ao lado das outras, e um bloco no
+      // fim. Fora de `blocos` de propósito: não salta para um desenho, leva a
+      // outra página.
+      nexufood: {
+        indice: 'Restaurantes',
+        novo: 'Novo',
+        rotulo: 'RESTAURANTES',
+        titulo: 'Traga os clientes até ao seu restaurante. E faça-os voltar.',
+        texto: 'NexuFood, um produto Nexugal.',
+        botao: 'Conhecer a NexuFood',
+        imagem: 'O menu de um restaurante na NexuFood, num telemóvel.',
+      },
       // Cada bloco tem o seu próprio desenho, moldado à história que conta. A
       // unidade vem da paleta, da letra e do estilo das caixas, não de serem
       // todos iguais. O esquema de setas ficou só no hero.
@@ -395,6 +410,29 @@ const translations = {
       learnMore: 'Política de Privacidade',
       essentialOnly: 'Apenas cookies essenciais ativados',
     },
+    // Página da NexuFood (/nexufood e /us/nexufood), a app para restaurantes.
+    // Regra do Rui: a página não promete nada além destes cinco pontos e do
+    // preço, e não tem ligação para a demo.
+    nexufood: {
+      produto: 'um produto Nexugal',
+      // Uma frase por linha
+      titulo: ['Traga os clientes até ao seu restaurante.', 'E faça-os voltar.'],
+      // Os três primeiros ficam à esquerda do telemóvel e os dois últimos à
+      // direita (no telemóvel, todos por baixo, por esta ordem)
+      pontos: [
+        { titulo: 'Menu digital e dinâmico', mais: 'com vídeos dos pratos' },
+        { titulo: 'Ligação à equipa do restaurante', mais: 'com os avisos na hora' },
+        { titulo: 'Pedidos', mais: 'direto para a cozinha' },
+        { titulo: 'Reservas', mais: 'online' },
+        { titulo: 'Contactar os clientes', mais: 'registo para descontos' },
+      ],
+      preco: { antes: 'A partir de', valor: '19,95 €', depois: '/mês' },
+      botao: 'Falar connosco',
+      estilos: 'Cada restaurante com o seu visual.',
+      // Só para leitores de ecrã
+      video: 'O menu de um restaurante na NexuFood, com o vídeo de um prato a correr.',
+      menu: 'O menu de um restaurante na NexuFood, no estilo {estilo}.',
+    },
     footer: {
       brand: {
         name: 'NEXUGAL',
@@ -434,7 +472,9 @@ const translations = {
   en: {
     nav: {
       home: 'HOME',
-      services: 'SERVICE EXAMPLES',
+      services: 'EXAMPLES',
+      nexufood: 'NEXUFOOD',
+      novo: 'New',
       about: 'ABOUT',
       faq: 'FAQ',
       contact: 'CONTACT',
@@ -497,6 +537,15 @@ const translations = {
       titulo: 'This is what we do, in practice',
       subtitulo: 'Some examples of what we do.',
       indiceTitulo: 'Jump to',
+      nexufood: {
+        indice: 'Restaurants',
+        novo: 'New',
+        rotulo: 'RESTAURANTS',
+        titulo: 'Bring customers to your restaurant. And keep them coming back.',
+        texto: 'NexuFood, a Nexugal product.',
+        botao: 'Discover NexuFood',
+        imagem: 'A restaurant menu in NexuFood, on a phone.',
+      },
       blocos: [
         {
           id: 'exemplo-faturacao',
@@ -761,6 +810,22 @@ const translations = {
       acceptEssential: 'Essential Only',
       learnMore: 'Privacy Policy',
       essentialOnly: 'Essential cookies only enabled',
+    },
+    nexufood: {
+      produto: 'a Nexugal product',
+      titulo: ['Bring customers to your restaurant.', 'And keep them coming back.'],
+      pontos: [
+        { titulo: 'Digital, dynamic menu', mais: 'with videos of the dishes' },
+        { titulo: 'Connected to the restaurant team', mais: 'with alerts as they happen' },
+        { titulo: 'Orders', mais: 'straight to the kitchen' },
+        { titulo: 'Reservations', mais: 'online' },
+        { titulo: 'Reach your customers', mais: 'sign-up for discounts' },
+      ],
+      preco: { antes: 'From', valor: '€19.95', depois: '/month' },
+      botao: 'Talk to us',
+      estilos: 'Every restaurant with its own look.',
+      video: 'A restaurant menu in NexuFood, with the video of a dish playing.',
+      menu: 'A restaurant menu in NexuFood, in the {estilo} style.',
     },
     footer: {
       brand: {

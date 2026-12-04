@@ -43,6 +43,21 @@ module.exports = {
         linha: '#DCE5EF', // contornos e separadores
         texto: '#42506A', // texto corrido
         suave: '#5C6B85', // texto secundário e legendas
+        // NexuFood, a app para restaurantes. Só na página /nexufood e nas
+        // entradas para ela (menu de cima e secção de exemplos). Não é a cor
+        // de alerta: essa continua a entrar só onde alguma coisa está mal.
+        nf: {
+          vermelho: '#D7261E', // 5,0 para 1 sobre branco
+          escuro: '#B01D16',   // texto pequeno a vermelho, 7,0 para 1
+          vivo: '#F0392E',     // o vermelho sobre o preto, só em letra grande
+          preto: '#171212',
+          cinza: '#5E5856',    // texto secundário sobre branco
+          linha: '#E7E2DF',
+          aro: '#3E3532',      // moldura dos telemóveis e fios sobre o preto
+          divisor: '#4A403D',
+          claro: '#B5ABA6',    // texto secundário sobre o preto
+          creme: '#E9E2DE',
+        },
       },
       boxShadow: {
         // Relevo discreto, sempre em azul-profundo diluído. Substitui o

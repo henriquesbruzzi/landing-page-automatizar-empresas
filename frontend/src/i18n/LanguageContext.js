@@ -4,6 +4,11 @@ import translations from './translations';
 
 const LanguageContext = createContext();
 
+// Páginas com menu de cima além da inicial: português -> inglês
+const PARES = {
+  '/nexufood': '/us/nexufood',
+};
+
 export function LanguageProvider({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
@@ -13,11 +18,14 @@ export function LanguageProvider({ children }) {
   const lang = isEnglish ? 'en' : 'pt';
   const t = translations[lang];
 
+  // A bandeira leva à página inicial da outra língua. Exceção: as páginas
+  // de PARES, que têm o menu com a bandeira e ficam na mesma página.
   const toggleLanguage = () => {
+    const aqui = location.pathname.replace(/\/+$/, '');
     if (lang === 'pt') {
-      navigate('/us');
+      navigate(PARES[aqui] || '/us');
     } else {
-      navigate('/');
+      navigate(Object.keys(PARES).find((pt) => PARES[pt] === aqui) || '/');
     }
   };
 
