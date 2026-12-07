@@ -480,6 +480,21 @@ comandos vão um por linha. Ver 7.5.
     `npx vercel rollback dpl_6FS8dYwKf7x77236Mnzargo9awg6 --yes`. Isso tira do
     site a página da NexuFood e tudo o resto do PR #37 de uma vez (o menu volta
     a "EXEMPLOS DE SERVIÇOS"); depois, ler o ponto do rollback, logo abaixo.
+  - **A 07/12/2026 o Claude publicou o `main` com o PR #39** (o merge
+    `11424a5`: a faixa da NexuFood no topo, "Restaurantes" primeiro nos
+    exemplos e o preço com IVA, 7.43), com `npx vercel --prod --yes`, a pedido
+    do Rui ("Testa nos quatro tamanhos, em português e em inglês, e publica"):
+    deployment `dpl_3nGtntpm5d6hynyWmhsph3VPUpem`, em
+    `https://nexusgal-laddingpage-isboagg9g-nexugal.vercel.app`. O site serve
+    o `main.de2f9ffc.js`. A primeira tentativa falhou e a segunda passou
+    (confirmado com `npx vercel inspect`: `target production` e o
+    www.nexugal.com e o nexugal.com nos `Aliases`).
+    A publicação anterior era a `dpl_GbyGQyFnEu6P7SforBUCU5aj2YK5` (a do PR
+    #37, de 04/12, em `https://nexusgal-laddingpage-ko127x4u2-nexugal.vercel.app`).
+    Para voltar a ela, na pasta principal:
+    `npx vercel rollback dpl_GbyGQyFnEu6P7SforBUCU5aj2YK5 --yes`. Isso tira as
+    três mudanças de uma vez e deixa a página da NexuFood; depois, ler o ponto
+    do rollback, logo abaixo.
   - **Voltar atrás (rollback): o que é preciso saber**, segundo a documentação da
     Vercel, lida a 06/10:
     - no plano Hobby só se pode voltar à publicação de produção imediatamente
@@ -565,7 +580,10 @@ comandos vão um por linha. Ver 7.5.
   fica para trás de tudo o que entrar depois. Para voltar ao Railway, copiar só o
   envio do `ContactPage.js`. **Os outros ramos saíram a 09/11, a pedido do Rui**
   (7.37). Um ramo de trabalho novo sai do `main`, como sempre, e apaga-se depois
-  de junto, para ficarem estes dois.
+  de junto, para ficarem estes dois. **Exceção desde 07/12/2026:** o
+  `rui/nexufood-dois-ecras` (7.43), com o esboço da página da NexuFood em dois
+  ecrãs, fica guardado para quando chegarem as imagens do painel. Não se junta
+  ao `main` sem o Rui pedir.
 
 ---
 
@@ -4848,8 +4866,9 @@ estão na pasta dele, `C:\Users\ruipe\Downloads\nexufood-site`.
   mesmo. Com mais um item, a lista do menu de telemóvel ficou a 6px entre itens
   em ecrãs até 500px de altura (eram 12px) e a 24px entre 501 e 600px.
 - **Etiqueta A** (`Exemplos.js`): "Restaurantes", com "Novo", no fim do índice.
-  Não salta para um bloco, leva à página.
-- **Bloco B:** o último da secção, com o título da página, "NexuFood, um produto
+  Não salta para um bloco, leva à página. (Desde 07/12 é a primeira e salta
+  para o bloco, 7.43.)
+- **Bloco B:** o último da secção (desde 07/12 o primeiro, 7.43), com o título da página, "NexuFood, um produto
   Nexugal.", o botão "Conhecer a NexuFood" e o telemóvel com a capa do vídeo.
 - Os textos estão em `exemplos.nexufood`, **fora de `exemplos.blocos`** de
   propósito: os blocos são também a lista de serviços do rodapé e os saltos do
@@ -4923,6 +4942,72 @@ Playwright, e depois no site publicado:
 - **Ver o vídeo num iPhone verdadeiro.**
 - Se o Rui quiser "NexuFood" também no **assunto** do email: mudar o `avisar`
   do `google-sheets-contactos.gs`, colar no Apps Script e implantar uma versão
-  nova (7.36).
+  nova (7.36). **Preparado a 07/12 (7.43)**, ainda não está no `main`.
 - Pedir ao Google, no Search Console, para indexar a `/nexufood`.
 
+### 7.43 A faixa da NexuFood, "Restaurantes" primeiro e o preço com IVA (07/12/2026)
+
+PR #39, junto ao `main` no `11424a5` e **publicado a 07/12** (secção 6).
+
+**Como se chegou aqui.** O Rui pediu seis coisas e esboços em imagem antes de
+aplicar: o assunto do email, "Restaurantes" primeiro, um "Novo" visível no
+cabeçalho (três maneiras), voz e legendas no vídeo, os cinco pontos em dois
+ecrãs com setas, e o preço com IVA. Os esboços ficaram no ramo
+`rui/nexufood-dois-ecras` (`840040d`), que **não entra no site**. Depois de os
+ver, o Rui escolheu só três coisas: "Do que mostraste, só quero isto. O resto
+fica de fora". A voz e as legendas ficam de lado; o desenho da página da
+NexuFood fica como está até haver as imagens do painel.
+
+**O que mudou:**
+
+- **Faixa preta no topo** (`Header.js`, opção C dos esboços), em todos os
+  tamanhos: "Novo", "NexuFood, a app para restaurantes" e "Ver" (EN "New",
+  "NexuFood, the restaurant app", "Discover"), toda ela uma ligação para a
+  página da NexuFood. Textos em `nav.faixa`. Tem 36px (`h-9`) e vive dentro
+  do cabeçalho fixo. **Fecha-se** (altura 0, fora do teclado) quando a página
+  desce mais de 50px e com o menu de telemóvel aberto: o cabeçalho volta aos
+  80px de sempre, e o `scroll-padding-top` e os `scroll-mt` das secções
+  continuam certos. **Não aparece na própria página da NexuFood.** O hero
+  ganhou os 36px por cima (`pt-[148px] lg:pt-[164px]`, eram `pt-28 lg:pt-32`).
+- **"Restaurantes" primeiro** (`Exemplos.js`): a primeira etiqueta do índice,
+  que agora salta para o bloco (`id="restaurantes"`), e o primeiro bloco. O
+  bloco fica com o fundo neve e o telemóvel à esquerda, para os quatro blocos
+  a seguir continuarem a alternar como estavam. O título do bloco passou a ser
+  o da página (`nexufood.titulo`), com a segunda frase sem se partir ao meio
+  ("faça-os" partia no hífen); saiu o `exemplos.nexufood.titulo`.
+- **Preço:** "A partir de 19,95 € + IVA/mês" (EN "From €19.95 + VAT/month"), em
+  `nexufood.preco.depois` e nas duas descrições do `SEO.js`.
+
+**Armadilhas:**
+
+- **A faixa ocupa o topo do hero.** Uma página nova com este cabeçalho tem de
+  deixar 116px por cima do conteúdo (80 do cabeçalho e 36 da faixa), ou
+  esconder a faixa nela, como faz a da NexuFood.
+- A faixa só fecha com o evento de scroll; o `Header.js` chama a mesma conta
+  uma vez ao montar, para quem chega a meio da página.
+
+**Testado** com o build de produção, num servidor que segue o `vercel.json`,
+a 320, 375, 820, 1024 e 1440px, em PT e EN: faixa com 36px e a caber (também a
+320), o título do hero abaixo do cabeçalho, a faixa a fechar ao descer e com o
+menu aberto, o clique a levar à NexuFood (sem faixa lá), a etiqueta e o bloco
+em primeiro, o preço novo, sem scroll para o lado e sem erros na consola.
+Teste de contraste 18 de 18; auditoria de 7.5 sem falhas em `/`, `/us`,
+`/nexufood` e `/us/nexufood` a 375 e 1440px. **No site publicado**, nos quatro
+tamanhos e nas duas línguas: a faixa, o clique, a etiqueta, o preço e nenhum
+erro na consola; o `/contacto` e o `/sobre` (308) como antes.
+
+**O que ficou preparado e não está no `main`** (no ramo
+`rui/nexufood-dois-ecras`):
+
+- **O assunto do email com "[NexuFood]"**: o `google-sheets-contactos.gs`
+  completo foi entregue ao Rui (`Downloads\nexufood-site\script-da-folha-assunto-nexufood.txt`)
+  para colar no Apps Script. Funciona com o site atual. Quando ele o colar, a
+  cópia do repositório deve passar a ser essa.
+- **A página em dois ecrãs** (cliente e estabelecimento), com setas para o
+  sítio exato de cada ponto, legendas e altifalante. Os sítios das setas são
+  provisórios e o ecrã do estabelecimento é um lugar reservado.
+- **Voz:** não há voz de homem em português de Portugal neste computador nem
+  chave configurada. Opções dadas ao Rui: ElevenLabs (plano Starter, cerca de
+  6 dólares por mês, uso comercial) ou Azure Speech (voz "Duarte", grátis para
+  este volume). Três textos escritos, nenhum escolhido. A chave, quando houver,
+  vai para uma variável de ambiente do Windows, nunca para o chat.
