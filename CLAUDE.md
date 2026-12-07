@@ -1666,6 +1666,8 @@ por iniciativa própria; se incomodarem, é decisão do Rui.
   zona Norte de Portugal e trabalhamos com empresas de todo o país e também do
   estrangeiro.", no "O nosso percurso", numa pergunta da FAQ e no `areaServed`
   (Portugal e `Worldwide`) dos dados para o Google. O resto deste ponto é o que valia antes.
+  **A 07/12/2026 a frase saiu do site, a pedido do Rui** (7.44): do "O nosso
+  percurso" e da FAQ. O `areaServed` ficou.
 - **A FAQ não declara limite geográfico nenhum.** A 16/09 a decisão alargou-se
   ao site todo: nenhuma afirmação de onde a Nexugal trabalha, "nem Braga, nem
   Portugal", e nada no lugar do que sai. **A morada da empresa fica** (18/09): nos
@@ -4778,6 +4780,8 @@ parágrafo com a frase, a pergunta nova a abrir com "todo o país" a 600 e
 azul-médio, oito perguntas, auditoria de contraste de 7.5 sem falhas em `/faq` e
 `/us/faq`, sem scroll para o lado e sem erros na consola.
 
+**A 07/12/2026 a frase saiu do site (7.44).**
+
 **Armadilha de teste:** o browser do painel do Claude devolveu capturas antigas
 mesmo com a página descida (7.4). As capturas que se mandaram ao Rui saíram do
 Playwright (`mcp__plugin_playwright_playwright__*`), que só grava ficheiros dentro
@@ -5011,3 +5015,21 @@ erro na consola; o `/contacto` e o `/sobre` (308) como antes.
   6 dólares por mês, uso comercial) ou Azure Speech (voz "Duarte", grátis para
   este volume). Três textos escritos, nenhum escolhido. A chave, quando houver,
   vai para uma variável de ambiente do Windows, nunca para o chat.
+
+### 7.44 A frase "Estamos na zona Norte" sai do site (07/12/2026)
+
+Ramo `rui/tirar-frase-norte`. Pedido do Rui: tirar só a frase "Estamos na zona
+Norte de Portugal e trabalhamos com empresas de todo o país e também do
+estrangeiro." (EN "We are based in the north of Portugal and work with businesses
+across the country and abroad."), e deixar o resto como está.
+
+- **"O nosso percurso":** o primeiro parágrafo acaba agora em "...que deviam
+  estar no crescimento."
+- **FAQ:** a pergunta "Onde trabalham?" (EN "Where do you work?") saiu toda,
+  porque a resposta era só esta frase. A FAQ volta a ter sete perguntas.
+- **Ficou, por não ser a frase:** o `areaServed` (Portugal e `Worldwide`) dos
+  dados para o Google, no `SEO.js`, e o rodapé com "Braga, Portugal".
+
+**Verificado:** `CI=true npm run build` passa; no HTML já desenhado de `/`, `/us`,
+`/faq` e `/us/faq` a frase não aparece e a FAQ tem sete perguntas nos dados para
+o Google; no browser, sem erros na consola e sem scroll para o lado.
