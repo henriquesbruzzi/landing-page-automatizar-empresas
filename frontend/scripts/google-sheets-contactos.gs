@@ -75,10 +75,26 @@ function preparar(folha) {
   folha.setFrozenRows(2);
 }
 
+/**
+ * A marca do produto, para o assunto do email. Os contactos que vêm da página
+ * da NexuFood trazem "[NexuFood]" no início da mensagem (ContactPage.js); o
+ * assunto passa a começar por essa mesma marca. Só as marcas desta lista
+ * contam: o que um visitante escrever entre parênteses retos não entra.
+ */
+const MARCAS = ['[NexuFood]'];
+
+function marca(mensagem) {
+  const inicio = String(mensagem || '').trim();
+  for (let i = 0; i < MARCAS.length; i++) {
+    if (inicio.indexOf(MARCAS[i]) === 0) return MARCAS[i] + ' ';
+  }
+  return '';
+}
+
 function avisar(nome, email, campo) {
   const aviso = {
     to: 'geral@nexugal.com',
-    subject: 'Novo contacto Nexugal: ' + nome.replace(/[\r\n]+/g, ' ').slice(0, 100),
+    subject: marca(campo('mensagem')) + 'Novo contacto Nexugal: ' + nome.replace(/[\r\n]+/g, ' ').slice(0, 100),
     body: [
       'Nome: ' + nome,
       'Email: ' + email,

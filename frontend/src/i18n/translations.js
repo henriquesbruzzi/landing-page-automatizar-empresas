@@ -89,14 +89,13 @@ const translations = {
       subtitulo: 'Alguns exemplos do que fazemos.',
       indiceTitulo: 'Saltar para',
       // A entrada para a página da NexuFood (/nexufood), a app para
-      // restaurantes: uma etiqueta no índice, ao lado das outras, e um bloco no
-      // fim. Fora de `blocos` de propósito: não salta para um desenho, leva a
-      // outra página.
+      // restaurantes: a primeira etiqueta do índice e o primeiro bloco. Fora
+      // de `blocos` de propósito: os blocos são também a lista de serviços do
+      // rodapé, e este tem um botão que leva a outra página.
       nexufood: {
         indice: 'Restaurantes',
         novo: 'Novo',
         rotulo: 'RESTAURANTES',
-        titulo: 'Traga os clientes até ao seu restaurante. E faça-os voltar.',
         texto: 'NexuFood, um produto Nexugal.',
         botao: 'Conhecer a NexuFood',
         imagem: 'O menu de um restaurante na NexuFood, num telemóvel.',
@@ -417,16 +416,36 @@ const translations = {
       produto: 'um produto Nexugal',
       // Uma frase por linha
       titulo: ['Traga os clientes até ao seu restaurante.', 'E faça-os voltar.'],
-      // Os três primeiros ficam à esquerda do telemóvel e os dois últimos à
-      // direita (no telemóvel, todos por baixo, por esta ordem)
-      pontos: [
-        { titulo: 'Menu digital e dinâmico', mais: 'com vídeos dos pratos' },
-        { titulo: 'Ligação à equipa do restaurante', mais: 'com os avisos na hora' },
-        { titulo: 'Pedidos', mais: 'direto para a cozinha' },
-        { titulo: 'Reservas', mais: 'online' },
-        { titulo: 'Contactar os clientes', mais: 'registo para descontos' },
+      // Os cinco pontos, em dois ecrãs. Cada ponto tem uma seta para o sítio
+      // do ecrã de onde vem: os sítios estão em NexuFoodPage.js (ALVOS_*),
+      // pela ordem destas listas.
+      cliente: {
+        titulo: 'No telemóvel do cliente',
+        pontos: [
+          { titulo: 'Menu digital e dinâmico', mais: 'com vídeos dos pratos' },
+          { titulo: 'Reservas', mais: 'online' },
+          { titulo: 'Contactar os clientes', mais: 'registo para descontos' },
+        ],
+      },
+      estabelecimento: {
+        titulo: 'No estabelecimento',
+        pontos: [
+          { titulo: 'Ligação à equipa do restaurante', mais: 'com os avisos na hora' },
+          { titulo: 'Pedidos', mais: 'direto para a cozinha' },
+        ],
+      },
+      // O vídeo arranca sem som e com legendas; a voz ouve-se ao tocar no
+      // altifalante. PROVISÓRIO (esboço de 07/12/2026): as legendas saem do
+      // texto da voz que o Rui escolher, com os tempos da gravação.
+      som: { ligar: 'Ligar o som', desligar: 'Desligar o som' },
+      legendas: [
+        { de: 0, ate: 3.4, texto: 'O menu do seu restaurante, no telemóvel do cliente,' },
+        { de: 3.4, ate: 6, texto: 'com vídeos dos pratos.' },
+        { de: 6, ate: 9.2, texto: 'Os pedidos seguem direto para a cozinha.' },
+        { de: 9.2, ate: 12, texto: 'As reservas fazem-se online.' },
+        { de: 12, ate: 99, texto: 'NexuFood. Traga os clientes, e faça-os voltar.' },
       ],
-      preco: { antes: 'A partir de', valor: '19,95 €', depois: '/mês' },
+      preco: { antes: 'A partir de', valor: '19,95 €', depois: ' + IVA/mês' },
       botao: 'Falar connosco',
       estilos: 'Cada restaurante com o seu visual.',
       // Só para leitores de ecrã
@@ -541,7 +560,6 @@ const translations = {
         indice: 'Restaurants',
         novo: 'New',
         rotulo: 'RESTAURANTS',
-        titulo: 'Bring customers to your restaurant. And keep them coming back.',
         texto: 'NexuFood, a Nexugal product.',
         botao: 'Discover NexuFood',
         imagem: 'A restaurant menu in NexuFood, on a phone.',
@@ -814,14 +832,30 @@ const translations = {
     nexufood: {
       produto: 'a Nexugal product',
       titulo: ['Bring customers to your restaurant.', 'And keep them coming back.'],
-      pontos: [
-        { titulo: 'Digital, dynamic menu', mais: 'with videos of the dishes' },
-        { titulo: 'Connected to the restaurant team', mais: 'with alerts as they happen' },
-        { titulo: 'Orders', mais: 'straight to the kitchen' },
-        { titulo: 'Reservations', mais: 'online' },
-        { titulo: 'Reach your customers', mais: 'sign-up for discounts' },
+      cliente: {
+        titulo: 'On the customer\'s phone',
+        pontos: [
+          { titulo: 'Digital, dynamic menu', mais: 'with videos of the dishes' },
+          { titulo: 'Reservations', mais: 'online' },
+          { titulo: 'Reach your customers', mais: 'sign-up for discounts' },
+        ],
+      },
+      estabelecimento: {
+        titulo: 'At the restaurant',
+        pontos: [
+          { titulo: 'Connected to the restaurant team', mais: 'with alerts as they happen' },
+          { titulo: 'Orders', mais: 'straight to the kitchen' },
+        ],
+      },
+      som: { ligar: 'Turn sound on', desligar: 'Turn sound off' },
+      legendas: [
+        { de: 0, ate: 3.4, texto: 'Your restaurant\'s menu, on your customer\'s phone,' },
+        { de: 3.4, ate: 6, texto: 'with videos of the dishes.' },
+        { de: 6, ate: 9.2, texto: 'Orders go straight to the kitchen.' },
+        { de: 9.2, ate: 12, texto: 'Reservations are made online.' },
+        { de: 12, ate: 99, texto: 'NexuFood. Bring customers in, and keep them coming back.' },
       ],
-      preco: { antes: 'From', valor: '€19.95', depois: '/month' },
+      preco: { antes: 'From', valor: '€19.95', depois: ' + VAT/month' },
       botao: 'Talk to us',
       estilos: 'Every restaurant with its own look.',
       video: 'A restaurant menu in NexuFood, with the video of a dish playing.',
