@@ -495,6 +495,16 @@ comandos vão um por linha. Ver 7.5.
     `npx vercel rollback dpl_GbyGQyFnEu6P7SforBUCU5aj2YK5 --yes`. Isso tira as
     três mudanças de uma vez e deixa a página da NexuFood; depois, ler o ponto
     do rollback, logo abaixo.
+  - **A 07/12/2026, mais tarde, o Claude publicou o `main` com o PR #41** (o
+    merge `af97470`: a frase "Estamos na zona Norte" sai do site, 7.44), com
+    `npx vercel --prod --yes`, a pedido do Rui ("Sim, publica"): deployment
+    `dpl_8WZSzTwgcwgRp6c8CfMLtLHT3k2o`, em
+    `https://nexusgal-laddingpage-88qjvv9jt-nexugal.vercel.app`. O site serve
+    o `main.02e6c98f.js`. **Passou à primeira** (confirmado com `npx vercel
+    inspect`: `target production` e o www.nexugal.com e o nexugal.com nos
+    `Aliases`). A publicação anterior era a `dpl_3nGtntpm5d6hynyWmhsph3VPUpem`
+    (a do PR #39). Para voltar a ela, na pasta principal:
+    `npx vercel rollback dpl_3nGtntpm5d6hynyWmhsph3VPUpem --yes`.
   - **Voltar atrás (rollback): o que é preciso saber**, segundo a documentação da
     Vercel, lida a 06/10:
     - no plano Hobby só se pode voltar à publicação de produção imediatamente
@@ -5018,7 +5028,7 @@ erro na consola; o `/contacto` e o `/sobre` (308) como antes.
 
 ### 7.44 A frase "Estamos na zona Norte" sai do site (07/12/2026)
 
-Ramo `rui/tirar-frase-norte`. Pedido do Rui: tirar só a frase "Estamos na zona
+Ramo `rui/tirar-frase-norte`, PR #41, **publicado a 07/12** (secção 6). Pedido do Rui: tirar só a frase "Estamos na zona
 Norte de Portugal e trabalhamos com empresas de todo o país e também do
 estrangeiro." (EN "We are based in the north of Portugal and work with businesses
 across the country and abroad."), e deixar o resto como está.
@@ -5032,4 +5042,6 @@ across the country and abroad."), e deixar o resto como está.
 
 **Verificado:** `CI=true npm run build` passa; no HTML já desenhado de `/`, `/us`,
 `/faq` e `/us/faq` a frase não aparece e a FAQ tem sete perguntas nos dados para
-o Google; no browser, sem erros na consola e sem scroll para o lado.
+o Google; no browser, sem erros na consola e sem scroll para o lado. No site
+publicado, a frase e a pergunta não aparecem no HTML de `/`, `/us`, `/faq` e
+`/us/faq` nem no JavaScript servido.
