@@ -72,7 +72,7 @@ function Hero() {
   return (
     <section
       id="home"
-      className="relative w-full overflow-hidden bg-white pb-12 pt-28 lg:pb-16 lg:pt-32"
+      className="relative w-full overflow-hidden bg-white pb-12 pt-[148px] lg:pb-16 lg:pt-[164px]"
     >
       <MancaFundo />
 

@@ -140,23 +140,30 @@ function Bloco({ bloco, par }) {
   );
 }
 
+// O primeiro bloco da secção, e a etiqueta que salta para ele
+const ID_NEXUFOOD = 'restaurantes';
+
 /**
- * A entrada para a página da NexuFood, a app para restaurantes: o último
- * bloco da secção. Tem a forma dos outros (texto de um lado, desenho do
- * outro), mas o desenho é o telemóvel com o menu, e o botão leva à página.
+ * A entrada para a página da NexuFood, a app para restaurantes: o primeiro
+ * bloco da secção (pedido do Rui, 07/12/2026). Tem a forma dos outros (texto
+ * de um lado, desenho do outro), mas o desenho é o telemóvel com o menu, e o
+ * botão leva à página. Fica com o fundo neve e o telemóvel à esquerda, para os
+ * quatro blocos a seguir continuarem a alternar como estavam.
  */
-function BlocoNexuFood({ dados, destino }) {
+function BlocoNexuFood({ dados, titulo, destino }) {
   return (
-    <div className="bg-white">
+    <div id={ID_NEXUFOOD} className={`${FOLGA_DO_MENU} bg-neve`}>
       <div className="mx-auto w-full max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-16">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
-          <div>
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
+          <div className="lg:order-2">
             <span className="mb-3 flex items-center gap-2.5 font-display text-xs font-semibold uppercase tracking-[0.22em] text-nf-escuro">
               {dados.rotulo}
               <Novo>{dados.novo}</Novo>
             </span>
+            {/* O título é o da página. A segunda frase não se parte ao meio:
+                sem isto, "faça-os" ficava cortado no hífen. */}
             <h3 className="font-display text-2xl font-bold leading-snug tracking-[0.02em] text-azul-profundo md:text-3xl">
-              {dados.titulo}
+              {titulo[0]} <span className="inline-block">{titulo[1]}</span>
             </h3>
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-texto md:text-base">{dados.texto}</p>
             <Link to={destino} className={`mt-8 ${BOTAO_NEXUFOOD}`}>
@@ -164,7 +171,7 @@ function BlocoNexuFood({ dados, destino }) {
             </Link>
           </div>
 
-          <div className="flex justify-center">
+          <div className="flex justify-center lg:order-1">
             <Telemovel className="[--w:210px]">
               <img
                 src={CAPA_PRATO}
@@ -305,6 +312,17 @@ function Exemplos() {
           className="lg:col-start-1 lg:row-start-2 lg:mt-10 lg:max-w-2xl lg:self-start"
         >
           <ul className="flex flex-wrap items-center gap-2.5">
+            {/* A primeira etiqueta é a da NexuFood, a app para restaurantes */}
+            <li>
+              <button
+                type="button"
+                onClick={() => saltarPara(ID_NEXUFOOD)}
+                className="inline-flex items-center gap-2 rounded-full border border-nf-vermelho bg-white px-4 py-2 text-xs font-medium text-nf-escuro transition-colors duration-300 hover:border-nf-escuro hover:text-nf-preto sm:text-sm"
+              >
+                {e.nexufood.indice}
+                <Novo>{e.nexufood.novo}</Novo>
+              </button>
+            </li>
             {e.blocos.map((bloco) => (
               <li key={bloco.id}>
                 <button
@@ -316,27 +334,16 @@ function Exemplos() {
                 </button>
               </li>
             ))}
-            {/* A última etiqueta não salta para um bloco: leva à página da
-                NexuFood, a app para restaurantes. */}
-            <li>
-              <Link
-                to={enderecoNexuFood(lang)}
-                className="inline-flex items-center gap-2 rounded-full border border-nf-vermelho bg-white px-4 py-2 text-xs font-medium text-nf-escuro transition-colors duration-300 hover:border-nf-escuro hover:text-nf-preto sm:text-sm"
-              >
-                {e.nexufood.indice}
-                <Novo>{e.nexufood.novo}</Novo>
-              </Link>
-            </li>
           </ul>
         </nav>
       </div>
 
-      {/* ---------------- os quatro blocos ---------------- */}
+      {/* ---------------- os blocos ---------------- */}
       <div ref={blocosRef} className="mt-12">
+        <BlocoNexuFood dados={e.nexufood} titulo={t.nexufood.titulo} destino={enderecoNexuFood(lang)} />
         {e.blocos.map((bloco, i) => (
           <Bloco key={bloco.id} bloco={bloco} par={i % 2 === 1} />
         ))}
-        <BlocoNexuFood dados={e.nexufood} destino={enderecoNexuFood(lang)} />
       </div>
 
       {/* ---------------- convite a fechar ---------------- */}

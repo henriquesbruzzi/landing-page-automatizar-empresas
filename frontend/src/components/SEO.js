@@ -81,7 +81,7 @@ const seoData = {
     nexufood: {
       title: 'NexuFood, a app para restaurantes da Nexugal',
       description:
-        'Traga os clientes até ao seu restaurante. E faça-os voltar. Menu digital com vídeos dos pratos, pedidos direto para a cozinha e reservas online. A partir de 19,95 €/mês.',
+        'Traga os clientes até ao seu restaurante. E faça-os voltar. Menu digital com vídeos dos pratos, pedidos direto para a cozinha e reservas online. A partir de 19,95 € + IVA/mês.',
       canonical: `${BASE_URL}/nexufood`,
       alternate: `${BASE_URL}/us/nexufood`,
       ogLocale: 'pt_PT',
@@ -122,7 +122,7 @@ const seoData = {
     nexufood: {
       title: 'NexuFood, the restaurant app by Nexugal',
       description:
-        'Bring customers to your restaurant. And keep them coming back. Digital menu with videos of the dishes, orders straight to the kitchen and online reservations. From €19.95/month.',
+        'Bring customers to your restaurant. And keep them coming back. Digital menu with videos of the dishes, orders straight to the kitchen and online reservations. From €19.95 + VAT/month.',
       canonical: `${BASE_URL}/us/nexufood`,
       alternate: `${BASE_URL}/nexufood`,
       ogLocale: 'en_US',
