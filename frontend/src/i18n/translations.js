@@ -5,6 +5,8 @@ const translations = {
       services: 'EXEMPLOS',
       nexufood: 'NEXUFOOD',
       novo: 'Novo',
+      // A faixa preta no topo da página inicial, que leva à página da NexuFood
+      faixa: { texto: ', a app para restaurantes', ver: 'Ver' },
       about: 'SOBRE',
       faq: 'FAQ',
       contact: 'CONTACTO',
@@ -89,14 +91,14 @@ const translations = {
       subtitulo: 'Alguns exemplos do que fazemos.',
       indiceTitulo: 'Saltar para',
       // A entrada para a página da NexuFood (/nexufood), a app para
-      // restaurantes: uma etiqueta no índice, ao lado das outras, e um bloco no
-      // fim. Fora de `blocos` de propósito: não salta para um desenho, leva a
-      // outra página.
+      // restaurantes: a primeira etiqueta do índice e o primeiro bloco. Fora
+      // de `blocos` de propósito: os blocos são também a lista de serviços do
+      // rodapé, e este tem um botão que leva a outra página. O título do bloco
+      // é o da página (nexufood.titulo).
       nexufood: {
         indice: 'Restaurantes',
         novo: 'Novo',
         rotulo: 'RESTAURANTES',
-        titulo: 'Traga os clientes até ao seu restaurante. E faça-os voltar.',
         texto: 'NexuFood, um produto Nexugal.',
         botao: 'Conhecer a NexuFood',
         imagem: 'O menu de um restaurante na NexuFood, num telemóvel.',
@@ -426,7 +428,7 @@ const translations = {
         { titulo: 'Reservas', mais: 'online' },
         { titulo: 'Contactar os clientes', mais: 'registo para descontos' },
       ],
-      preco: { antes: 'A partir de', valor: '19,95 €', depois: '/mês' },
+      preco: { antes: 'A partir de', valor: '19,95 €', depois: ' + IVA/mês' },
       botao: 'Falar connosco',
       estilos: 'Cada restaurante com o seu visual.',
       // Só para leitores de ecrã
@@ -475,6 +477,7 @@ const translations = {
       services: 'EXAMPLES',
       nexufood: 'NEXUFOOD',
       novo: 'New',
+      faixa: { texto: ', the restaurant app', ver: 'Discover' },
       about: 'ABOUT',
       faq: 'FAQ',
       contact: 'CONTACT',
@@ -541,7 +544,6 @@ const translations = {
         indice: 'Restaurants',
         novo: 'New',
         rotulo: 'RESTAURANTS',
-        titulo: 'Bring customers to your restaurant. And keep them coming back.',
         texto: 'NexuFood, a Nexugal product.',
         botao: 'Discover NexuFood',
         imagem: 'A restaurant menu in NexuFood, on a phone.',
@@ -821,7 +823,7 @@ const translations = {
         { titulo: 'Reservations', mais: 'online' },
         { titulo: 'Reach your customers', mais: 'sign-up for discounts' },
       ],
-      preco: { antes: 'From', valor: '€19.95', depois: '/month' },
+      preco: { antes: 'From', valor: '€19.95', depois: ' + VAT/month' },
       botao: 'Talk to us',
       estilos: 'Every restaurant with its own look.',
       video: 'A restaurant menu in NexuFood, with the video of a dish playing.',

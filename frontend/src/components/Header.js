@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { anunciarMenu } from '../utils/menuTelemovel';
 import { useAncora } from '../hooks/useAncora';
@@ -13,12 +13,22 @@ function Header() {
   // Na página inicial, o HOME, o EXEMPLOS e o SOBRE descem até à secção. Na
   // página da NexuFood, que usa este mesmo menu, levam à página inicial.
   const ancora = useAncora();
+  const { pathname } = useLocation();
+  // A faixa da NexuFood aparece em todas as páginas com este menu menos na
+  // própria página da NexuFood, para onde ela leva.
+  const mostrarFaixa = pathname.replace(/\/+$/, '') !== enderecoNexuFood(lang);
+  // Fecha-se quando a página desce e quando o menu de telemóvel abre: aí o
+  // cabeçalho volta aos 80px de sempre, e as secções continuam a parar logo
+  // abaixo dele (scroll-padding-top do index.css).
+  const faixaAberta = mostrarFaixa && !isScrolled && !isMenuOpen;
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
     window.addEventListener('scroll', handleScroll);
+    // Quem chega a meio da página (uma secção no endereço, ou a recarregar)
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -68,6 +78,29 @@ function Header() {
           : 'bg-transparent'
       }`}
     >
+      {/* A faixa preta da NexuFood, em todos os tamanhos (pedido do Rui,
+          07/12/2026). Com 36px de altura (h-9): o hero tem esse espaço a mais
+          por cima (Hero.js). */}
+      {mostrarFaixa && (
+        <Link
+          to={enderecoNexuFood(lang)}
+          tabIndex={faixaAberta ? undefined : -1}
+          aria-hidden={faixaAberta ? undefined : true}
+          className={`relative z-50 block overflow-hidden bg-nf-preto text-white transition-[height] duration-300 ${
+            faixaAberta ? 'h-9' : 'h-0'
+          }`}
+        >
+          <span className="mx-auto flex h-9 max-w-7xl items-center justify-center gap-2 whitespace-nowrap px-3 font-sans text-[12px] min-[360px]:text-[13px]">
+            <Novo>{t.nav.novo}</Novo>
+            <span>
+              <b className="font-semibold">NexuFood</b>
+              {t.nav.faixa.texto}
+            </span>
+            <span className="font-semibold underline underline-offset-[3px]">{t.nav.faixa.ver}</span>
+          </span>
+        </Link>
+      )}
+
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 relative z-50">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
