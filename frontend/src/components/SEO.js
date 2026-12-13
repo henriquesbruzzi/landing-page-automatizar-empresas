@@ -199,7 +199,6 @@ const organizationSchema = {
   areaServed: AREA_SERVIDA,
   contactPoint: {
     '@type': 'ContactPoint',
-    telephone: '+351912423912',
     email: 'geral@nexugal.com',
     contactType: 'customer service',
     availableLanguage: ['Portuguese', 'English'],
@@ -235,7 +234,6 @@ const localBusinessSchema = {
   name: 'Nexugal',
   image: `${BASE_URL}/icons/icon-512.png`,
   url: BASE_URL,
-  telephone: '+351912423912',
   email: 'geral@nexugal.com',
   address: {
     '@type': 'PostalAddress',
