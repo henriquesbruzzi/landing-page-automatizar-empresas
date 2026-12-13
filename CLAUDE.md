@@ -505,6 +505,17 @@ comandos vão um por linha. Ver 7.5.
     `Aliases`). A publicação anterior era a `dpl_3nGtntpm5d6hynyWmhsph3VPUpem`
     (a do PR #39). Para voltar a ela, na pasta principal:
     `npx vercel rollback dpl_3nGtntpm5d6hynyWmhsph3VPUpem --yes`.
+  - **A 13/12/2026, cerca das 11h58 (Lisboa), o Claude publicou o `main` com o
+    PR #43** (o merge `064020c`: o número de telemóvel sai do site, 7.45), com
+    `npx vercel --prod --yes`, a pedido do Rui ("Sim, publica o site"):
+    deployment `dpl_9TAgzDPQfMmQ8dwtrQ7pJpBqDrMS`, em
+    `https://nexusgal-laddingpage-qfchs6g3j-nexugal.vercel.app`. O site serve
+    o `main.e18a342f.js`. **Passou à primeira** (confirmado com `npx vercel
+    inspect`: `target production` e o www.nexugal.com e o nexugal.com nos
+    `Aliases`). A publicação anterior era a `dpl_8WZSzTwgcwgRp6c8CfMLtLHT3k2o`
+    (a do PR #41). Para voltar a ela, na pasta principal:
+    `npx vercel rollback dpl_8WZSzTwgcwgRp6c8CfMLtLHT3k2o --yes`. Isso põe o
+    número outra vez no site.
   - **Voltar atrás (rollback): o que é preciso saber**, segundo a documentação da
     Vercel, lida a 06/10:
     - no plano Hobby só se pode voltar à publicação de produção imediatamente
@@ -4804,7 +4815,7 @@ Criado pelo Rui na conta Google `geral@nexugal.com` (7.39), em
 business.google.com, como **empresa que vai ao cliente**, sem morada pública:
 categoria "Business management consultant", áreas Portugal, Braga e mais cinco,
 segunda a sexta das 9h às 18h (o mesmo dos dados estruturados do site), o
-telefone e o site do JSON-LD, a descrição, o N como logótipo e a imagem de
+telefone (apagado a 13/12, 7.45) e o site do JSON-LD, a descrição, o N como logótipo e a imagem de
 partilha como capa. A morada de verificação é a do Rui e não aparece.
 **Verificação pedida a 10/11, até 5 dias.** O crédito de 400 € do Google Ads e
 o Google Workspace ficaram de fora: o Workspace mudava o email do domínio, que
@@ -5045,3 +5056,28 @@ across the country and abroad."), e deixar o resto como está.
 o Google; no browser, sem erros na consola e sem scroll para o lado. No site
 publicado, a frase e a pergunta não aparecem no HTML de `/`, `/us`, `/faq` e
 `/us/faq` nem no JavaScript servido.
+
+### 7.45 O número de telemóvel sai do site (13/12/2026)
+
+PR #43, junto ao `main` no `064020c` e **publicado a 13/12** (secção 6). Pedido
+do Rui: o número de telemóvel dele deixa de estar no site.
+
+- **Onde estava:** no rodapé (`footer.contact.phone`, PT e EN, mostrado no
+  `Footer.js` com um link `tel:`) e no `telephone` dos dados para o Google
+  (`SEO.js`, na `Organization` e no `ProfessionalService`). Procurado em todo o
+  repositório, com e sem espaços e com e sem +351: não estava em mais sítio
+  nenhum (nem no `public/index.html`, nem no backend).
+- **Como ficou:** o "Contacto" do rodapé tem o email e a morada. Os dados para o
+  Google ficam só com o email. **Não voltar a pôr um telefone no site sem o Rui
+  pedir.**
+- **Continua no histórico do git**, que é público. Tirá-lo de lá obrigava a
+  reescrever o histórico do repositório do Henrique; não se fez.
+- **Fora do site:** o Rui tirou o número do LinkedIn (página da empresa e perfil
+  dele). No Perfil da Empresa no Google o número foi apagado a 13/12, mas ficou
+  "Pendente", à espera da revisão do Google, com um aviso de que a revisão está
+  a demorar. Se não sair em alguns dias, é pelo botão de contactar o suporte
+  que lá aparece.
+
+**Verificado no site publicado:** o código-fonte de `/`, `/us`, `/nexufood`,
+`/us/nexufood`, `/faq` e `/contacto` e o JavaScript servido (`064020c`) sem o
+número, sem `tel:` e sem `telephone`; o rodapé de `/us` com o email e a morada.
