@@ -439,7 +439,6 @@ const translations = {
       contact: {
         title: 'Contacto',
         email: 'geral@nexugal.com',
-        phone: '+351 912 423 912',
         address: 'Braga, Portugal',
       },
       links: {
@@ -829,7 +828,6 @@ const translations = {
       contact: {
         title: 'Contact',
         email: 'geral@nexugal.com',
-        phone: '+351 912 423 912',
         address: 'Braga, Portugal',
       },
       links: {
