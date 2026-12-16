@@ -5175,3 +5175,15 @@ uma página inicial nova.
 
 **Por fazer:** pedir ao Google, no Search Console, para reler o
 `sitemap.xml` e indexar a `/sobre`.
+
+### 7.47 A parte inicial da NexuFood no telemóvel fica como está (16/12/2026)
+
+O Rui pediu outro exemplo de desenho para a parte inicial da página da NexuFood
+no telemóvel (até 767px), viu-o ao lado do atual e **escolheu o atual**. Não
+voltar a propor o outro sem ele pedir: era um bloco preto com o título à
+esquerda, o preço e o botão logo por baixo, o telemóvel metade sobre o preto e
+metade sobre o branco, e os cinco pontos em duas colunas.
+
+Nunca esteve no `main` nem no site. O código está só no ramo
+`rui/nexufood-inicio-telemovel` (`d01f334`), no endereço provisório
+`/nexufood-2`.
