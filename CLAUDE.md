@@ -5184,6 +5184,5 @@ voltar a propor o outro sem ele pedir: era um bloco preto com o título à
 esquerda, o preço e o botão logo por baixo, o telemóvel metade sobre o preto e
 metade sobre o branco, e os cinco pontos em duas colunas.
 
-Nunca esteve no `main` nem no site. O código está só no ramo
-`rui/nexufood-inicio-telemovel` (`d01f334`), no endereço provisório
-`/nexufood-2`.
+Nunca esteve no `main` nem no site, e o ramo dele
+(`rui/nexufood-inicio-telemovel`) foi apagado no mesmo dia, a pedido do Rui.
