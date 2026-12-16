@@ -6,8 +6,8 @@ const GESTOS = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 
 /**
  * Leva a página até à secção que vem no endereço, quando se chega com uma:
- * /#sobre, /us#exemplos. É assim que o /sobre antigo cai na secção certa
- * (App.js).
+ * /#processo, /us#exemplos. O /#sobre já não é uma secção: trata dele o
+ * useSobreAntigo.
  *
  * O browser só o faz sozinho se a secção já existir quando a página abre, e
  * aqui não existe: quem a desenha é o React, depois.
@@ -18,9 +18,8 @@ const GESTOS = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
  */
 export function useAncoraAoChegar() {
   useAntesDePintar(() => {
-    // O split protege de um endereço como /#sobre?fbclid=..., que pode
-    // aparecer se o redirecionamento da Vercel juntar a query depois do #
-    // (a documentação não diz onde a põe).
+    // O split protege de um endereço com a query depois do #, como
+    // /#exemplos?fbclid=...
     const id = window.location.hash.slice(1).split('?')[0];
     if (!id) return undefined;
 

@@ -8,9 +8,7 @@ import { semDestaques } from '../utils/destaques';
  *
  * Props:
  *  - lang: 'pt' | 'en'
- *  - page: 'home' | 'contact' | 'faq' | 'privacy' | 'nexufood'
- *    (o 'about' saiu a 02/10/2026, com a página do Sobre: o /sobre leva agora
- *    à secção da página inicial, que usa o SEO da 'home')
+ *  - page: 'home' | 'contact' | 'faq' | 'privacy' | 'nexufood' | 'about'
  *
  * Cada etiqueta tem UM só sítio que a escreve. Quando havia dois (o
  * public/index.html e a biblioteca), cada página ficava com dois canonical, duas
@@ -86,6 +84,14 @@ const seoData = {
       alternate: `${BASE_URL}/us/nexufood`,
       ogLocale: 'pt_PT',
     },
+    // A descrição é o primeiro parágrafo da página (translations.js)
+    about: {
+      title: 'Sobre, Nexugal | O nosso percurso',
+      description: translations.pt.about.paragrafos[0],
+      canonical: `${BASE_URL}/sobre`,
+      alternate: `${BASE_URL}/us/about`,
+      ogLocale: 'pt_PT',
+    },
   },
   en: {
     home: {
@@ -125,6 +131,13 @@ const seoData = {
         'Bring customers to your restaurant. And keep them coming back. Digital menu with videos of the dishes, orders straight to the kitchen and online reservations. From €19.95 + VAT/month.',
       canonical: `${BASE_URL}/us/nexufood`,
       alternate: `${BASE_URL}/nexufood`,
+      ogLocale: 'en_US',
+    },
+    about: {
+      title: 'About, Nexugal | Our journey',
+      description: translations.en.about.paragrafos[0],
+      canonical: `${BASE_URL}/us/about`,
+      alternate: `${BASE_URL}/sobre`,
       ogLocale: 'en_US',
     },
   },
@@ -179,8 +192,8 @@ export function cabecalhoDaPagina(lang = 'pt', page = 'home') {
 }
 
 // Onde a Nexugal trabalha: Portugal inteiro, e também empresas de fora do país.
-// Para o Google e as ferramentas de IA, que leem estes dados; na página diz-o o
-// "O nosso percurso" e a FAQ.
+// Para o Google e as ferramentas de IA, que leem estes dados. Na página já não
+// está escrito em lado nenhum (CLAUDE.md, 7.44).
 const AREA_SERVIDA = [{ '@type': 'Country', name: 'Portugal' }, 'Worldwide'];
 
 // Schema.org JSON-LD — Organization
@@ -259,7 +272,6 @@ const localBusinessSchema = {
   areaServed: AREA_SERVIDA,
   serviceType: [
     'Desenvolvimento Web',
-    'Cibersegurança',
     'Soluções na Nuvem',
     'Consultoria em IA',
     'Análise de Dados',
@@ -314,6 +326,15 @@ function getBreadcrumbs(lang, page) {
     });
   }
 
+  if (page === 'about') {
+    items.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: lang === 'pt' ? 'Sobre' : 'About',
+      item: lang === 'pt' ? `${BASE_URL}/sobre` : `${BASE_URL}/us/about`,
+    });
+  }
+
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -343,17 +364,6 @@ const serviceSchema = {
       position: 2,
       item: {
         '@type': 'Service',
-        name: 'Cibersegurança',
-        description:
-          'Proteção completa dos seus dados e infraestrutura com auditorias, monitorização e estratégias avançadas de segurança.',
-        provider: { '@type': 'Organization', name: 'Nexugal' },
-      },
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      item: {
-        '@type': 'Service',
         name: 'Soluções na Nuvem',
         description:
           'Migração, gestão e otimização de infraestrutura em nuvem para máxima escalabilidade e disponibilidade.',
@@ -362,7 +372,7 @@ const serviceSchema = {
     },
     {
       '@type': 'ListItem',
-      position: 4,
+      position: 3,
       item: {
         '@type': 'Service',
         name: 'Consultoria em IA',
@@ -373,7 +383,7 @@ const serviceSchema = {
     },
     {
       '@type': 'ListItem',
-      position: 5,
+      position: 4,
       item: {
         '@type': 'Service',
         name: 'Análise de Dados',
@@ -384,7 +394,7 @@ const serviceSchema = {
     },
     {
       '@type': 'ListItem',
-      position: 6,
+      position: 5,
       item: {
         '@type': 'Service',
         name: 'Suporte e Manutenção',

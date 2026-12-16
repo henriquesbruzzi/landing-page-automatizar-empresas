@@ -1,8 +1,8 @@
 /* eslint-disable no-console */
 /**
- * Grava a página inicial, a FAQ e a da NexuFood já desenhadas, em português
- * (build/index.html, build/faq/index.html, build/nexufood/index.html) e em
- * inglês (o mesmo, dentro de build/us). Corre no fim do `npm run build`, depois do
+ * Grava a página inicial, a FAQ, a da NexuFood e a do Sobre já desenhadas, em
+ * português (build/index.html, build/faq/index.html, build/nexufood/index.html,
+ * build/sobre/index.html) e em inglês (dentro de build/us). Corre no fim do `npm run build`, depois do
  * react-scripts build. Uma página nova entra em PAGINAS, mais abaixo, e no
  * vercel.json da raiz.
  *
@@ -42,6 +42,8 @@ const PAGINAS = [
   { endereco: '/us/faq', lang: 'en', page: 'faq', destino: path.join('us', 'faq', 'index.html') },
   { endereco: '/nexufood', lang: 'pt', page: 'nexufood', destino: path.join('nexufood', 'index.html') },
   { endereco: '/us/nexufood', lang: 'en', page: 'nexufood', destino: path.join('us', 'nexufood', 'index.html') },
+  { endereco: '/sobre', lang: 'pt', page: 'about', destino: path.join('sobre', 'index.html') },
+  { endereco: '/us/about', lang: 'en', page: 'about', destino: path.join('us', 'about', 'index.html') },
 ];
 
 function falhar(mensagem) {

@@ -3,12 +3,12 @@ import { useLanguage } from '../i18n/LanguageContext';
 
 /**
  * As ligações do menu e do rodapé que descem até uma secção (#exemplos,
- * #sobre) só funcionam na página inicial, que é onde as secções estão.
+ * #processo) só funcionam na página inicial, que é onde as secções estão.
  *
  * Devolve uma função que deixa essas ligações como estão na página inicial e,
- * nas outras páginas que usam o mesmo menu e o mesmo rodapé (a da NexuFood),
- * as faz levar à página inicial, já na secção: #sobre passa a /#sobre (ou
- * /us#sobre). Quem depois faz a página cair na secção é o useAncoraAoChegar.
+ * nas outras páginas que usam o mesmo menu e o mesmo rodapé (NexuFood e
+ * Sobre), as faz levar à página inicial, já na secção: #exemplos passa a
+ * /#exemplos (ou /us#exemplos). Quem depois faz a página cair na secção é o useAncoraAoChegar.
  */
 export function useAncora() {
   const { pathname } = useLocation();

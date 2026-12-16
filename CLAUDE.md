@@ -35,8 +35,8 @@ está na secção 7.
 - `src/components/`
   - `Header` (menu fixo), `Hero` (primeira dobra), `EsquemaIntegracoes` (o
     desenho do hero), `Exemplos` (secção de exemplos), `VisuaisExemplos` (os
-    quatro desenhos dessa secção), `Process` ("Quem somos" e "Como
-    trabalhamos", lado a lado, desde 02/10, 7.18), `CallToAction` (convite
+    quatro desenhos dessa secção), `Process` ("Como trabalhamos", sozinho e a
+    toda a largura, desde 16/12, 7.46), `CallToAction` (convite
     final), `BotaoContactoFlutuante`, `Footer`, `CookieBanner`
   - `ContactPage`, `FAQPage`, `Dropdown` (lista de escolha do formulário de
     contacto). O `About`, o "quem somos" da página do Sobre, saiu a 02/10 (7.18)
@@ -47,11 +47,12 @@ está na secção 7.
 - `src/pages/`: `PrivacyPolicyPage`, `AdminLoginPage`, `AdminLeadsPage`.
   Desde 21/09 (no ramo `rui/velocidade`) a política de privacidade e as duas do
   admin vêm em ficheiros à parte, só quando são abertas (7.11). A `SobrePage`
-  saiu a 02/10 (7.18). A `NexuFoodPage` (a página da NexuFood, desde 04/12,
+  saiu a 02/10 (7.18) e voltou a 16/12, com texto novo (7.46). A `NexuFoodPage` (a página da NexuFood, desde 04/12,
   7.42) vai no ficheiro principal, porque vem já desenhada no HTML
 - `src/hooks/`: `useTypewriter` (o título do hero a escrever-se),
-  `usePrefersReducedMotion`, `useAncoraAoChegar` (quem chega com `/#sobre` cai
-  na secção, 7.18), `useAncora` (no menu e no rodapé, faz as ligações às
+  `usePrefersReducedMotion`, `useAncoraAoChegar` (quem chega com `/#exemplos` cai
+  na secção, 7.18), `useSobreAntigo` (quem chega com `/#sobre` vai para a página
+  do Sobre, 7.46), `useAncora` (no menu e no rodapé, faz as ligações às
   secções levarem à página inicial quando se está noutra página, 7.42),
   `useRevealOnScroll` (sem uso, ver 7.4)
 - `src/utils/`: `avisoCookies.js` (liga o aviso de cookies ao botão flutuante),
@@ -81,17 +82,18 @@ está na secção 7.
 - `tailwind.config.js`: cores e tipografia. As cores estão repetidas em
   `src/index.css` (ver 7.1)
 
-Rotas: `/`, `/contacto`, `/faq`, `/privacidade`, `/nexufood`; em inglês `/us`,
-`/us/contact`, `/us/faq`, `/us/privacy`, `/us/nexufood`; e `/admin/login`,
+Rotas: `/`, `/sobre`, `/contacto`, `/faq`, `/privacidade`, `/nexufood`; em inglês
+`/us`, `/us/about`, `/us/contact`, `/us/faq`, `/us/privacy`, `/us/nexufood`; e `/admin/login`,
 `/admin/leads`. A `/nexufood` é a página da NexuFood, a app para restaurantes
 da Nexugal (desde 04/12, 7.42).
-O `/sobre` e o `/us/about` já não são páginas: desde 02/10 levam à secção
-`#sobre` da página inicial (7.18).
+O `/sobre` e o `/us/about` voltaram a ser páginas a 16/12 (7.46); entre 02/10 e
+essa data levavam à secção `#sobre` da página inicial (7.18).
 
 **Desde 07/11 (7.32), `/`, `/us`, `/faq` e `/us/faq` chegam já desenhadas no
 HTML**, geradas no fim do `npm run build` por `frontend/scripts/pre-renderizar.js`.
 As outras rotas recebem o `build/app.html`, com o `#root` vazio, como antes.
-**Desde 04/12 (7.42), também a `/nexufood` e a `/us/nexufood`.**
+**Desde 04/12 (7.42), também a `/nexufood` e a `/us/nexufood`, e desde 16/12
+(7.46) a `/sobre` e a `/us/about`.**
 
 ### Backend (`backend/`)
 
@@ -1704,8 +1706,10 @@ por iniciativa própria; se incomodarem, é decisão do Rui.
   manual.", 7.27. O título e o texto alternativo ficaram. O texto alternativo
   mudou a 07/11, com a imagem nova: "Nexugal. A sua empresa em piloto
   automático.", EN "Nexugal. Your business on autopilot.", 7.32.)
-- **Os seis serviços do JSON-LD ficam** (16/09), mesmo sem cartões na página, e
-  o "24/7" também.
+- **Os serviços do JSON-LD ficam** (16/09), mesmo sem cartões na página, e o
+  "24/7" também. Eram seis; a 16/12 saiu a cibersegurança, de todo o site (7.46).
+- **O Sobre é uma página à parte** (16/12/2026, 7.46). Substitui a decisão de
+  02/10/2026 de o ter na página inicial (7.18).
 - **Rótulos do stock (16/09):** NO PROGRAMA 19, NA LOJA/ARMAZÉM 12 (EN IN THE
   SYSTEM, IN THE SHOP/WAREHOUSE). O inglês leva um ponto de quebra invisível
   depois da barra (18/09, escolha do Rui entre três saídas): o texto não muda,
@@ -1934,10 +1938,9 @@ Não apagar sem o Rui decidir.
   `id="contacto-final"` no `CallToAction.js`. Mudar o nome de um deles não parte
   nada à vista: o botão simplesmente deixa de aparecer, ou de desaparecer. Os ids
   estão em constantes no topo do `BotaoContactoFlutuante.js`.
-- **O SOBRE do menu e do rodapé, e o `/sobre` antigo, dependem do id `sobre`**,
-  que está na secção do `Process.js`; o "Como trabalhamos" do rodapé depende do
-  id `processo`, que está na coluna dos passos (7.18). Mudar o nome de um deles
-  também não dá erro nenhum: a ligação simplesmente deixa de descer.
+- **O "Como trabalhamos" do rodapé depende do id `processo`**, na secção do
+  `Process.js` (7.46). Mudar-lhe o nome não dá erro nenhum: a ligação
+  simplesmente deixa de descer.
 - **O menu de cima está no limite aos 1024px** (7.29). Em português pede 713px,
   e aos 1024px sobram 42px entre o logótipo e o HOME. Um item novo, ou um texto
   mais comprido, parte-o outra vez sem erro nenhum à vista: refazer a conta e,
@@ -1961,11 +1964,13 @@ Não apagar sem o Rui decidir.
   ficou presa 30 minutos, duas vezes, a 04/12. Para saber o que o Google
   respondeu, fazer o pedido dentro da página (`fetch` num `evaluate`) com um
   limite de tempo, ou olhar para o que o formulário mostra.
-- **O `/sobre` e o `/us/about` são redirecionados em dois sítios** (7.19): no
-  `vercel.json` da raiz, com um 308, que é o que vale no site publicado; e no
-  `App.js`, que é o que vale no `npm start` (não lê o `vercel.json`) e apanha o
-  que o servidor deixa passar, como `/sobre/` ou `/Sobre`. Mudar o destino
-  obriga a mudar nos dois.
+- **Há browsers com o redirecionamento antigo do `/sobre` guardado** (7.46).
+  Desde 03/10/2026, e até o 7.46 ser publicado, a Vercel responde ao `/sobre`
+  com um 308, que é permanente, para `/#sobre`. Por isso a passagem do `/#sobre` para a página
+  (`useSobreAntigo.js`) faz-se com a navegação do react-router, **nunca com
+  `window.location`**: esses browsers ficavam em ciclo entre os dois endereços.
+  Pela mesma razão, as ligações ao Sobre são `Link`, e não `<a href>`. Não
+  voltar a pôr um redirecionamento do `/sobre` no `vercel.json`.
 - **Os nomes das fases do "Como trabalhamos" estão escritos duas vezes** no
   `translations.js`: nos passos (`process.steps`) e na resposta da FAQ sobre o
   processo, que os repete por extenso, em PT e em EN. A resposta sobre os prazos
@@ -3307,6 +3312,8 @@ travessões no `translations.js`; auditoria de contraste de 7.5 em `/sobre` a
 Sobre.
 
 ### 7.18 O "quem somos" passa para a página inicial, e a página do Sobre sai (02/10/2026)
+
+**Substituído a 16/12/2026 (7.46): o Sobre voltou a ter página própria.**
 
 Ramo `rui/quem-somos-na-inicial`, com Pull Request aberto e **por juntar**: é
 uma mudança que se vê, e o Rui pediu para a ver em local antes do merge e da
@@ -5084,3 +5091,67 @@ do Rui: o número de telemóvel dele deixa de estar no site.
 **Verificado no site publicado:** o código-fonte de `/`, `/us`, `/nexufood`,
 `/us/nexufood`, `/faq` e `/contacto` e o JavaScript servido (`064020c`) sem o
 número, sem `tel:` e sem `telephone`; o rodapé de `/us` com o email e a morada.
+
+### 7.46 O Sobre outra vez em página própria, a cibersegurança fora, e "Opções como:" (16/12/2026)
+
+Ramo `rui/correcoes-e-sobre`, **por juntar e por publicar**: o Rui vê primeiro a
+pré-visualização. Pedido dele, com o texto do Sobre escrito por ele.
+
+**Decisão que muda: o Sobre volta a ser uma página à parte.** Substitui a de
+02/10/2026 (7.18), que o tinha posto na página inicial.
+
+#### A página do Sobre (`pages/SobrePage.js`, `/sobre` e `/us/about`)
+
+- O texto português é o do Rui, palavra por palavra, em `about.paragrafos` no
+  `translations.js`. O inglês foi escrito pelo Claude, **para o Rui rever**. O
+  título é "O nosso percurso" (EN "Our journey") e a etiqueta "Quem somos".
+- Saiu o texto antigo ("Desde 2025", "mais de 20 clientes") e o "Ler mais" do
+  telemóvel. O texto novo diz "Começámos em 2026" e "o nosso foco são os
+  restaurantes". Sem destaques a azul: o Rui não os pediu neste texto.
+- Tem o menu de cima e o rodapé do site, como a NexuFood, e a bandeira fica na
+  própria página (`PARES`, no `LanguageContext.js`).
+- O SOBRE do menu e o "Sobre" do rodapé levam à página, sempre com `Link`.
+- Vem já desenhada no HTML (`PAGINAS` do `pre-renderizar.js` e `vercel.json`).
+  No `SEO.js` é a `about`: título "Sobre, Nexugal | O nosso percurso", e a
+  descrição é o primeiro parágrafo da página, lido do `translations.js`. O
+  `sitemap.xml` ganhou as duas páginas (são doze).
+- **Saíram os redirecionamentos** de `/sobre` e `/us/about`, no `vercel.json` e
+  no `App.js`. Agora é ao contrário: quem chega a `/#sobre` ou `/us#sobre` vai
+  para a página (`hooks/useSobreAntigo.js`).
+
+#### "Como trabalhamos" sozinho
+
+A secção ocupa a largura toda e tem o id `processo` (o id `sobre` deixou de
+existir). A partir de 1024px os quatro passos ficam lado a lado, com a linha
+deitada a ligar os círculos; abaixo disso ficam ao alto, como estavam. O título
+passou ao tamanho dos outros títulos de secção (48px no computador, eram 36).
+
+#### A cibersegurança saiu do site
+
+Decisão do Rui. Saiu da resposta da FAQ sobre os serviços (PT e EN), do
+`serviceType` e da lista de serviços do `SEO.js` (são cinco, com as posições
+renumeradas) e das palavras-chave do `index.html`. **Não voltar a pô-la.** Os
+outros serviços ficaram como estavam.
+
+#### A página da NexuFood
+
+- "Opções como:" (EN "Options such as:"), em `nexufood.opcoes`, por cima dos
+  cinco pontos: abaixo de 1024px logo acima da lista, a partir daí ao centro das
+  duas colunas, por cima do telemóvel.
+- "Contactar os clientes" diz "fidelizações e ofertas promocionais" (EN "loyalty
+  and promotional offers"); era "registo para descontos".
+- "Cada restaurante com o seu visual" perdeu o ponto final, nas duas línguas.
+
+#### Verificado em local
+
+Num servidor que segue o `vercel.json`, a 375, 1024 e 1440px, em PT e EN, na
+página inicial, no Sobre, na NexuFood e na FAQ: sem scroll para o lado e sem
+erros na consola; auditoria de contraste de 7.5 sem falhas nas três primeiras.
+`CI=true npm run build` e teste de contraste, 18 de 18. `/#sobre`, `/us#sobre`,
+`/#sobre?fbclid=1` e `/?a=1#sobre` acabam na página certa. **O browser com o 308
+antigo guardado foi simulado** (o `/sobre` a responder sempre com o
+redirecionamento para `/#sobre`): chega à página com um só pedido, sem ciclo,
+também ao recarregar.
+
+**Depois de publicar:** pedir ao Google, no Search Console, para reler o
+`sitemap.xml` e indexar a `/sobre`.

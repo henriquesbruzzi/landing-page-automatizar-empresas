@@ -187,7 +187,13 @@ function NexuFoodPage() {
             </h1>
 
             <div className="mt-12 grid grid-cols-1 justify-items-center text-left lg:mt-20 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:justify-items-stretch">
-              <ul className="mt-11 w-full max-w-[520px] lg:mt-0 lg:flex lg:max-w-none lg:flex-col lg:justify-around lg:py-[50px]">
+              {/* No telemóvel fica entre o telemóvel desenhado (order-first) e
+                  a lista; no computador, numa linha só sua por cima de tudo,
+                  ao centro das duas colunas */}
+              <p className="mt-11 w-full max-w-[520px] font-display text-[20px] font-semibold leading-[1.2] tracking-[-0.02em] lg:col-span-3 lg:mb-10 lg:mt-0 lg:max-w-none lg:text-center lg:text-[24px]">
+                {n.opcoes}
+              </p>
+              <ul className="mt-2 w-full max-w-[520px] lg:mt-0 lg:flex lg:max-w-none lg:flex-col lg:justify-around lg:py-[50px]">
                 {n.pontos.slice(0, 3).map((ponto) => (
                   <Ponto key={ponto.titulo} ponto={ponto} lado="esquerda" />
                 ))}

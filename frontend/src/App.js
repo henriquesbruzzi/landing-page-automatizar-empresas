@@ -1,7 +1,8 @@
 import React, { lazy, Suspense } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { useAncoraAoChegar } from './hooks/useAncoraAoChegar';
+import { useSobreAntigo } from './hooks/useSobreAntigo';
 import SEO from './components/SEO';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -14,6 +15,7 @@ import FAQPage from './components/FAQPage';
 import CookieBanner from './components/CookieBanner';
 import BotaoContactoFlutuante from './components/BotaoContactoFlutuante';
 import NexuFoodPage from './pages/NexuFoodPage';
+import SobrePage from './pages/SobrePage';
 
 // Páginas que quase nenhum visitante abre vêm num ficheiro à parte, que só
 // descarrega quando alguém as pede. Até 21/09/2026 iam no ficheiro principal, e
@@ -35,8 +37,10 @@ function RequireAdminAuth({ children }) {
 }
 
 function Layout({ lang }) {
-  // Quem chega com uma secção no endereço (/#sobre) cai nela
+  // Quem chega com uma secção no endereço (/#exemplos) cai nela
   useAncoraAoChegar();
+  // O /#sobre já não é uma secção: leva à página do Sobre
+  useSobreAntigo(lang);
 
   return (
     <>
@@ -146,14 +150,26 @@ function App() {
           }
         />
 
-        {/* O "quem somos" foi uma página à parte até 02/10/2026 e passou a
-            secção da página inicial. Os endereços antigos levam à secção,
-            para não partir ligações que andem por aí. No site publicado quem
-            redireciona primeiro é a Vercel, com um 308 (vercel.json da raiz);
-            estas duas rotas ficam para o npm start, que não lê o vercel.json.
-            Mudar o destino obriga a mudar nos dois sítios. */}
-        <Route path="/sobre" element={<Navigate to="/#sobre" replace />} />
-        <Route path="/us/about" element={<Navigate to="/us#sobre" replace />} />
+        {/* Sobre. Também vem já desenhada no HTML, e por isso também vai no
+            ficheiro principal. */}
+        <Route
+          path="/sobre"
+          element={
+            <>
+              <SEO lang="pt" page="about" />
+              <SobrePage />
+            </>
+          }
+        />
+        <Route
+          path="/us/about"
+          element={
+            <>
+              <SEO lang="en" page="about" />
+              <SobrePage />
+            </>
+          }
+        />
 
         {/* Admin — Login */}
         <Route
