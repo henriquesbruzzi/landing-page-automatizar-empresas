@@ -10,9 +10,12 @@ function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const { lang, t, toggleLanguage } = useLanguage();
   const navigate = useNavigate();
-  // Na página inicial, o HOME, o EXEMPLOS e o SOBRE descem até à secção. Na
-  // página da NexuFood, que usa este mesmo menu, levam à página inicial.
+  // Na página inicial, o HOME e o EXEMPLOS descem até à secção. Nas outras
+  // páginas com este mesmo menu (NexuFood e Sobre), levam à página inicial.
   const ancora = useAncora();
+  // Sempre com Link, e não <a href>: há browsers com o redirecionamento antigo
+  // do /sobre guardado (useSobreAntigo.js), e o Link não pede nada ao servidor.
+  const enderecoSobre = lang === 'pt' ? '/sobre' : '/us/about';
   const { pathname } = useLocation();
   // A faixa da NexuFood aparece em todas as páginas com este menu menos na
   // própria página da NexuFood, para onde ela leva.
@@ -144,13 +147,13 @@ function Header() {
               <Novo className="absolute -top-[15px] -right-[26px]">{t.nav.novo}</Novo>
               <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-nf-vermelho group-hover:w-full transition-all duration-300"></span>
             </Link>
-            <a
-              href={ancora('#sobre')}
+            <Link
+              to={enderecoSobre}
               className="text-texto text-sm tracking-[0.15em] hover:text-azul-profundo transition-all duration-300 relative group"
             >
               {t.nav.about}
               <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-azul-medio group-hover:w-full transition-all duration-300"></span>
-            </a>
+            </Link>
             <button
               onClick={() => navigate(lang === 'pt' ? '/faq' : '/us/faq')}
               className="text-texto text-sm tracking-[0.15em] hover:text-azul-profundo transition-all duration-300 relative group cursor-pointer"
@@ -245,13 +248,13 @@ function Header() {
             {t.nav.nexufood}
             <Novo className="absolute left-full top-1/2 ml-2 -translate-y-1/2">{t.nav.novo}</Novo>
           </Link>
-          <a
-            href={ancora('#sobre')}
+          <Link
+            to={enderecoSobre}
             onClick={() => setIsMenuOpen(false)}
             className="text-texto text-xl tracking-widest text-center sm:text-2xl sm:tracking-[0.2em] hover:text-azul-medio transition-all duration-300"
           >
             {t.nav.about}
-          </a>
+          </Link>
           <button
             onClick={() => {
               setIsMenuOpen(false);

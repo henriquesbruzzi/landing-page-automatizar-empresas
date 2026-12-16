@@ -7,6 +7,7 @@ const LanguageContext = createContext();
 // Páginas com menu de cima além da inicial: português -> inglês
 const PARES = {
   '/nexufood': '/us/nexufood',
+  '/sobre': '/us/about',
 };
 
 export function LanguageProvider({ children }) {

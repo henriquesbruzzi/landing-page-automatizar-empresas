@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useAncora } from '../hooks/useAncora';
 import Entrada from './Entrada';
@@ -41,8 +41,8 @@ function Footer() {
   const { lang, t } = useLanguage();
   const navigate = useNavigate();
   const f = t.footer;
-  // Na página da NexuFood, que usa este mesmo rodapé, as ligações às secções
-  // levam à página inicial
+  // Nas outras páginas que usam este mesmo rodapé (NexuFood e Sobre), as
+  // ligações às secções levam à página inicial
   const ancora = useAncora();
   const redes = Object.keys(ICONES_REDES).filter((rede) => REDES[rede]);
 
@@ -101,13 +101,23 @@ function Footer() {
             <ul className="space-y-3">
               {f.links.items.map((link, index) => (
                 <li key={index}>
-                  <a
-                    href={ancora(link.href)}
-                    className="text-texto text-sm hover:text-azul-medio transition-colors duration-300 flex items-center gap-2 group"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-azul-claro group-hover:bg-azul-medio transition-colors duration-300"></span>
-                    {link.label}
-                  </a>
+                  {link.href.startsWith('#') ? (
+                    <a
+                      href={ancora(link.href)}
+                      className="text-texto text-sm hover:text-azul-medio transition-colors duration-300 flex items-center gap-2 group"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-azul-claro group-hover:bg-azul-medio transition-colors duration-300"></span>
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className="text-texto text-sm hover:text-azul-medio transition-colors duration-300 flex items-center gap-2 group"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-azul-claro group-hover:bg-azul-medio transition-colors duration-300"></span>
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
               <li>

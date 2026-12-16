@@ -320,31 +320,22 @@ const translations = {
       back: 'Voltar ao início',
       logo: 'Nexugal, ir para a página inicial',
     },
-    // A coluna da esquerda da secção "Como trabalhamos", na página inicial.
-    // Até 02/10/2026 era uma página à parte, o /sobre.
+    // A página do Sobre (/sobre e /us/about). O texto português é do Rui,
+    // palavra por palavra.
     about: {
       subtitle: 'Quem somos',
-      historia: {
-        titulo: 'O nosso percurso',
-        // Um parágrafo por entrada, pela ordem em que aparecem. O que fica
-        // entre [ ] sai a azul, sem os parênteses retos. No telemóvel só se vê
-        // o primeiro, e os outros abrem com o "Ler mais". Uma entrada que seja
-        // uma lista de frases é um parágrafo só, com cada frase na sua linha.
-        paragrafos: [
-          'Desde 2025, a Nexugal já trabalhou com [mais de 20 clientes], de clínicas e escritórios de advogados a empresas de transporte, serviços e lojas online. Cada negócio tem os seus desafios, mas o padrão repete-se: processos que consomem tempo e atenção que deviam estar no crescimento.',
-          'Em todos os setores fazemos o mesmo: identificar o [trabalho repetitivo], eliminar tarefas desnecessárias e tornar as operações mais eficientes através da tecnologia.',
-          'Da contabilidade aos relatórios, passando pelo apoio ao cliente, pelo stock, pelas encomendas, pela faturação e pelas cobranças, já automatizámos grande parte do dia a dia de uma empresa, e há sempre mais para automatizar.',
-          [
-            'Mais do que automatizar processos, o nosso objetivo é [dar tempo de volta às empresas].',
-            'Tempo para as equipas se concentrarem no que importa.',
-            'Tempo para os gestores decidirem melhor.',
-            'Tempo para o negócio crescer.',
-          ],
-          'Seja qual for o setor ou a dimensão, a missão é a mesma: transformar processos complexos e repetitivos em operações simples e automáticas.',
+      titulo: 'O nosso percurso',
+      // Um parágrafo por entrada, pela ordem em que aparecem. Uma entrada que
+      // seja uma lista de frases é um parágrafo só, com cada frase na sua linha.
+      paragrafos: [
+        'Começámos em 2026 a automatizar o dia a dia das empresas. Hoje, o nosso foco são os restaurantes.',
+        'O pedido que demora a chegar à cozinha. O telefone a tocar com reservas a meio do serviço. O cliente que gostou e nunca mais voltou. Foi para isto que criámos a NexuFood: menu com vídeos dos pratos, pedidos direto para a cozinha, reservas online e descontos para quem volta, tudo na mesma aplicação.',
+        [
+          'Trazemos a experiência de outros setores: um sistema para uma empresa de manutenção, a contabilidade e o apoio ao cliente de lojas online, entre outros.',
+          'Cada negócio tem os seus desafios, mas o padrão repete-se: processos que consomem tempo e atenção que deviam estar no crescimento.',
         ],
-      },
-      lerMais: 'Ler mais',
-      lerMenos: 'Ler menos',
+        'Num restaurante, esse tempo é para quem está sentado à mesa.',
+      ],
     },
     faq: {
       subtitle: 'Perguntas Frequentes',
@@ -353,12 +344,12 @@ const translations = {
       description: 'Encontre respostas para as perguntas mais comuns sobre os nossos serviços, processos e formas de trabalho.',
       back: '← Voltar ao início',
       // Nas respostas, o que fica entre [ ] sai a azul e a negrito na página,
-      // como no "Quem somos": no máximo 2 por resposta, e nada nas perguntas.
+      // (utils/destaques.js): no máximo 2 por resposta, e nada nas perguntas.
       // Os dados da FAQ para o Google recebem o texto sem as marcas (SEO.js).
       items: [
         {
           question: 'Que tipo de serviços a Nexugal oferece?',
-          answer: 'Oferecemos uma gama completa de serviços tecnológicos, com foco em tirar das empresas o trabalho manual e repetitivo: [automação de processos] (faturas, encomendas, pedidos de clientes, stock e relatórios deixam de passar à mão), consultoria em [inteligência artificial] aplicada ao negócio, ligação entre os programas que a empresa já usa (ERP, contabilidade, loja online), desenvolvimento web (sites, aplicações e plataformas), análise de dados com dashboards personalizados, cibersegurança (auditorias, monitorização e proteção de dados), soluções cloud (migração e gestão) e suporte técnico contínuo 24/7.',
+          answer: 'Oferecemos uma gama completa de serviços tecnológicos, com foco em tirar das empresas o trabalho manual e repetitivo: [automação de processos] (faturas, encomendas, pedidos de clientes, stock e relatórios deixam de passar à mão), consultoria em [inteligência artificial] aplicada ao negócio, ligação entre os programas que a empresa já usa (ERP, contabilidade, loja online), desenvolvimento web (sites, aplicações e plataformas), análise de dados com dashboards personalizados, soluções cloud (migração e gestão) e suporte técnico contínuo 24/7.',
         },
         {
           question: 'Quanto tempo demora um projeto de desenvolvimento web?',
@@ -415,6 +406,8 @@ const translations = {
       produto: 'um produto Nexugal',
       // Uma frase por linha
       titulo: ['Traga os clientes até ao seu restaurante.', 'E faça-os voltar.'],
+      // Por cima dos cinco pontos
+      opcoes: 'Opções como:',
       // Os três primeiros ficam à esquerda do telemóvel e os dois últimos à
       // direita (no telemóvel, todos por baixo, por esta ordem)
       pontos: [
@@ -422,11 +415,11 @@ const translations = {
         { titulo: 'Ligação à equipa do restaurante', mais: 'com os avisos na hora' },
         { titulo: 'Pedidos', mais: 'direto para a cozinha' },
         { titulo: 'Reservas', mais: 'online' },
-        { titulo: 'Contactar os clientes', mais: 'registo para descontos' },
+        { titulo: 'Contactar os clientes', mais: 'fidelizações e ofertas promocionais' },
       ],
       preco: { antes: 'A partir de', valor: '19,95 €', depois: ' + IVA/mês' },
       botao: 'Falar connosco',
-      estilos: 'Cada restaurante com o seu visual.',
+      estilos: 'Cada restaurante com o seu visual',
       // Só para leitores de ecrã
       video: 'O menu de um restaurante na NexuFood, com o vídeo de um prato a correr.',
       menu: 'O menu de um restaurante na NexuFood, no estilo {estilo}.',
@@ -447,7 +440,7 @@ const translations = {
           { label: 'Home', href: '#home' },
           { label: 'Exemplos', href: '#exemplos' },
           { label: 'Como trabalhamos', href: '#processo' },
-          { label: 'Sobre', href: '#sobre' },
+          { label: 'Sobre', href: '/sobre' },
         ],
       },
       legalLinks: [
@@ -732,23 +725,16 @@ const translations = {
     },
     about: {
       subtitle: 'Who we are',
-      historia: {
-        titulo: 'Our journey',
-        paragrafos: [
-          'Since 2025, Nexugal has worked with [more than 20 clients], from clinics and law firms to transport companies, service businesses and online stores. Every business has its own challenges, but the pattern repeats itself: processes that eat up time and attention that should be going into growth.',
-          'In every sector we do the same: identify the [repetitive work], eliminate unnecessary tasks and make operations more efficient through technology.',
-          'From accounting to reporting, through customer support, stock, orders, invoicing and collections, we have already automated a large part of a company\'s day-to-day, and there is always more to automate.',
-          [
-            'More than automating processes, our goal is to [give time back to businesses].',
-            'Time for teams to focus on what matters.',
-            'Time for managers to make better decisions.',
-            'Time for the business to grow.',
-          ],
-          'Whatever the sector or size, the mission is the same: to turn complex, repetitive processes into simple, automatic operations.',
+      titulo: 'Our journey',
+      paragrafos: [
+        'We started in 2026, automating the day-to-day work of businesses. Today, our focus is restaurants.',
+        'The order that takes too long to reach the kitchen. The phone ringing with reservations in the middle of service. The customer who enjoyed it and never came back. This is why we created NexuFood: a menu with videos of the dishes, orders straight to the kitchen, online reservations and discounts for those who return, all in the same app.',
+        [
+          'We bring experience from other sectors: a system for a maintenance company, accounting and customer support for online stores, among others.',
+          'Every business has its own challenges, but the pattern repeats itself: processes that eat up time and attention that should be going into growth.',
         ],
-      },
-      lerMais: 'Read more',
-      lerMenos: 'Read less',
+        'In a restaurant, that time is for the people sitting at the table.',
+      ],
     },
     faq: {
       subtitle: 'Frequently Asked Questions',
@@ -759,7 +745,7 @@ const translations = {
       items: [
         {
           question: 'What type of services does Nexugal offer?',
-          answer: 'We offer a complete range of technology services, focused on taking manual, repetitive work out of businesses: [process automation] (invoices, orders, customer requests, stock and reports are no longer handled by hand), consulting on [artificial intelligence] applied to the business, connecting the systems the company already uses (ERP, accounting, online store), web development (websites, applications and platforms), data analytics with customized dashboards, cybersecurity (audits, monitoring and data protection), cloud solutions (migration and management) and continuous 24/7 technical support.',
+          answer: 'We offer a complete range of technology services, focused on taking manual, repetitive work out of businesses: [process automation] (invoices, orders, customer requests, stock and reports are no longer handled by hand), consulting on [artificial intelligence] applied to the business, connecting the systems the company already uses (ERP, accounting, online store), web development (websites, applications and platforms), data analytics with customized dashboards, cloud solutions (migration and management) and continuous 24/7 technical support.',
         },
         {
           question: 'How long does a web development project take?',
@@ -807,16 +793,17 @@ const translations = {
     nexufood: {
       produto: 'a Nexugal product',
       titulo: ['Bring customers to your restaurant.', 'And keep them coming back.'],
+      opcoes: 'Options such as:',
       pontos: [
         { titulo: 'Digital, dynamic menu', mais: 'with videos of the dishes' },
         { titulo: 'Connected to the restaurant team', mais: 'with alerts as they happen' },
         { titulo: 'Orders', mais: 'straight to the kitchen' },
         { titulo: 'Reservations', mais: 'online' },
-        { titulo: 'Reach your customers', mais: 'sign-up for discounts' },
+        { titulo: 'Reach your customers', mais: 'loyalty and promotional offers' },
       ],
       preco: { antes: 'From', valor: '€19.95', depois: ' + VAT/month' },
       botao: 'Talk to us',
-      estilos: 'Every restaurant with its own look.',
+      estilos: 'Every restaurant with its own look',
       video: 'A restaurant menu in NexuFood, with the video of a dish playing.',
       menu: 'A restaurant menu in NexuFood, in the {estilo} style.',
     },
@@ -836,7 +823,7 @@ const translations = {
           { label: 'Home', href: '#home' },
           { label: 'Examples', href: '#exemplos' },
           { label: 'How we work', href: '#processo' },
-          { label: 'About', href: '#sobre' },
+          { label: 'About', href: '/us/about' },
         ],
       },
       legalLinks: [

@@ -4,8 +4,7 @@ import React from 'react';
  * Destaques no texto corrido.
  *
  * O que fica entre [ ] no translations.js sai a azul e a negrito, sem os
- * parênteses retos. Serve a coluna "Quem somos" (Process.js) e as respostas da
- * FAQ (FAQPage.js).
+ * parênteses retos. Serve as respostas da FAQ (FAQPage.js).
  *
  * Azul-médio, e não o azul-vivo dos títulos: o azul-vivo só passa o contraste
  * em letra grande, e isto é texto corrido (3,1 para 1 sobre o fundo neve, para
