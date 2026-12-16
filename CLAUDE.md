@@ -2114,10 +2114,13 @@ O PowerShell que vem com o Windows (5.1) **não aceita `&&`**. Correr uma linha 
 cada vez:
 
 ```powershell
-cd C:\Users\ruipe\GitHub\landing-page-automatizar-empresas\frontend
+cd C:\Users\ruipe\GitHub\site-nexugal\frontend
 npm install
 npm start
 ```
+
+(A pasta chamava-se `landing-page-automatizar-empresas` até 16/12/2026. O
+repositório no GitHub continua com esse nome.)
 
 Abre em http://localhost:3000. Para parar: `Ctrl+C` no terminal.
 
