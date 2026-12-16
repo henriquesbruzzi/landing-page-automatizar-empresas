@@ -518,6 +518,17 @@ comandos vão um por linha. Ver 7.5.
     (a do PR #41). Para voltar a ela, na pasta principal:
     `npx vercel rollback dpl_8WZSzTwgcwgRp6c8CfMLtLHT3k2o --yes`. Isso põe o
     número outra vez no site.
+  - **A 16/12/2026, às 23h21 (Lisboa), o Claude publicou o `main` com o PR #46**
+    (o merge `b4c8c05`: o Sobre em página própria, a cibersegurança fora e
+    "Opções como:" na NexuFood, 7.46), com `npx vercel --prod --yes`, autorizado
+    pelo Rui: deployment `dpl_9Dmpg3DFnCTpQyMn5VNmz2wBtcuq`, em
+    `https://nexusgal-laddingpage-3flfxjeu7-nexugal.vercel.app`. O site serve o
+    `main.b3a2d356.js`. **Passou à primeira** (confirmado com `npx vercel
+    inspect`: `target production` e o www.nexugal.com e o nexugal.com nos
+    `Aliases`). A publicação anterior era a `dpl_9TAgzDPQfMmQ8dwtrQ7pJpBqDrMS`
+    (a do PR #43). Para voltar a ela, na pasta principal:
+    `npx vercel rollback dpl_9TAgzDPQfMmQ8dwtrQ7pJpBqDrMS --yes`. Isso repõe
+    também o redirecionamento do `/sobre` para `/#sobre`.
   - **Voltar atrás (rollback): o que é preciso saber**, segundo a documentação da
     Vercel, lida a 06/10:
     - no plano Hobby só se pode voltar à publicação de produção imediatamente
@@ -1965,8 +1976,7 @@ Não apagar sem o Rui decidir.
   respondeu, fazer o pedido dentro da página (`fetch` num `evaluate`) com um
   limite de tempo, ou olhar para o que o formulário mostra.
 - **Há browsers com o redirecionamento antigo do `/sobre` guardado** (7.46).
-  Desde 03/10/2026, e até o 7.46 ser publicado, a Vercel responde ao `/sobre`
-  com um 308, que é permanente, para `/#sobre`. Por isso a passagem do `/#sobre` para a página
+  Entre 03/10 e 16/12/2026 a Vercel respondeu ao `/sobre` com um 308, que é permanente, para `/#sobre`. Por isso a passagem do `/#sobre` para a página
   (`useSobreAntigo.js`) faz-se com a navegação do react-router, **nunca com
   `window.location`**: esses browsers ficavam em ciclo entre os dois endereços.
   Pela mesma razão, as ligações ao Sobre são `Link`, e não `<a href>`. Não
@@ -5094,8 +5104,8 @@ número, sem `tel:` e sem `telephone`; o rodapé de `/us` com o email e a morada
 
 ### 7.46 O Sobre outra vez em página própria, a cibersegurança fora, e "Opções como:" (16/12/2026)
 
-Ramo `rui/correcoes-e-sobre`, **por juntar e por publicar**: o Rui vê primeiro a
-pré-visualização. Pedido dele, com o texto do Sobre escrito por ele.
+PR #46, junto ao `main` no `b4c8c05` e **publicado a 16/12** (secção 6). Pedido do
+Rui, com o texto do Sobre escrito por ele, aprovado na pré-visualização.
 
 **Decisão que muda: o Sobre volta a ser uma página à parte.** Substitui a de
 02/10/2026 (7.18), que o tinha posto na página inicial.
@@ -5103,7 +5113,7 @@ pré-visualização. Pedido dele, com o texto do Sobre escrito por ele.
 #### A página do Sobre (`pages/SobrePage.js`, `/sobre` e `/us/about`)
 
 - O texto português é o do Rui, palavra por palavra, em `about.paragrafos` no
-  `translations.js`. O inglês foi escrito pelo Claude, **para o Rui rever**. O
+  `translations.js`. O inglês foi escrito pelo Claude e aprovado pelo Rui. O
   título é "O nosso percurso" (EN "Our journey") e a etiqueta "Quem somos".
 - Saiu o texto antigo ("Desde 2025", "mais de 20 clientes") e o "Ler mais" do
   telemóvel. O texto novo diz "Começámos em 2026" e "o nosso foco são os
@@ -5153,5 +5163,15 @@ antigo guardado foi simulado** (o `/sobre` a responder sempre com o
 redirecionamento para `/#sobre`): chega à página com um só pedido, sem ciclo,
 também ao recarregar.
 
-**Depois de publicar:** pedir ao Google, no Search Console, para reler o
+**Verificado no site publicado:** as oito páginas desenhadas chegam com o texto,
+o título e o canonical certos, o `/sobre` e o `/us/about` respondem 200 (já não
+308), o `/#sobre` e o `/us#sobre` levam à página, o menu e o rodapé também; sem
+"cibersegurança" no HTML nem no JavaScript; sem scroll para o lado a 375, 1024 e
+1440px e sem erros na consola.
+
+**O Rui confirmou:** o ano é mesmo 2026, e o resto do site (página inicial e FAQ,
+que falam de empresas de qualquer setor) fica como está por agora, porque vem aí
+uma página inicial nova.
+
+**Por fazer:** pedir ao Google, no Search Console, para reler o
 `sitemap.xml` e indexar a `/sobre`.
