@@ -2,10 +2,17 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { comDestaques } from '../utils/destaques';
+import { useAntesDePintar } from '../utils/antesDePintar';
 import Entrada from './Entrada';
 
 function FAQPage() {
   const { lang, t } = useLanguage();
+  // Quem chega pelo menu, pelo rodapé ou pelo botão flutuante vinha a meio de
+  // outra página: sem isto, esta abria nessa mesma altura, já descida.
+  useAntesDePintar(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
+
   const navigate = useNavigate();
   const [openIndex, setOpenIndex] = useState(null);
 

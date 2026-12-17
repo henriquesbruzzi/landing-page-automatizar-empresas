@@ -5,60 +5,43 @@ import { useLanguage } from '../i18n/LanguageContext';
  * "Como trabalhamos": os quatro passos, a toda a largura da página inicial.
  *
  * Entre 02/10 e 16/12/2026 dividiu a secção com o "O nosso percurso", que
- * voltou a ter página própria (pages/SobrePage.js).
+ * voltou a ter página própria (pages/SobrePage.js). Até 16/12/2026 era uma
+ * linha do tempo, com os números em círculos ligados por um traço: com a página
+ * inicial nova ficaram só os números, grandes.
  *
  * O id "processo" é para onde vai o "Como trabalhamos" do rodapé.
  */
-
 function Process() {
   const { t } = useLanguage();
-  const passos = t.process.steps;
+  const p = t.process;
 
   return (
-    <section id="processo" className="relative py-24 md:py-32 bg-neve overflow-hidden">
-      {/* Linha divisória sutil no topo */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/3 h-[1px] bg-gradient-to-r from-transparent via-azul-claro to-transparent"></div>
-
-      <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
-        <span className="font-display text-azul-medio text-sm font-semibold tracking-[0.3em] uppercase mb-4 block">
-          {t.process.subtitle}
-        </span>
-        <h2 className="font-display text-azul-profundo text-3xl md:text-4xl lg:text-5xl font-bold tracking-[0.05em] mb-10 lg:mb-14">
-          {t.process.title}
-          <span className="text-azul-vivo">{t.process.titleHighlight}</span>
+    <section id="processo" className="bg-white" aria-labelledby="processo-titulo">
+      <div className="mx-auto w-full max-w-7xl px-6 py-20 md:px-10 md:py-28 lg:px-16 lg:py-32">
+        <p className="mb-4 font-display text-xs font-semibold uppercase tracking-[0.22em] text-azul-medio">
+          {p.subtitle}
+        </p>
+        <h2
+          id="processo-titulo"
+          className="font-display text-[32px] font-bold leading-[1.12] tracking-[-0.01em] text-azul-profundo [text-wrap:balance] md:text-[42px] lg:text-[44px] xl:text-[48px]"
+        >
+          {p.title}
+          {/* inline-block: o destaque passa inteiro para a linha seguinte */}
+          <span className="inline-block text-azul-vivo">{p.titleHighlight}</span>
         </h2>
 
-        {/* Linha do tempo: ao alto até 1023px, deitada em quatro colunas a
-            partir daí. Cada passo, menos o último, desenha o troço de linha que
-            o liga ao seguinte, do seu círculo ao do próximo: assim a linha liga
-            sempre os círculos, seja qual for a altura do texto de cada passo.
-            Deitada, o troço atravessa os 2rem do intervalo entre colunas. */}
-        <ol className="lg:grid lg:grid-cols-4 lg:gap-8">
-          {passos.map((passo, index) => (
-            <li
-              key={passo.number}
-              className="relative flex gap-5 pb-8 last:pb-0 md:gap-6 md:pb-10 lg:block lg:pb-0"
-            >
-              {index < passos.length - 1 && (
-                <span
-                  className="absolute left-6 top-12 bottom-0 w-[1px] -translate-x-1/2 bg-azul-claro lg:bottom-auto lg:left-12 lg:right-[-2rem] lg:top-6 lg:h-[1px] lg:w-auto lg:translate-x-0"
-                  aria-hidden="true"
-                />
-              )}
-
-              {/* Número do passo */}
-              <div className="w-12 h-12 shrink-0 rounded-full border border-azul-claro bg-white flex items-center justify-center">
-                <span className="font-display text-azul-medio text-sm font-bold tracking-wider">
-                  {passo.number}
-                </span>
-              </div>
-
-              {/* O pt-4 põe o rótulo à altura do meio do círculo */}
-              <div className="min-w-0 flex-1 pt-4 lg:pt-6">
-                <h3 className="font-display text-azul-medio text-xs font-semibold tracking-[0.25em] uppercase mb-2 lg:tracking-[0.15em] xl:tracking-[0.25em]">
+        {/* Até 639px, o número à esquerda do texto; a partir daí, por cima */}
+        <ol className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 sm:gap-y-12 md:mt-14 lg:mt-16 lg:grid-cols-4">
+          {p.steps.map((passo) => (
+            <li key={passo.number} className="grid grid-cols-[46px_minmax(0,1fr)] gap-x-5 sm:block">
+              <span className="block font-display text-[34px] font-bold leading-[0.85] tracking-[-0.02em] text-azul-vivo sm:text-[44px] sm:leading-none lg:text-[46px]">
+                {passo.number}
+              </span>
+              <div>
+                <h3 className="font-display text-[21px] font-bold leading-[1.25] text-azul-profundo sm:mt-5">
                   {passo.keyword}
                 </h3>
-                <p className="text-texto text-sm md:text-base leading-relaxed">{passo.description}</p>
+                <p className="mt-2 text-base text-texto [text-wrap:pretty] sm:mt-3">{passo.description}</p>
               </div>
             </li>
           ))}

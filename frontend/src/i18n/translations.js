@@ -1,16 +1,31 @@
 const translations = {
   pt: {
     nav: {
-      home: 'HOME',
-      services: 'EXEMPLOS',
       nexufood: 'NEXUFOOD',
-      novo: 'Novo',
-      // A faixa preta no topo da página inicial, que leva à página da NexuFood
-      faixa: { texto: ', a app para restaurantes', ver: 'Ver' },
+      outros: 'OUTROS SERVIÇOS',
       about: 'SOBRE',
       faq: 'FAQ',
-      contact: 'CONTACTO',
+      // O botão cheio, no fim do menu
+      contactar: 'Contactar',
     },
+    // O topo da página inicial (Topo.js). Textos do pedido do Rui de
+    // 16/12/2026, ainda provisórios.
+    topo: {
+      titulo: 'Automação de processos para empresas.',
+      // A segunda frase do título. O `foco` sai a vermelho.
+      segunda: 'O nosso foco: ',
+      foco: 'restaurantes.',
+      frase: 'Para a restauração criámos a NexuFood, a app que ajuda a fidelizar clientes, a servir melhor e a faturar mais.',
+      botao: 'Conhecer a NexuFood',
+      ligacao: 'Outros serviços',
+      // Texto alternativo da fotografia
+      fotografia: 'Uma mão segura um telemóvel com a app NexuFood aberta, numa mesa de restaurante.',
+    },
+    // O botão de contacto que acompanha a página (BotaoContactoFlutuante.js)
+    flutuante: 'Falar connosco',
+    // SEM USO desde 16/12/2026: são os textos do topo antigo (Hero.js, com o
+    // esquema de setas). Ficam, com os ficheiros, até o Rui aprovar a página
+    // inicial nova.
     hero: {
       title_line1: 'Automação de processos',
       title_line2_start: 'para ',
@@ -53,7 +68,8 @@ const translations = {
         },
       },
     },
-    // O vídeo ao lado do cabeçalho dos exemplos (VideoNexugal.js).
+    // SEM USO desde 16/12/2026: o vídeo que estava ao lado do cabeçalho dos
+    // exemplos (VideoNexugal.js) saiu da página inicial.
     video: {
       // false esconde o vídeo nesta língua
       mostrar: true,
@@ -83,18 +99,25 @@ const translations = {
         larga: { ficheiro: '/video/nexugal-video-3x2.mp4', capa: '/video/nexugal-video-poster-3x2.jpg', largura: 1440, altura: 960 },
       },
     },
+    // Os exemplos da página inicial: os restaurantes (Restaurantes.js), os
+    // outros serviços (OutrosServicos.js) e a tira das integrações
+    // (Integracoes.js). SEM USO desde 16/12/2026, com o Exemplos.js antigo:
+    // rotulo, titulo, indiceTitulo, convite, e em cada bloco o `visual` e a
+    // `arte` (os desenhos do VisuaisExemplos.js).
     exemplos: {
       rotulo: 'EXEMPLOS',
       titulo: 'Isto é o que fazemos, em concreto',
       // Uma frase só, de propósito. A anterior dava a entender que estava aqui
       // tudo o que a Nexugal faz, e não está.
       subtitulo: 'Alguns exemplos do que fazemos.',
+      // O título da secção com os quatro blocos (#outros-servicos)
+      tituloOutros: 'Outros serviços',
       indiceTitulo: 'Saltar para',
       // A entrada para a página da NexuFood (/nexufood), a app para
-      // restaurantes: a primeira etiqueta do índice e o primeiro bloco. Fora
-      // de `blocos` de propósito: os blocos são também a lista de serviços do
-      // rodapé, e este tem um botão que leva a outra página. O título do bloco
-      // é o da página (nexufood.titulo).
+      // restaurantes: o primeiro exemplo, e o maior. Fora de `blocos` de
+      // propósito: os blocos são também a lista de serviços do rodapé, e este
+      // tem um botão que leva a outra página. O título do bloco é o da página
+      // (nexufood.titulo).
       nexufood: {
         indice: 'Restaurantes',
         novo: 'Novo',
@@ -102,20 +125,18 @@ const translations = {
         texto: 'NexuFood, um produto Nexugal.',
         botao: 'Conhecer a NexuFood',
         imagem: 'O menu de um restaurante na NexuFood, num telemóvel.',
+        // Texto alternativo da fotografia do bloco
+        fotografia: 'Um telemóvel com a app NexuFood aberta, numa mesa de esplanada com amêijoas, pão e cerveja.',
       },
-      // Cada bloco tem o seu próprio desenho, moldado à história que conta. A
-      // unidade vem da paleta, da letra e do estilo das caixas, não de serem
-      // todos iguais. O esquema de setas ficou só no hero.
-      //
-      // O campo `visual` diz qual dos desenhos usar. Um bloco novo obriga a um
-      // desenho novo: não há aqui um molde que sirva para tudo, e é de
-      // propósito.
+      // Cada bloco tem uma fotografia (OutrosServicos.js). O campo `fotografia`
+      // é o texto alternativo dela, e o `indice` o nome no rodapé.
       blocos: [
         {
           id: 'exemplo-faturacao',
           visual: 'papel',
           indice: 'Contabilidade e faturação',
           rotulo: 'CONTABILIDADE E FATURAÇÃO',
+          fotografia: 'Uma pessoa confere faturas em papel, com uma calculadora e um portátil na mesa.',
           dor: 'Alguém passa duas manhãs por mês a lançar faturas de fornecedor.',
           explicacao: 'Chegam por email, por WhatsApp e em papel. Passam a ser lidas e transformadas em dados sozinhas, e o que precisa mesmo de olhos fica numa lista curta.',
           arte: {
@@ -140,6 +161,7 @@ const translations = {
           visual: 'conversa',
           indice: 'Pedidos de clientes',
           rotulo: 'PEDIDOS DE CLIENTES',
+          fotografia: 'Uma pessoa vê mensagens no telemóvel ao balcão de uma loja, ao lado de encomendas embaladas.',
           dor: 'As mesmas cinco perguntas todos os dias, e as encomendas anotadas num papel.',
           explicacao: 'O que chega por email, por WhatsApp e pelo formulário é lido, cruzado com a encomenda, e a resposta fica escrita à espera de um clique. Nada sai sem alguém aprovar.',
           arte: {
@@ -159,6 +181,7 @@ const translations = {
           visual: 'discordancia',
           indice: 'Stock e compras',
           rotulo: 'STOCK E COMPRAS',
+          fotografia: 'Uma pessoa confere caixas nas prateleiras de um armazém, com um tablet na mão.',
           dor: 'O stock do programa diz uma coisa e o armazém diz outra.',
           explicacao: 'O ERP, a loja e o portal da transportadora passam a falar entre si. As diferenças aparecem numa lista de manhã, em vez de aparecerem ao cliente na hora de entregar.',
           arte: {
@@ -188,6 +211,7 @@ const translations = {
           visual: 'margem',
           indice: 'Números do negócio',
           rotulo: 'NÚMEROS DO NEGÓCIO',
+          fotografia: 'Uma pessoa vê gráficos num portátil, numa mesa junto à janela.',
           dor: 'Só se sabe se o mês correu bem quando o contabilista fecha as contas.',
           explicacao: 'Os números que andam espalhados por quatro programas juntam-se num só e chegam por email na segunda de manhã. Ninguém refaz tabelas no fim do mês.',
           arte: {
@@ -437,8 +461,9 @@ const translations = {
       links: {
         title: 'Links Rápidos',
         items: [
-          { label: 'Home', href: '#home' },
-          { label: 'Exemplos', href: '#exemplos' },
+          // A ordem do menu de cima. A FAQ e o Contacto vêm a seguir (Footer.js).
+          { label: 'NexuFood', href: '/nexufood' },
+          { label: 'Outros serviços', href: '#outros-servicos' },
           { label: 'Como trabalhamos', href: '#processo' },
           { label: 'Sobre', href: '/sobre' },
         ],
@@ -461,15 +486,23 @@ const translations = {
   },
   en: {
     nav: {
-      home: 'HOME',
-      services: 'EXAMPLES',
       nexufood: 'NEXUFOOD',
-      novo: 'New',
-      faixa: { texto: ', the restaurant app', ver: 'Discover' },
+      outros: 'OTHER SERVICES',
       about: 'ABOUT',
       faq: 'FAQ',
-      contact: 'CONTACT',
+      contactar: 'Contact us',
     },
+    topo: {
+      titulo: 'Process automation for businesses.',
+      segunda: 'Our focus: ',
+      foco: 'restaurants.',
+      frase: 'For restaurants we created NexuFood, the app that helps you build loyalty, serve better and sell more.',
+      botao: 'Discover NexuFood',
+      ligacao: 'Other services',
+      fotografia: 'A hand holding a phone with the NexuFood app open, at a restaurant table.',
+    },
+    flutuante: 'Talk to us',
+    // SEM USO desde 16/12/2026 (ver o mesmo bloco em português)
     hero: {
       title_line1: 'Process automation',
       title_line2_start: 'for ',
@@ -503,6 +536,7 @@ const translations = {
         },
       },
     },
+    // SEM USO desde 16/12/2026 (ver o mesmo bloco em português)
     video: {
       // O vídeo e a capa em inglês (17/10/2026). `mostrar: false` esconde-o.
       mostrar: true,
@@ -527,6 +561,7 @@ const translations = {
       rotulo: 'EXAMPLES',
       titulo: 'This is what we do, in practice',
       subtitulo: 'Some examples of what we do.',
+      tituloOutros: 'Other services',
       indiceTitulo: 'Jump to',
       nexufood: {
         indice: 'Restaurants',
@@ -535,6 +570,7 @@ const translations = {
         texto: 'NexuFood, a Nexugal product.',
         botao: 'Discover NexuFood',
         imagem: 'A restaurant menu in NexuFood, on a phone.',
+        fotografia: 'A phone with the NexuFood app open, at an outdoor table with clams, bread and beer.',
       },
       blocos: [
         {
@@ -542,6 +578,7 @@ const translations = {
           visual: 'papel',
           indice: 'Accounting and invoicing',
           rotulo: 'ACCOUNTING AND INVOICING',
+          fotografia: 'A person checking paper invoices, with a calculator and a laptop on the table.',
           dor: 'Someone spends two mornings a month entering supplier invoices.',
           explicacao: 'They arrive by email, by WhatsApp and on paper. They start being read and turned into data on their own, and whatever really needs a human eye ends up on a short list.',
           arte: {
@@ -563,6 +600,7 @@ const translations = {
           visual: 'conversa',
           indice: 'Customer requests',
           rotulo: 'CUSTOMER REQUESTS',
+          fotografia: 'A person reading messages on a phone at a shop counter, next to packed orders.',
           dor: 'The same five questions every day, and orders written down on a piece of paper.',
           explicacao: 'What arrives by email, by WhatsApp and through the form is read, matched against the order, and the reply is written and waiting for one click. Nothing goes out without someone approving it.',
           arte: {
@@ -582,6 +620,7 @@ const translations = {
           visual: 'discordancia',
           indice: 'Stock and purchasing',
           rotulo: 'STOCK AND PURCHASING',
+          fotografia: 'A person checking boxes on warehouse shelves, with a tablet in hand.',
           dor: 'The stock in the system says one thing and the warehouse says another.',
           explicacao: 'The ERP, the shop and the carrier portal start talking to each other. Differences show up on a list in the morning, instead of showing up to the customer at delivery time.',
           arte: {
@@ -609,6 +648,7 @@ const translations = {
           visual: 'margem',
           indice: 'Business numbers',
           rotulo: 'BUSINESS NUMBERS',
+          fotografia: 'A person looking at charts on a laptop, at a table by the window.',
           dor: 'You only know whether the month went well once the accountant closes the books.',
           explicacao: 'The numbers scattered across four systems come together in one place and arrive by email on Monday morning. Nobody rebuilds spreadsheets at the end of the month.',
           arte: {
@@ -820,8 +860,8 @@ const translations = {
       links: {
         title: 'Quick Links',
         items: [
-          { label: 'Home', href: '#home' },
-          { label: 'Examples', href: '#exemplos' },
+          { label: 'NexuFood', href: '/us/nexufood' },
+          { label: 'Other services', href: '#outros-servicos' },
           { label: 'How we work', href: '#processo' },
           { label: 'About', href: '/us/about' },
         ],

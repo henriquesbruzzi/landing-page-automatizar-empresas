@@ -5,9 +5,12 @@ import { useAncoraAoChegar } from './hooks/useAncoraAoChegar';
 import { useSobreAntigo } from './hooks/useSobreAntigo';
 import SEO from './components/SEO';
 import Header from './components/Header';
-import Hero from './components/Hero';
-import Exemplos from './components/Exemplos';
+import Topo from './components/Topo';
+import Restaurantes from './components/Restaurantes';
+import OutrosServicos from './components/OutrosServicos';
+import Integracoes from './components/Integracoes';
 import Process from './components/Process';
+import PerguntasFrequentes from './components/PerguntasFrequentes';
 import CallToAction from './components/CallToAction';
 import Footer from './components/Footer';
 import ContactPage from './components/ContactPage';
@@ -37,7 +40,7 @@ function RequireAdminAuth({ children }) {
 }
 
 function Layout({ lang }) {
-  // Quem chega com uma secção no endereço (/#exemplos) cai nela
+  // Quem chega com uma secção no endereço (/#faq) cai nela
   useAncoraAoChegar();
   // O /#sobre já não é uma secção: leva à página do Sobre
   useSobreAntigo(lang);
@@ -46,18 +49,24 @@ function Layout({ lang }) {
     <>
       <SEO lang={lang} page="home" />
       <div className="relative bg-white overflow-hidden">
-        {/* O hero era um vídeo escuro com um véu branco a 95% por cima, para o
-            texto azul se ler. Saíram os dois: o hero traz agora o seu próprio
-            fundo, e o desenho do esquema é que conta a história. */}
         <Header />
+        {/* A página inicial de 16/12/2026: os restaurantes em primeiro plano, e
+            fotografias em vez de desenhos. Os blocos separam-se só pelo fundo,
+            e dois seguidos nunca têm o mesmo. Os componentes da página antiga
+            (Hero, Exemplos, VisuaisExemplos, EsquemaIntegracoes e
+            VideoNexugal) ficaram na pasta, sem uso, até o Rui aprovar esta. */}
         <main>
-          <Hero />
+          <Topo />
+          {/* O id é só para as ligações antigas a /#exemplos */}
+          <div id="exemplos">
+            <Restaurantes />
+            <OutrosServicos />
+          </div>
+          <Integracoes />
+          <Process />
+          <PerguntasFrequentes />
+          <CallToAction />
         </main>
-
-        {/* Secções seguintes */}
-        <Exemplos />
-        <Process />
-        <CallToAction />
         <Footer />
         <CookieBanner />
         <BotaoContactoFlutuante />

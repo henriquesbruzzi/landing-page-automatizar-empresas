@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useAntesDePintar } from '../utils/antesDePintar';
 import Dropdown from './Dropdown';
 
 // Desde 09/11/2026 o formulário grava numa folha do Google Sheets, que também
@@ -134,6 +135,12 @@ const contarDigitos = (valor) => String(valor).replace(/\D/g, '').length;
 
 function ContactPage() {
   const { lang, t } = useLanguage();
+  // Quem chega pelo menu, pelo rodapé ou pelo botão flutuante vinha a meio de
+  // outra página: sem isto, esta abria nessa mesma altura, já descida.
+  useAntesDePintar(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
+
   const navigate = useNavigate();
   const { search } = useLocation();
   const f = t.contact.form;

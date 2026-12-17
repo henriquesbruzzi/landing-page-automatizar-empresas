@@ -29,15 +29,18 @@ vercel.json  na raiz: manda a Vercel construir SÓ o frontend
 
 ### Frontend (`frontend/`)
 
-Estado a 14/09/2026, no ramo `rui/site-branco`. O que cada peça faz, e porquê,
-está na secção 7.
+Estado a 17/12/2026, no `main`. O que cada peça faz, e porquê, está na secção 7.
 
 - `src/components/`
-  - `Header` (menu fixo), `Hero` (primeira dobra), `EsquemaIntegracoes` (o
-    desenho do hero), `Exemplos` (secção de exemplos), `VisuaisExemplos` (os
-    quatro desenhos dessa secção), `Process` ("Como trabalhamos", sozinho e a
-    toda a largura, desde 16/12, 7.46), `CallToAction` (convite
-    final), `BotaoContactoFlutuante`, `Footer`, `CookieBanner`
+  - **A página inicial, por ordem (desde 17/12, 7.48):** `Header` (menu fixo),
+    `Topo`, `Restaurantes`, `OutrosServicos`, `Integracoes` (a tira das
+    ferramentas), `Process` ("Como trabalhamos"), `PerguntasFrequentes`,
+    `CallToAction` (convite final) e `Footer`; por cima, `CookieBanner` e
+    `BotaoContactoFlutuante`. A `Fotografia` mostra uma fotografia em várias
+    larguras
+  - **Sem uso desde 17/12, à espera do OK do Rui para saírem (7.48):** `Hero` (o
+    topo antigo), `EsquemaIntegracoes` (o desenho dele), `Exemplos`,
+    `VisuaisExemplos` (os quatro desenhos dos exemplos) e `VideoNexugal`
   - `ContactPage`, `FAQPage`, `Dropdown` (lista de escolha do formulário de
     contacto). O `About`, o "quem somos" da página do Sobre, saiu a 02/10 (7.18)
   - `NexuFood` (as peças da NexuFood, a app para restaurantes: o logótipo, a
@@ -49,8 +52,9 @@ está na secção 7.
   admin vêm em ficheiros à parte, só quando são abertas (7.11). A `SobrePage`
   saiu a 02/10 (7.18) e voltou a 16/12, com texto novo (7.46). A `NexuFoodPage` (a página da NexuFood, desde 04/12,
   7.42) vai no ficheiro principal, porque vem já desenhada no HTML
-- `src/hooks/`: `useTypewriter` (o título do hero a escrever-se),
-  `usePrefersReducedMotion`, `useAncoraAoChegar` (quem chega com `/#exemplos` cai
+- `src/hooks/`: `useTypewriter` (o título do hero antigo a escrever-se; sem uso
+  desde 17/12, 7.48),
+  `usePrefersReducedMotion`, `useAncoraAoChegar` (quem chega com `/#faq` cai
   na secção, 7.18), `useSobreAntigo` (quem chega com `/#sobre` vai para a página
   do Sobre, 7.46), `useAncora` (no menu e no rodapé, faz as ligações às
   secções levarem à página inicial quando se está noutra página, 7.42),
@@ -67,7 +71,8 @@ está na secção 7.
 - `src/i18n/translations.js`: **quase todo o texto do site em PT e EN vive aqui**.
   Para mudar palavras no site, é quase sempre este ficheiro, não os componentes.
   As exceções estão em 7.4.
-- `public/`: imagens (`images/nexugal-partilha-2.png` a imagem das
+- `public/`: as fotografias da página inicial em `images/inicio/` (desde 17/12,
+  7.48), imagens (`images/nexugal-partilha-2.png` a imagem das
   pré-visualizações do WhatsApp e das redes, desde 18/09, 7.10), ícones, `logos/`
   (tira de ferramentas), sitemap.xml, robots.txt. A `images/foto principal.png`
   (o hero antigo, 5 MB) foi apagada a 18/09 (7.8). **No ramo `rui/velocidade`
@@ -1542,6 +1547,12 @@ estão feitos. O resto continua como estava, não discutido com ele (o ponto do
 Coisas que não se adivinham olhando para o código e que alguém de fora é capaz
 de querer "arrumar".
 
+**O Rui substituiu várias destas a 16/12/2026, com a página inicial nova (7.48):**
+o esquema de convergência no hero, um desenho diferente em cada bloco de
+exemplos, o título e o cartão do hero, o botão "Entre em contacto" do fecho dos
+exemplos, e onde se esconde o botão flutuante. Ficam escritas porque os
+componentes antigos ainda estão na pasta. As outras continuam a valer.
+
 #### O esquema de convergência é exclusivo do hero
 
 O argumento da primeira dobra é este: a informação anda espalhada por vários
@@ -1945,10 +1956,17 @@ Não apagar sem o Rui decidir.
   stock do hero usa asteriscos (`*8/09*`, `*2 dias*`).
 - **Os realces levam `whitespace-nowrap`**, para "2 dias" e "3 à espera de si" não
   se partirem com a última palavra sozinha na linha seguinte.
-- **O botão flutuante depende de dois ids**: `id="cta-hero"` no `Hero.js` e
-  `id="contacto-final"` no `CallToAction.js`. Mudar o nome de um deles não parte
-  nada à vista: o botão simplesmente deixa de aparecer, ou de desaparecer. Os ids
-  estão em constantes no topo do `BotaoContactoFlutuante.js`.
+- **O botão flutuante depende de três ids** (desde 17/12, 7.48): `home` no
+  `Topo.js`, `restaurantes` no `Restaurantes.js` e `contacto-final` no
+  `CallToAction.js`. Mudar o nome de um deles não parte nada à vista: o botão
+  simplesmente deixa de aparecer, ou aparece por cima do telemóvel de uma
+  fotografia. Os ids estão em constantes no topo do `BotaoContactoFlutuante.js`.
+- **Um logótipo novo na tira entra também no mapa `PROPORCAO`**, no
+  `Integracoes.js`, com a largura e a altura do ficheiro (7.48). Sem isso a tira
+  muda de altura quando ele carrega, e o FAQ do menu para ao lado da secção.
+- **O id de cada exemplo é também o nome da fotografia dele** (7.48): o
+  `exemplo-stock` mostra `images/inicio/exemplo-stock-640.webp`, `-1000` e
+  `-1400`. Mudar o id, ou juntar um exemplo, obriga a ter lá os ficheiros.
 - **O "Como trabalhamos" do rodapé depende do id `processo`**, na secção do
   `Process.js` (7.46). Mudar-lhe o nome não dá erro nenhum: a ligação
   simplesmente deixa de descer.
@@ -1959,7 +1977,9 @@ Não apagar sem o Rui decidir.
   `matchMedia` que fecha o menu). **Desde 04/12 (7.42)**, com o item da
   NexuFood e "EXEMPLOS" no lugar de "EXEMPLOS DE SERVIÇOS", pede 678px em
   português, com os itens a 32px uns dos outros até 1279px (40px a partir daí),
-  e aos 1024px sobram 77px (88px em inglês).
+  e aos 1024px sobram 77px (88px em inglês). **Desde 17/12 (7.48)**, com o menu
+  novo e 28px entre itens (36px a partir dos 1280px), sobram 79px (86px em
+  inglês).
 - **O menu e o rodapé já não vivem só na página inicial** (7.42): a página da
   NexuFood usa os dois. Uma ligação nova a uma secção (`#qualquer-coisa`) passa
   pelo `ancora()` do `useAncora`, como as outras; escrita à mão, na página da
@@ -5186,3 +5206,117 @@ metade sobre o branco, e os cinco pontos em duas colunas.
 
 Nunca esteve no `main` nem no site, e o ramo dele
 (`rui/nexufood-inicio-telemovel`) foi apagado no mesmo dia, a pedido do Rui.
+
+### 7.48 A página inicial nova, com os restaurantes em primeiro plano (17/12/2026)
+
+Ramo `rui/pagina-inicial-nova`, PR #48. Pedido do Rui de 16/12/2026, no
+`PROMPT-pagina-inicial.md` do `nexugal-pagina-inicial-v3.zip` (na pasta dele,
+`C:\Users\ruipe\Desktop\Nexugal\Nexufood`). O topo foi escolhido por ele, num
+esboço; o desenho do resto da página é proposta do Claude. O Rui autorizou juntar
+e publicar enquanto dormia, com uma lista de condições. **Falta ele dizer se
+aprova.**
+
+#### As decisões do Rui (substituem as de 7.1, 7.3, 7.28 e 7.43)
+
+- **O foco da Nexugal passa a ser a restauração, com a NexuFood.** Quem abre a
+  página percebe as duas coisas no topo: automação de processos para empresas, e
+  o foco nos restaurantes.
+- **Fotografias em vez de desenhos.** Na página inicial não há ilustrações,
+  esquemas, ícones grandes nem maquetas desenhadas em código: só as fotografias
+  que ele mandar e as capturas da app.
+- **Saíram da página:** o vídeo, o esquema do topo e a mancha azul, os quatro
+  desenhos dos exemplos, a faixa preta, a etiqueta "Novo" e o HOME do menu.
+- Os blocos separam-se só pelo fundo, em cores muito leves, sem linhas nem
+  sombras. Nenhuma cor nova.
+- **Não inventar clientes, opiniões, números nem funcionalidades.** Ainda não há
+  restaurantes clientes.
+- O botão flutuante não pode tapar o telemóvel de uma fotografia.
+- A página da NexuFood não se tocou: lá mudaram só o menu e o rodapé, que são os
+  mesmos.
+
+#### A página, por ordem
+
+| Bloco | Ficheiro | Fundo | Id |
+|---|---|---|---|
+| Topo | `Topo.js` | branco | `home` |
+| Restaurantes | `Restaurantes.js` | `nf-creme` a 45% | `restaurantes` |
+| Outros serviços | `OutrosServicos.js` | branco | `outros-servicos` |
+| Integrações | `Integracoes.js` | `azul-claro` a 10% | |
+| Como trabalhamos | `Process.js` | branco | `processo` |
+| Perguntas frequentes | `PerguntasFrequentes.js` | `neve` | `faq` |
+| Convite final | `CallToAction.js` | branco | `contacto-final` |
+| Rodapé | `Footer.js` | `neve` | |
+
+- **Menu:** NEXUFOOD, OUTROS SERVIÇOS, SOBRE, FAQ, botão "Contactar" e bandeira,
+  sempre sobre branco sólido e com 80px. No telemóvel e no rodapé, a mesma ordem.
+- **O FAQ do menu leva à secção (`#faq`); o do rodapé leva à página `/faq`.** A
+  página é a única com os dados da FAQ para o Google, e sem essa ligação ninguém
+  lá chegava. As perguntas são as mesmas, do mesmo sítio (`faq.items`).
+- **Textos novos:** `topo`, `flutuante`, `exemplos.tituloOutros` e os textos
+  alternativos das fotografias (`fotografia`). Os do topo são **provisórios**
+  (do Rui). O resto é o que já havia, sem mudar uma palavra.
+- **Saíram por não estarem na lista do Rui:** o título "Isto é o que fazemos, em
+  concreto", o índice "Saltar para" e o convite "Tem tarefas que se repetem...".
+- `/#exemplos` continua a funcionar, para ligações antigas.
+- **O título do topo já não se escreve letra a letra.**
+- O botão flutuante só aparece entre os outros serviços e as perguntas
+  frequentes, e ficou mais pequeno no computador.
+- **O contacto e a FAQ passaram a abrir no topo.** Quem lá ia a partir de baixo
+  caía a meio da página; já acontecia antes.
+
+#### O topo e as fotografias
+
+- O tamanho e o desvanecer da fotografia do topo são CSS (`.topo`, no
+  `index.css`, com as contas explicadas). A máscara é a que o Rui pediu. Na
+  imagem não há nada gravado.
+- Num ecrã de 1440 a fotografia é como no esboço. Entre 1024 e 1439px a caixa
+  dela encolhe pela esquerda, para o texto ficar sobre branco e a mão e o
+  telemóvel na parte opaca. Até 1023px, o texto primeiro e a fotografia por
+  baixo.
+- Os ficheiros estão em `public/images/inicio/`, em WebP e em três larguras. Até
+  479px, o topo e os restaurantes usam um recorte ao alto (`-tlm-`).
+- A da esplanada foi recortada, sem o lado esquerdo: o original desvanece para
+  branco desse lado, porque nasceu para ter texto por cima.
+- **São provisórias.** As definitivas chegam depois de o Rui aprovar, e entram
+  com nomes novos (7.4). Com outro enquadramento, refazer as contas do `.topo`.
+
+#### Sem uso, à espera do OK do Rui para se apagarem
+
+`Hero.js`, `EsquemaIntegracoes.js`, `Exemplos.js`, `VisuaisExemplos.js`,
+`VideoNexugal.js` e `useTypewriter.js`. No `translations.js`, os blocos `hero` e
+`video` e, em `exemplos`, o `rotulo`, o `titulo`, o `indiceTitulo`, o `fecho` e,
+em cada bloco, o `visual` e a `arte`. Em `public/`, os `video/nexugal-video*`
+(quase 16 MB), o `video/pausa-nexugal.svg` e o `images/nexugal-n-132.png`.
+**Ficam**, porque ainda servem: o `indice` de cada bloco (é a lista de serviços
+do rodapé) e o `video/nexufood-prato.mp4` (página da NexuFood).
+
+#### Verificado em local
+
+- `CI=true npm run build`, e teste de contraste com 36 de 36 (17 pares novos).
+- 23 tamanhos, de 320 a 2560px, em PT e EN: sem scroll para o lado, os telemóveis
+  das duas fotografias inteiros, o menu numa linha. O contraste do texto do topo
+  mediu-se sobre a fotografia já esbatida: o mais justo é 4,81 (mínimo 4,5).
+- A página vista inteira a 375, 768, 1024, 1440 e 1920px, em PT e EN.
+- Um percurso de visitante em PT e EN, com 180 verificações e a consola limpa:
+  menu, rodapé, bandeira, botões, âncoras, perguntas, botão flutuante, aviso de
+  cookies, formulário (com o envio simulado, sem mensagens reais) e as páginas
+  NexuFood, Sobre e FAQ.
+- Auditoria de contraste de 7.5 nas doze páginas e em cinco larguras: zero
+  falhas.
+- O que o Google e o WhatsApp leem (título, descrição, dados) ficou igual ao
+  publicado, nas oito páginas desenhadas.
+
+#### Dúvidas e sugestões deixadas ao Rui
+
+- O título, a descrição e a imagem que o Google e o WhatsApp mostram ainda não
+  falam de restaurantes. As respostas da FAQ também não.
+- No computador, o botão flutuante repete o "Contactar" do menu, que está sempre
+  à vista: podia ficar só no telemóvel.
+- A app das fotografias está em português também em `/us`.
+- A página do Sobre ficou com 36px de branco a mais em cima, que eram da faixa
+  preta. Não se mexeu, por não estar no pedido.
+
+**O que isto torna velho:** em 7.1, o hero, o botão flutuante e a secção de
+exemplos; o vídeo de 7.28; as entradas da NexuFood na página inicial de 7.42; a
+faixa preta de 7.43 (uma página com este cabeçalho volta a precisar de 80px em
+cima, e não de 116); e a linha do tempo do "Como trabalhamos" de 7.18 e 7.46.
