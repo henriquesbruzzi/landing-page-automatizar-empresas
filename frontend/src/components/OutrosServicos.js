@@ -36,7 +36,8 @@ function Exemplo({ bloco, largo }) {
           largo ? 'aspect-[4/3]' : 'aspect-[1/1]'
         } ${ENQUADRAMENTO[bloco.id] || ''}`}
       />
-      <div className="mt-6 max-w-[540px] md:mt-8">
+      {/* 560px, e não 540: com menos, "juntam-se" parte no hífen ao fim da linha */}
+      <div className="mt-6 max-w-[560px] md:mt-8">
         <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.22em] text-azul-medio">
           {bloco.rotulo}
         </p>
