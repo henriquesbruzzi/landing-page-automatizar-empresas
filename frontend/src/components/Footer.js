@@ -47,12 +47,8 @@ function Footer() {
   const redes = Object.keys(ICONES_REDES).filter((rede) => REDES[rede]);
 
   return (
+    // Sem fio no topo: os blocos da página separam-se só pelo fundo
     <footer className="relative bg-neve pt-20 pb-8 overflow-hidden">
-      {/* Linha divisória gradient no topo */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-azul-claro to-transparent"></div>
-
-      {/* Glow decorativo de fundo */}
-
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 relative z-10">
         {/* Grid principal */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
@@ -120,6 +116,9 @@ function Footer() {
                   )}
                 </li>
               ))}
+              {/* Para a página da FAQ, e não para a secção da página inicial
+                  (para onde vai o FAQ do menu): é a única com os dados da FAQ
+                  para o Google, e sem esta ligação ninguém lá chegava. */}
               <li>
                 <button
                   onClick={() => navigate(lang === 'pt' ? '/faq' : '/us/faq')}

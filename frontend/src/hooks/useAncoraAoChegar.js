@@ -6,7 +6,7 @@ const GESTOS = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 
 /**
  * Leva a página até à secção que vem no endereço, quando se chega com uma:
- * /#processo, /us#exemplos. O /#sobre já não é uma secção: trata dele o
+ * /#processo, /us#faq. O /#sobre já não é uma secção: trata dele o
  * useSobreAntigo.
  *
  * O browser só o faz sozinho se a secção já existir quando a página abre, e

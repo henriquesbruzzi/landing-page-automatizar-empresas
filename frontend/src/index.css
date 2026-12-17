@@ -124,6 +124,89 @@ body {
   text-shadow: none;
 }
 
+/* O topo da página inicial (Topo.js): o tamanho da fotografia e o desvanecer.
+   Está aqui, e não em classes do Tailwind, porque são contas. O desvanecer é só
+   uma máscara: na imagem não há nada gravado.
+
+   Até 1023px a fotografia fica por baixo do texto, da largura do ecrã, e
+   desvanece de cima para baixo. No original, o telemóvel começa a 14,6% da
+   altura: aos 14% a máscara já está opaca, e ele vê-se sempre inteiro. Até
+   479px serve o recorte ao alto, com 1130 por 1512. */
+.topo-foto {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.35) 7%, #000 14%);
+  mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.35) 7%, #000 14%);
+}
+.topo-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 84% 50%;
+}
+@media (max-width: 479px) {
+  .topo-foto {
+    height: auto;
+    aspect-ratio: 1130 / 1512;
+  }
+}
+
+/* A partir de 1024px encosta à direita, com a altura toda do topo, e desvanece
+   da esquerda para a direita. A máscara conta em percentagens da caixa, e num
+   ecrã de 1440 a caixa é a fotografia inteira, como no esboço do Rui. Em ecrãs
+   mais estreitos a caixa encolhe pela esquerda, para o texto continuar sobre
+   branco, e a fotografia anda para a direita, para a mão e o telemóvel ficarem
+   sempre na parte opaca. */
+@media (min-width: 1024px) {
+  .topo {
+    /* 680px, ou menos num portátil baixo, para o botão ficar à vista */
+    --topo-altura: clamp(560px, calc(100vh - 5rem), 680px);
+    /* A largura da fotografia inteira (16 por 9) a essa altura */
+    --foto: calc(var(--topo-altura) * 16 / 9);
+    /* Onde acaba a coluna do texto: a margem de 64px e os 424px dela */
+    --fim-do-texto: calc(488px + max(0px, (100vw - 1280px) / 2));
+    /* A parte da caixa que fica para lá do texto: ele acaba aos 20% dela, onde a
+       fotografia mal se vê. A partir de 1280px acaba aos 28%, como no esboço.
+       Com 28% também aqui, uma cadeira ficava por trás do "Outros serviços". */
+    --para-la-do-texto: 0.8;
+    --caixa: min(var(--foto), calc((100vw - var(--fim-do-texto)) / var(--para-la-do-texto)));
+    /* A mão começa aos 58,4% da fotografia, e a máscara fica opaca aos 52% da
+       caixa: é quanto a fotografia sai pela direita para uma calhar na outra */
+    --desvio: max(0px, calc(var(--foto) * 0.416 - var(--caixa) * 0.48));
+  }
+  .topo-texto {
+    min-height: var(--topo-altura);
+  }
+  .topo-foto {
+    position: absolute;
+    top: 5rem;
+    right: 0;
+    bottom: 0;
+    width: var(--caixa);
+    height: auto;
+    -webkit-mask-image: linear-gradient(to right, transparent 6%, rgba(0, 0, 0, 0.35) 28%, #000 52%);
+    mask-image: linear-gradient(to right, transparent 6%, rgba(0, 0, 0, 0.35) 28%, #000 52%);
+  }
+  .topo-foto img {
+    position: absolute;
+    top: 0;
+    right: calc(var(--desvio) * -1);
+    width: var(--foto);
+    max-width: none;
+  }
+}
+@media (min-width: 1280px) {
+  .topo {
+    --para-la-do-texto: 0.72;
+  }
+}
+@media (min-width: 1536px) {
+  .topo {
+    --topo-altura: clamp(560px, calc(100vh - 5rem), 760px);
+  }
+}
+
 /* Animações reduzidas: salto direto, sem scroll suave */
 @media (prefers-reduced-motion: reduce) {
   html {
