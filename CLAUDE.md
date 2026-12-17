@@ -534,6 +534,18 @@ comandos vão um por linha. Ver 7.5.
     (a do PR #43). Para voltar a ela, na pasta principal:
     `npx vercel rollback dpl_9TAgzDPQfMmQ8dwtrQ7pJpBqDrMS --yes`. Isso repõe
     também o redirecionamento do `/sobre` para `/#sobre`.
+  - **A 17/12/2026, às 00h22 (Lisboa), o Claude publicou o `main` com o PR #48**
+    (o merge `c71722a`: a página inicial nova, 7.48), com `npx vercel --prod
+    --yes`, autorizado pelo Rui antes de ir dormir: deployment
+    `dpl_C6vQ8v5GWpzGMmtVhEusvrLATYh6`, em
+    `https://nexusgal-laddingpage-kqdpcbcu2-nexugal.vercel.app`. O site serve o
+    `main.8c7aaa3d.js`. **Passou à primeira** (confirmado com `npx vercel
+    inspect`: `target production` e o www.nexugal.com e o nexugal.com nos
+    `Aliases`). A publicação anterior era a `dpl_9Dmpg3DFnCTpQyMn5VNmz2wBtcuq`
+    (a do PR #46, commit `b4c8c05`). Para voltar a ela, na pasta principal:
+    `npx vercel rollback dpl_9Dmpg3DFnCTpQyMn5VNmz2wBtcuq --yes`. Isso repõe a
+    página inicial antiga inteira, com o vídeo e a faixa preta; depois, ler o
+    ponto do rollback, logo abaixo.
   - **Voltar atrás (rollback): o que é preciso saber**, segundo a documentação da
     Vercel, lida a 06/10:
     - no plano Hobby só se pode voltar à publicação de produção imediatamente
@@ -5209,7 +5221,8 @@ Nunca esteve no `main` nem no site, e o ramo dele
 
 ### 7.48 A página inicial nova, com os restaurantes em primeiro plano (17/12/2026)
 
-Ramo `rui/pagina-inicial-nova`, PR #48. Pedido do Rui de 16/12/2026, no
+PR #48, junto ao `main` no `c71722a` e **publicado a 17/12, às 00h22** (secção
+6). Pedido do Rui de 16/12/2026, no
 `PROMPT-pagina-inicial.md` do `nexugal-pagina-inicial-v3.zip` (na pasta dele,
 `C:\Users\ruipe\Desktop\Nexugal\Nexufood`). O topo foi escolhido por ele, num
 esboço; o desenho do resto da página é proposta do Claude. O Rui autorizou juntar
@@ -5305,6 +5318,16 @@ do rodapé) e o `video/nexufood-prato.mp4` (página da NexuFood).
   falhas.
 - O que o Google e o WhatsApp leem (título, descrição, dados) ficou igual ao
   publicado, nas oito páginas desenhadas.
+
+#### Verificado no site publicado
+
+- O mesmo percurso de visitante (180 de 180, com o envio do formulário preso no
+  teste), os mesmos 23 tamanhos e a mesma auditoria de contraste, em
+  www.nexugal.com: zero falhas. As treze páginas respondem 200, e as 24
+  fotografias são iguais byte a byte às do repositório.
+- **Velocidade**, num telemóvel simulado em 4G lenta com o processador 4 vezes
+  mais lento: página composta aos 1,0 s, carregada aos 2,0 s, 319 KB. O que a
+  marca como composta é a fotografia do topo, que é pedida logo.
 
 #### Dúvidas e sugestões deixadas ao Rui
 
