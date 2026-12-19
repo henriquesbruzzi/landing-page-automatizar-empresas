@@ -23,14 +23,17 @@ function Traco({ cor = 'bg-azul-medio' }) {
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { lang, t, toggleLanguage } = useLanguage();
-  // Na página inicial, o OUTROS SERVIÇOS e o FAQ descem até à secção. Nas
-  // outras páginas com este mesmo menu (NexuFood e Sobre), levam à página
-  // inicial, já na secção.
+  // Na página inicial, o OUTROS SERVIÇOS desce até à secção. Nas outras
+  // páginas com este mesmo menu (NexuFood e Sobre), leva à página inicial, já
+  // na secção.
   const ancora = useAncora();
   // Sempre com Link, e não <a href>: há browsers com o redirecionamento antigo
   // do /sobre guardado (useSobreAntigo.js), e o Link não pede nada ao servidor.
   const enderecoSobre = lang === 'pt' ? '/sobre' : '/us/about';
   const enderecoContacto = lang === 'pt' ? '/contacto' : '/us/contact';
+  // A página da FAQ, e não uma secção: as perguntas saíram da página inicial
+  // (pedido do Rui, 19/12/2026)
+  const enderecoFaq = lang === 'pt' ? '/faq' : '/us/faq';
 
   // Trava o scroll do body enquanto o menu mobile está aberto, e diz ao aviso
   // de cookies que saia do ecrã até o menu fechar
@@ -107,10 +110,10 @@ function Header() {
               {t.nav.about}
               <Traco />
             </Link>
-            <a href={ancora('#faq')} className={ITEM}>
+            <Link to={enderecoFaq} className={ITEM}>
               {t.nav.faq}
               <Traco />
-            </a>
+            </Link>
             <Link
               to={enderecoContacto}
               className="rounded-full bg-azul-medio px-6 py-2 text-sm font-semibold tracking-[0.06em] text-white transition-colors duration-300 hover:bg-azul-profundo active:scale-95"
@@ -184,9 +187,9 @@ function Header() {
           <Link to={enderecoSobre} onClick={fecharMenu} className={ITEM_TELEMOVEL}>
             {t.nav.about}
           </Link>
-          <a href={ancora('#faq')} onClick={fecharMenu} className={ITEM_TELEMOVEL}>
+          <Link to={enderecoFaq} onClick={fecharMenu} className={ITEM_TELEMOVEL}>
             {t.nav.faq}
-          </a>
+          </Link>
           <Link
             to={enderecoContacto}
             onClick={fecharMenu}

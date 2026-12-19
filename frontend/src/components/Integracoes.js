@@ -24,6 +24,21 @@ const PROPORCAO = {
   woocommerce: 1.6732,
 };
 
+/** O logótipo de uma ferramenta, a cinzento, ou o nome dela se não houver ficheiro. */
+export function Ferramenta({ ferramenta, className = 'h-5 w-auto md:h-6' }) {
+  if (!ferramenta.logo) return <span className="font-sans text-sm text-texto">{ferramenta.nome}</span>;
+  return (
+    <img
+      src={ferramenta.logo}
+      alt={ferramenta.nome}
+      width={PROPORCAO[ferramenta.id] ? Math.round(24 * PROPORCAO[ferramenta.id]) : undefined}
+      height={24}
+      loading="lazy"
+      className={`opacity-60 grayscale ${className}`}
+    />
+  );
+}
+
 function Integracoes() {
   const { t } = useLanguage();
   const { texto, ferramentas } = t.exemplos.tira;
@@ -40,18 +55,7 @@ function Integracoes() {
         <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-6 md:gap-x-7 lg:gap-x-11">
           {ferramentas.map((ferramenta) => (
             <li key={ferramenta.id}>
-              {ferramenta.logo ? (
-                <img
-                  src={ferramenta.logo}
-                  alt={ferramenta.nome}
-                  width={PROPORCAO[ferramenta.id] ? Math.round(24 * PROPORCAO[ferramenta.id]) : undefined}
-                  height={24}
-                  loading="lazy"
-                  className="h-5 w-auto opacity-60 grayscale md:h-6"
-                />
-              ) : (
-                <span className="font-sans text-sm text-texto">{ferramenta.nome}</span>
-              )}
+              <Ferramenta ferramenta={ferramenta} />
             </li>
           ))}
         </ul>

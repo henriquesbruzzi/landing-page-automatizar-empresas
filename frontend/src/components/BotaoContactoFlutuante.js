@@ -6,13 +6,15 @@ import { EVENTO_AVISO, consentimentoDado } from '../utils/avisoCookies';
 import { useAntesDePintar } from '../utils/antesDePintar';
 
 /**
- * Botão de contacto que acompanha o scroll.
+ * Botão de contacto que acompanha o scroll. Só abaixo de 1024px, onde o
+ * "Contactar" do menu não está à vista: a partir daí eram dois botões iguais no
+ * mesmo ecrã (pedido do Rui, 19/12/2026).
  *
- * Só aparece entre os outros serviços e as perguntas frequentes:
+ * Só aparece entre os outros serviços e o convite final:
  *
  * - Enquanto o topo ou o bloco dos restaurantes estiverem no ecrã, fica
- *   escondido. As fotografias dos dois têm um telemóvel com a NexuFood aberta,
- *   e este botão não lhe pode passar por cima (pedido do Rui, 16/12/2026).
+ *   escondido. Os dois têm um telemóvel com a NexuFood aberta, e este botão não
+ *   lhe pode passar por cima (pedido do Rui, 16/12/2026).
  * - Quando a secção final de contacto entra, desaparece: são dois botões
  *   iguais a competir pelo mesmo clique.
  *
@@ -105,10 +107,12 @@ function BotaoContactoFlutuante() {
       aria-hidden={!visivel}
       tabIndex={visivel ? 0 : -1}
       className={`
-        fixed bottom-5 right-5 z-40 rounded-full bg-azul-medio px-5 py-3 text-xs
+        fixed bottom-[calc(1.25rem+var(--barra-de-teste,0px))] right-5 z-40
+        rounded-full bg-azul-medio px-5 py-3 text-xs
         font-semibold tracking-[0.06em] text-white shadow-azul-lg
         hover:bg-azul-profundo active:scale-95
-        sm:bottom-6 sm:right-6 sm:px-7 sm:py-3.5 sm:text-sm
+        sm:bottom-[calc(1.5rem+var(--barra-de-teste,0px))] sm:right-6 sm:px-7 sm:py-3.5 sm:text-sm
+        lg:hidden
         ${semAnimacao ? '' : 'transition-all duration-300'}
         ${visivel ? 'pointer-events-auto opacity-100 translate-y-0' : 'pointer-events-none opacity-0 translate-y-3'}
       `}

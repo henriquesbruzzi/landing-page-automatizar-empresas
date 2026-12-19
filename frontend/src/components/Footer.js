@@ -116,9 +116,7 @@ function Footer() {
                   )}
                 </li>
               ))}
-              {/* Para a página da FAQ, e não para a secção da página inicial
-                  (para onde vai o FAQ do menu): é a única com os dados da FAQ
-                  para o Google, e sem esta ligação ninguém lá chegava. */}
+              {/* A página da FAQ, para onde vai também o FAQ do menu */}
               <li>
                 <button
                   onClick={() => navigate(lang === 'pt' ? '/faq' : '/us/faq')}
