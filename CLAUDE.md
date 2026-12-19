@@ -49,8 +49,9 @@ Estado a 17/12/2026, no `main`. O que cada peça faz, e porquê, está na secç�
     (invólucro que hoje não anima nada, ver 7.4)
   - `VideoDoPrato` (o vídeo do prato, da página da NexuFood e dos designs em
     teste, desde 19/12, 7.49)
-- `src/designs/`: **os quatro designs da página inicial em teste**, desde 19/12
-  (7.49). Só existe no ramo `rui/quatro-designs`
+- `src/designs/`: **os quatro designs da página inicial em teste** (7.49) e **os
+  três exemplos da mistura deles** (7.50), desde 19/12. Só existe no ramo
+  `rui/quatro-designs`
 - `src/pages/`: `PrivacyPolicyPage`, `AdminLoginPage`, `AdminLeadsPage`.
   Desde 21/09 (no ramo `rui/velocidade`) a política de privacidade e as duas do
   admin vêm em ficheiros à parte, só quando são abertas (7.11). A `SobrePage`
@@ -5231,7 +5232,7 @@ PR #48, junto ao `main` no `c71722a` e **publicado a 17/12, às 00h22** (secçã
 `C:\Users\ruipe\Desktop\Nexugal\Nexufood`). O topo foi escolhido por ele, num
 esboço; o desenho do resto da página é proposta do Claude. O Rui autorizou juntar
 e publicar enquanto dormia, com uma lista de condições. **Fica no ar tal como
-está até ele escolher um dos quatro designs de 19/12 (7.49).**
+está até ele escolher um dos designs novos de 19/12 (7.49 e 7.50).**
 
 #### As decisões do Rui (substituem as de 7.1, 7.3, 7.28 e 7.43)
 
@@ -5406,42 +5407,11 @@ junta ao `main` nem se publica sem o OK expresso do Rui.** A página publicada a
 - **`Texto`** (em `pecas.js`) não deixa partir no hífen as palavras como
   "conte-nos". Passar por ele qualquer frase nova.
 
-#### À espera do Rui
+#### O que o Rui respondeu
 
-PR #50, em rascunho. Pré-visualização (pede a sessão da Vercel):
-`https://nexusgal-laddingpage-ojw4eako1-nexugal.vercel.app/design-1`.
-
-- **Qual dos quatro designs, e qual das duas versões.**
-- **A descrição nova para o Google e o WhatsApp.** Se aprovar, muda a `DESCRICAO`
-  no `SEO.js` (PT e EN), as três etiquetas do `public/index.html` e o
-  `manifest.json`:
-  - PT: "Automação de processos para empresas, com foco nos restaurantes. Criámos a
-    NexuFood, a app que ajuda a fidelizar clientes, a servir melhor e a faturar
-    mais."
-  - EN: "Process automation for businesses, with a focus on restaurants. We created
-    NexuFood, the app that helps you build loyalty, serve better and sell more."
-- **Quatro perguntas novas para a FAQ** (`faq.items`, PT e EN), só com o que está na
-  página da NexuFood:
-  - "O que é a NexuFood?" / "É a app da Nexugal para restaurantes. Tem opções como
-    menu digital e dinâmico, com vídeos dos pratos, pedidos direto para a cozinha,
-    reservas online, ligação à equipa do restaurante e contacto com os clientes,
-    para fidelizações e ofertas promocionais."
-  - "Como chegam os pedidos à cozinha?" / "Os pedidos vão direto para a cozinha, e
-    a equipa do restaurante recebe os avisos na hora."
-  - "O menu pode ter o visual do meu restaurante?" / "Sim. Cada restaurante tem o
-    seu visual. O menu é digital e dinâmico, com vídeos dos pratos."
-  - "Quanto custa a NexuFood?" / "A partir de 19,95 € + IVA por mês. O que está
-    incluído depende do plano."
-  - EN: "What is NexuFood?" / "NexuFood is Nexugal's app for restaurants. It has
-    options such as a digital, dynamic menu with videos of the dishes, orders
-    straight to the kitchen, online reservations, a connection to the restaurant
-    team and a way to reach your customers, with loyalty and promotional offers."
-  - EN: "How do orders reach the kitchen?" / "Orders go straight to the kitchen, and
-    the restaurant team gets alerts as they happen."
-  - EN: "Can the menu have my restaurant's own look?" / "Yes. Every restaurant has
-    its own look. The menu is digital and dynamic, with videos of the dishes."
-  - EN: "How much does NexuFood cost?" / "From €19.95 + VAT per month. What is
-    included depends on the plan."
+Viu os quatro e pediu uma mistura do 4 e do 2, com seis títulos em teste, e
+aprovou as quatro perguntas da FAQ: está tudo em 7.50. **O que falta escolher
+está lá.** O PR é o #50, em rascunho.
 
 #### Quando ele escolher
 
@@ -5471,3 +5441,95 @@ PR #50, em rascunho. Pré-visualização (pede a sessão da Vercel):
   tapar os telemóveis, vídeo a tocar sem som, e os seletores do design 3.
 - `/`, `/us`, `/nexufood`, `/us/nexufood` e `/faq` medidas peça a peça contra o site
   publicado, a 375, 768 e 1440px: iguais.
+
+### 7.50 A mistura dos designs 4 e 2, em três exemplos, e os seis títulos (19/12/2026)
+
+Mesmo ramo (`rui/quatro-designs`) e mesmo PR (#50, em rascunho). **Nada disto se
+junta ao `main` nem se publica sem o OK expresso do Rui.**
+
+#### As decisões do Rui
+
+- **A página nova, por ordem:** o topo (só muda o título), os restaurantes do
+  design 4, os outros serviços do design 2, o cartão da frase "Tem tarefas que se
+  repetem..." do design 2, o "Como trabalhamos" e o convite final do design 4, e o
+  rodapé. No telemóvel, cada parte segue o design de onde vem.
+- **A tira "Fazemos integrações com" sai.** A secção das perguntas também não
+  entra, e o FAQ do menu e do rodapé abre a `/faq`.
+- **Três exemplos, que só mudam no bloco dos restaurantes**, no que está ao lado
+  do vídeo: 1, os estilos Programa e Créditos; 2, outras partes da app; 3, sem
+  imagem.
+- **O título "O nosso foco: restaurantes." sai.** Há seis em teste, escritos por
+  ele, com a parte a vermelho marcada. A frase por baixo fica igual.
+- **As perguntas da NexuFood na `/faq` são sete**, as quatro de 7.49 e mais três
+  dele: chamar o empregado, abrir o menu e as línguas.
+- **A descrição para o Google e o WhatsApp não se aplica ainda.** Propõe-se outra
+  vez depois de ele escolher o título, de acordo com ele.
+
+#### O que está feito
+
+- **As páginas:** `/exemplo-1` a `/exemplo-3` e `/us/exemplo-1` a
+  `/us/exemplo-3`, com `noindex` na página e no `vercel.json` e fora do sitemap.
+  Os `/design-1` a `/design-4` continuam a abrir.
+- **`designs/Mistura.js`** só junta as peças dos designs 2 e 4, sem as copiar: uma
+  mudança num deles muda também a mistura.
+- **A barra de teste** destas páginas tem os seis títulos. O escolhido fica no
+  endereço (`?titulo=3`), e a bandeira mantém-no.
+- **Os títulos** estão em `topo.titulos` no `translations.js`, com a parte a
+  vermelho entre `[ ]`. O `\u00A0` é um espaço que não deixa partir a linha ali
+  ("enche mesas" fica junto). O `Topo.js` recebe-os na propriedade `titulo`; sem
+  ela, mostra o título de sempre.
+- **As sete perguntas** estão no fim de `faq.items`, PT e EN, pela ordem de quem
+  conhece a app: o que é, como se abre, línguas, visual, empregado, cozinha e
+  preço. Os destaques a azul foram escolha do Claude.
+
+| | Português | Inglês (do Claude, por rever) |
+|---|---|---|
+| 1 | Mais clientes [à mesa]. Menos papelada no escritório. | More guests [at the table]. Less paperwork in the office. |
+| 2 | Do [menu] à fatura, tudo a trabalhar por si. | From [menu] to invoice, it all works for you. |
+| 3 | [Clientes que voltam]. Trabalho que se faz sozinho. | [Customers who come back]. Work that does itself. |
+| 4 | Tecnologia que [enche mesas] e esvazia secretárias. | Technology that [fills tables] and clears desks. |
+| 5 | O seu [restaurante] cheio. O resto, tratamos nós. | Your [restaurant], full. We take care of the rest. |
+| 6 | Feito para [restaurantes]. Pronto para qualquer empresa. | Made for [restaurants]. Ready for any business. |
+
+#### Os ecrãs do exemplo 2
+
+- **A demo publicada é `nexufood-demo.geral-063.workers.dev/mesa/7`** (o endereço
+  está no Plano-NexuFood do Rui), com os dados da Tasca Nexu. Outro estilo:
+  `?estilo=programa`, `creditos` ou `mosaico`; sem nada, é o Cartaz.
+- `images/nexufood/app-empregado-420.webp` é o "Chamar empregado", no estilo
+  Programa, e `app-pedido-420.webp` o "Pedido", no estilo Créditos, com o polvo do
+  vídeo. Capturas a 390 × 844 e 3x, só reduzidas para 420px, como as dos estilos.
+- **Porquê esses estilos:** no Cartaz, o do vídeo, a folha é preta, e em pequeno,
+  sobre o painel preto, não se lia nada.
+- **O registo ficou de fora:** a demo mostra lá uma caixa a dizer "Demonstração".
+- **O painel da demo é partilhado por todos.** Pedir ou chamar em `/mesa/7`
+  aparece no `/painel` de quem o tiver aberto. As capturas foram feitas sem
+  carregar em enviar, e com tudo o que não fosse leitura bloqueado.
+
+#### À espera do Rui
+
+Pré-visualização (pede a sessão da Vercel): `https://nexusgal-laddingpage-1ohz75agw-nexugal.vercel.app/exemplo-1`.
+
+- Qual dos três exemplos, e qual dos seis títulos.
+- Rever o inglês dos títulos e das perguntas novas.
+
+**Quando ele escolher**, valem os passos de 7.49, e mais: o título escolhido passa
+para `topo.titulo` (com as frases e o vermelho entre `[ ]`), saem o `topo.segunda`,
+o `topo.foco` e o `topo.titulos`, e as imagens que o exemplo escolhido não usar. E
+propor-lhe a descrição nova para o Google.
+
+#### Verificado em local
+
+- `CI=true npm run build` com `Compiled successfully.` e teste de contraste, 49 de
+  49.
+- Os três exemplos com os seis títulos, em PT e EN e em 13 larguras de 320 a
+  2560px (as cinco pedidas incluídas): 468 combinações sem nada cortado,
+  sobreposto ou a sair do ecrã, telemóveis inteiros e consola limpa. Só a 320px,
+  nos títulos 5 e 6 em português, a barra de teste tapa 18px do botão do topo
+  antes de se descer; sem a barra, cabe.
+- O contraste do título sobre a fotografia esbatida, medido ponto a ponto: o mais
+  justo é o "restaurante" do título 5, com 3,75 (mínimo 3).
+- Um percurso em cada um, no computador e no telemóvel, e as 14 perguntas da
+  `/faq` abertas uma a uma a 320, 375 e 1440px: 273 verificações, zero falhas.
+- Os quatro designs continuam a funcionar como em 7.49, e a `/` mantém o título
+  atual.
