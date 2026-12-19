@@ -5408,6 +5408,9 @@ junta ao `main` nem se publica sem o OK expresso do Rui.** A página publicada a
 
 #### À espera do Rui
 
+PR #50, em rascunho. Pré-visualização (pede a sessão da Vercel):
+`https://nexusgal-laddingpage-ojw4eako1-nexugal.vercel.app/design-1`.
+
 - **Qual dos quatro designs, e qual das duas versões.**
 - **A descrição nova para o Google e o WhatsApp.** Se aprovar, muda a `DESCRICAO`
   no `SEO.js` (PT e EN), as três etiquetas do `public/index.html` e o
