@@ -70,7 +70,7 @@
 }
 
 /* Espelho dos tokens do tailwind.config.js, para o estilo que não passa
-   pelo Tailwind, hoje os keyframes deste ficheiro.
+   pelo Tailwind.
    Mudar uma cor obriga a mudá-la nos dois sítios. */
 :root {
   --azul-profundo: #0F2E5C;
@@ -114,14 +114,6 @@ body {
 body {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-/* Servia para segurar texto branco sobre o vídeo escuro, com um halo negro.
-   Com o fundo branco o halo deixou de fazer sentido e estava a comer o texto
-   pequeno, por isso ficou sem sombra. A classe fica, porque o hero refeito
-   leva o vídeo com ela e é aí que isto se apaga de vez. */
-.texto-sobre-video {
-  text-shadow: none;
 }
 
 /* O topo da página inicial (Topo.js): o tamanho da fotografia e o desvanecer.

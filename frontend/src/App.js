@@ -2,15 +2,13 @@ import React, { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { useAncoraAoChegar } from './hooks/useAncoraAoChegar';
-import { useSobreAntigo } from './hooks/useSobreAntigo';
+import { useSeccoesAntigas } from './hooks/useSeccoesAntigas';
 import SEO from './components/SEO';
 import Header from './components/Header';
 import Topo from './components/Topo';
 import Restaurantes from './components/Restaurantes';
 import OutrosServicos from './components/OutrosServicos';
-import Integracoes from './components/Integracoes';
 import Process from './components/Process';
-import PerguntasFrequentes from './components/PerguntasFrequentes';
 import CallToAction from './components/CallToAction';
 import Footer from './components/Footer';
 import ContactPage from './components/ContactPage';
@@ -28,15 +26,6 @@ const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'));
 const AdminLeadsPage = lazy(() => import('./pages/AdminLeadsPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 
-// Os quatro designs da página inicial, de 19/12/2026, para o Rui escolher um:
-// /design-1 a /design-4 e /us/design-1 a /us/design-4. Saem todos quando o
-// escolhido passar para a página inicial (Layout, mais abaixo).
-const PaginaDeTeste = lazy(() => import('./designs/PaginaDeTeste'));
-const DESIGNS = [1, 2, 3, 4];
-// E os três exemplos da mistura que ele pediu a seguir (designs/Mistura.js):
-// /exemplo-1 a /exemplo-3 e /us/exemplo-1 a /us/exemplo-3.
-const EXEMPLOS = [1, 2, 3];
-
 // Enquanto o ficheiro da página chega, fica o branco da página.
 function APedido({ children }) {
   return <Suspense fallback={null}>{children}</Suspense>;
@@ -49,32 +38,29 @@ function RequireAdminAuth({ children }) {
 }
 
 function Layout({ lang }) {
-  // Quem chega com uma secção no endereço (/#faq) cai nela
+  // Quem chega com uma secção no endereço (/#processo) cai nela
   useAncoraAoChegar();
-  // O /#sobre já não é uma secção: leva à página do Sobre
-  useSobreAntigo(lang);
+  // O /#sobre e o /#faq já não são secções: levam às páginas
+  useSeccoesAntigas(lang);
 
   return (
     <>
       <SEO lang={lang} page="home" />
       <div className="relative bg-white overflow-hidden">
         <Header />
-        {/* A página inicial de 16/12/2026: os restaurantes em primeiro plano, e
-            fotografias em vez de desenhos. Os blocos separam-se só pelo fundo,
-            e dois seguidos nunca têm o mesmo. Os componentes da página antiga
-            (Hero, Exemplos, VisuaisExemplos, EsquemaIntegracoes e
-            VideoNexugal) ficaram na pasta, sem uso, até o Rui aprovar esta. */}
+        {/* A página inicial de 19/12/2026 (CLAUDE.md, 7.51): o topo sobre branco
+            e, daí para baixo, cartões sobre o neve. */}
         <main>
           <Topo />
-          {/* O id é só para as ligações antigas a /#exemplos */}
-          <div id="exemplos">
-            <Restaurantes />
-            <OutrosServicos />
+          <div className="bg-neve">
+            {/* O id é só para as ligações antigas a /#exemplos */}
+            <div id="exemplos">
+              <Restaurantes />
+              <OutrosServicos />
+            </div>
+            <Process />
+            <CallToAction />
           </div>
-          <Integracoes />
-          <Process />
-          <PerguntasFrequentes />
-          <CallToAction />
         </main>
         <Footer />
         <CookieBanner />
@@ -188,34 +174,6 @@ function App() {
             </>
           }
         />
-
-        {/* Páginas de teste dos designs */}
-        {DESIGNS.flatMap((numero) =>
-          ['/design-', '/us/design-'].map((base) => (
-            <Route
-              key={base + numero}
-              path={base + numero}
-              element={
-                <APedido>
-                  <PaginaDeTeste numero={numero} />
-                </APedido>
-              }
-            />
-          ))
-        )}
-        {EXEMPLOS.flatMap((numero) =>
-          ['/exemplo-', '/us/exemplo-'].map((base) => (
-            <Route
-              key={base + numero}
-              path={base + numero}
-              element={
-                <APedido>
-                  <PaginaDeTeste exemplo={numero} />
-                </APedido>
-              }
-            />
-          ))
-        )}
 
         {/* Admin — Login */}
         <Route

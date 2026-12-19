@@ -13,37 +13,12 @@ import { BOTAO_NEXUFOOD, enderecoNexuFood } from './NexuFood';
  * telemóvel da fotografia fica sempre inteiro e na parte opaca, e o texto
  * sempre sobre a parte branca.
  *
- * O título aparece logo, sem se escrever letra a letra como no topo antigo
- * (Hero.js): é o que o Google e quem não tem JavaScript leem primeiro.
+ * O título aparece logo, sem se escrever letra a letra: é o que o Google e quem
+ * não tem JavaScript leem primeiro.
  *
  * O id "home" diz ao botão flutuante que o topo ainda está no ecrã.
- *
- * Com a propriedade `titulo`, mostra esse em vez do atual. Só a usam as
- * páginas de teste (src/designs), para o Rui escolher entre seis.
  */
-
-// Os títulos em teste (topo.titulos no translations.js): uma frase por linha,
-// com a parte a vermelho entre [ ]
-function TituloEmTeste({ frases }) {
-  return frases.map((frase, i) => (
-    <React.Fragment key={frase}>
-      {i > 0 && ' '}
-      <span className={`block [text-wrap:balance] ${i > 0 ? 'mt-3.5' : ''}`}>
-        {frase.split(/\[([^\]]+)\]/).map((parte, j) =>
-          j % 2 ? (
-            <span key={j} className="text-nf-vermelho">
-              {parte}
-            </span>
-          ) : (
-            parte
-          )
-        )}
-      </span>
-    </React.Fragment>
-  ));
-}
-
-function Topo({ titulo }) {
+function Topo() {
   const { lang, t } = useLanguage();
   const topo = t.topo;
 
@@ -52,21 +27,25 @@ function Topo({ titulo }) {
     <section id="home" className="topo relative overflow-hidden bg-white pt-20" aria-labelledby="topo-titulo">
       <div className="topo-texto relative z-10 mx-auto flex w-full max-w-7xl items-center px-6 pb-7 pt-10 md:px-10 md:pb-10 md:pt-16 lg:px-16 lg:py-0">
         <div className="lg:max-w-[424px]">
+          {/* No telemóvel, a letra é a maior com que a última linha cabe inteira
+              entre as margens: ela mede 8,3 vezes o corpo em português e 8,5 em
+              inglês. Um título novo obriga a refazer a conta. */}
           <h1
             id="topo-titulo"
-            className="font-display text-[length:clamp(34px,10.4vw,42px)] font-bold leading-[1.12] tracking-[-0.01em] text-azul-profundo md:text-[50px]"
+            className="font-display text-[length:clamp(32px,calc((100vw_-_48px)_/_8.5),42px)] font-bold leading-[1.12] tracking-[-0.01em] text-azul-profundo md:text-[50px]"
           >
-            {titulo ? (
-              <TituloEmTeste frases={titulo} />
-            ) : (
-              <>
-                <span className="block">{topo.titulo}</span>{' '}
-                <span className="mt-3.5 block">
-                  {topo.segunda}
-                  <span className="text-nf-vermelho">{topo.foco}</span>
-                </span>
-              </>
-            )}
+            <span className="block [text-wrap:balance]">
+              {/* A parte entre [ ] no translations.js sai a vermelho */}
+              {topo.titulo.split(/\[([^\]]+)\]/).map((parte, i) =>
+                i % 2 ? (
+                  <span key={i} className="text-nf-vermelho">
+                    {parte}
+                  </span>
+                ) : (
+                  parte
+                )
+              )}
+            </span>
           </h1>
 
           <p className="mt-5 max-w-xl text-[17px] leading-[1.6] text-texto [text-wrap:pretty] md:mt-6 md:text-[18px] lg:max-w-none">

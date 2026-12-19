@@ -1,9 +1,6 @@
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 
-// As páginas de teste (src/designs) têm as mesmas secções da página inicial
-const PAGINA_DE_TESTE = /^(\/us)?\/(design-[1-4]|exemplo-[1-3])$/;
-
 /**
  * As ligações do menu e do rodapé que descem até uma secção (#outros-servicos,
  * #processo) só funcionam na página inicial, que é onde as secções estão.
@@ -19,8 +16,7 @@ export function useAncora() {
   const { lang } = useLanguage();
   const inicio = lang === 'pt' ? '/' : '/us';
   const semBarra = (caminho) => caminho.replace(/\/+$/, '');
-  const aqui = semBarra(pathname);
-  const naInicial = aqui === semBarra(inicio) || PAGINA_DE_TESTE.test(aqui);
+  const naInicial = semBarra(pathname) === semBarra(inicio);
 
   return (href) => (naInicial || !href.startsWith('#') ? href : `${inicio}${href}`);
 }

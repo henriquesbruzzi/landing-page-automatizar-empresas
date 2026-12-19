@@ -2,9 +2,8 @@ import React from 'react';
 
 /**
  * Peças da NexuFood, a app para restaurantes da Nexugal. Servem a página
- * (pages/NexuFoodPage.js) e as entradas para ela na página inicial: o item do
- * menu de cima (Header.js) e a etiqueta e o bloco da secção de exemplos
- * (Exemplos.js).
+ * (pages/NexuFoodPage.js) e as entradas para ela: o item do menu de cima
+ * (Header.js), o topo (Topo.js) e o bloco dos restaurantes (Restaurantes.js).
  *
  * As cores são as `nf-` do tailwind.config.js.
  */
@@ -32,17 +31,6 @@ export function LogoNexuFood({ escuro = false, className = '' }) {
         <span className={escuro ? 'text-white' : 'text-nf-preto'}>Nexu</span>
         <span className={escuro ? 'text-nf-vivo' : 'text-nf-vermelho'}>Food</span>
       </span>
-    </span>
-  );
-}
-
-/** A etiqueta pequena "Novo", a vermelho. */
-export function Novo({ children, className = '' }) {
-  return (
-    <span
-      className={`rounded-full bg-nf-vermelho px-1.5 pb-[3.5px] pt-[3px] font-sans text-[9.5px] font-semibold normal-case leading-none tracking-[0.03em] text-white ${className}`}
-    >
-      {children}
     </span>
   );
 }

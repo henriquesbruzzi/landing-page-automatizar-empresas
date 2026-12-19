@@ -8,14 +8,6 @@ const LanguageContext = createContext();
 const PARES = {
   '/nexufood': '/us/nexufood',
   '/sobre': '/us/about',
-  // Páginas de teste (src/designs)
-  '/design-1': '/us/design-1',
-  '/design-2': '/us/design-2',
-  '/design-3': '/us/design-3',
-  '/design-4': '/us/design-4',
-  '/exemplo-1': '/us/exemplo-1',
-  '/exemplo-2': '/us/exemplo-2',
-  '/exemplo-3': '/us/exemplo-3',
 };
 
 export function LanguageProvider({ children }) {

@@ -62,8 +62,7 @@ function CookieBanner() {
       role="dialog"
       aria-modal="true"
       aria-label={cb.title}
-      // A --barra-de-teste só existe nas páginas /design-1 a /design-4
-      className="fixed bottom-[var(--barra-de-teste,0px)] left-0 right-0 z-[9999] p-4 md:p-6"
+      className="fixed bottom-0 left-0 right-0 z-[9999] p-4 md:p-6"
     >
       {/* Sem desfoque por trás (backdrop-blur): o fundo é branco sólido e o
           desfoque não se via, mas custava ~50 ms à primeira imagem da página.

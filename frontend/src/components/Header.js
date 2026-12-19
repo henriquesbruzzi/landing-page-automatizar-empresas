@@ -28,7 +28,7 @@ function Header() {
   // na secção.
   const ancora = useAncora();
   // Sempre com Link, e não <a href>: há browsers com o redirecionamento antigo
-  // do /sobre guardado (useSobreAntigo.js), e o Link não pede nada ao servidor.
+  // do /sobre guardado (useSeccoesAntigas.js), e o Link não pede nada ao servidor.
   const enderecoSobre = lang === 'pt' ? '/sobre' : '/us/about';
   const enderecoContacto = lang === 'pt' ? '/contacto' : '/us/contact';
   // A página da FAQ, e não uma secção: as perguntas saíram da página inicial

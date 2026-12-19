@@ -6,7 +6,7 @@ const VIDEO_PRATO = '/video/nexufood-prato.mp4';
 /**
  * O vídeo do prato, dentro do telemóvel (Telemovel, no NexuFood.js). Corre
  * sozinho, sem som e em repetição. Serve a página da NexuFood e o bloco dos
- * restaurantes das páginas de teste (src/designs).
+ * restaurantes da página inicial.
  *
  * Para não atrasar a página, o HTML traz só a capa (o primeiro quadro), e o
  * vídeo (1,1 MB) só é pedido depois de a página acabar de carregar. Fica pela
@@ -67,8 +67,11 @@ function VideoDoPrato({ descricao }) {
   }, []);
 
   return (
+    // O React não escreve o muted no HTML já desenhado, e em desenvolvimento
+    // queixava-se da diferença. Quem tira o som é o efeito, antes de tocar.
     <video
       ref={ref}
+      suppressHydrationWarning
       muted
       loop
       playsInline

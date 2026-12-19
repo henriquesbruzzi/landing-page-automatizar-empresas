@@ -107,11 +107,11 @@ function BotaoContactoFlutuante() {
       aria-hidden={!visivel}
       tabIndex={visivel ? 0 : -1}
       className={`
-        fixed bottom-[calc(1.25rem+var(--barra-de-teste,0px))] right-5 z-40
+        fixed bottom-5 right-5 z-40
         rounded-full bg-azul-medio px-5 py-3 text-xs
         font-semibold tracking-[0.06em] text-white shadow-azul-lg
         hover:bg-azul-profundo active:scale-95
-        sm:bottom-[calc(1.5rem+var(--barra-de-teste,0px))] sm:right-6 sm:px-7 sm:py-3.5 sm:text-sm
+        sm:bottom-6 sm:right-6 sm:px-7 sm:py-3.5 sm:text-sm
         lg:hidden
         ${semAnimacao ? '' : 'transition-all duration-300'}
         ${visivel ? 'pointer-events-auto opacity-100 translate-y-0' : 'pointer-events-none opacity-0 translate-y-3'}
