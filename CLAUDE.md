@@ -542,6 +542,18 @@ comandos vão um por linha. Ver 7.5.
     `npx vercel rollback dpl_9Dmpg3DFnCTpQyMn5VNmz2wBtcuq --yes`. Isso repõe a
     página inicial antiga inteira, com o vídeo e a faixa preta; depois, ler o
     ponto do rollback, logo abaixo.
+  - **A 19/12/2026, às 21h03 (Lisboa), o Claude publicou o `main` com o PR #50**
+    (o merge `f7df723`: o exemplo 1 como página inicial, 7.51), com `npx vercel
+    --prod --yes`, autorizado pelo Rui ("Aprovo, publica"): deployment
+    `dpl_ASfp2ryL5ecUCT6piNid5gAszTUn`, em
+    `https://nexusgal-laddingpage-4ztp68e5g-nexugal.vercel.app`. O site serve o
+    `main.08c65a14.js`. **Passou à primeira** (confirmado com `npx vercel
+    inspect`: `target production` e o www.nexugal.com e o nexugal.com nos
+    `Aliases`). A publicação anterior era a `dpl_C6vQ8v5GWpzGMmtVhEusvrLATYh6`
+    (a do PR #48, commit `c71722a`). Para voltar a ela, na pasta principal:
+    `npx vercel rollback dpl_C6vQ8v5GWpzGMmtVhEusvrLATYh6 --yes`. Isso repõe a
+    página de 17/12 inteira, com o título e a descrição antigos; depois, ler o
+    ponto do rollback, logo abaixo.
   - **Voltar atrás (rollback): o que é preciso saber**, segundo a documentação da
     Vercel, lida a 06/10:
     - no plano Hobby só se pode voltar à publicação de produção imediatamente
@@ -5358,15 +5370,14 @@ em teste. **Já não existem**: o Rui escolheu o exemplo 1, com um título novo
 
 ### 7.51 O exemplo 1 passa a página inicial, e a limpeza (19/12/2026)
 
-Ramo `rui/quatro-designs`, PR #50. **À espera de o Rui aprovar a descrição para o
-Google e o WhatsApp.** Quando ele aprovar, há autorização dele, dada neste
-pedido, para juntar o PR ao `main` e publicar sem esperar por mais nada.
+PR #50, junto ao `main` no `f7df723` e **publicado a 19/12, às 21h03** (secção
+6), depois de o Rui aprovar a descrição e o título em inglês.
 
 #### As decisões do Rui
 
 - **Título:** "Restauração digital, só com a Nexugal", com "Restauração digital" a
-  vermelho, sem ponto final. O inglês, do Claude e por aprovar: "Restaurants go
-  digital, only with Nexugal".
+  vermelho, sem ponto final. O inglês, do Claude e aprovado por ele: "Restaurants
+  go digital, only with Nexugal".
 - **"Automação de processos" não entra no topo.** A frase por baixo fica igual.
 - As páginas de teste saem, e **apagam-se os ficheiros sem uso**, incluindo o
   vídeo antigo e a fotografia da esplanada. Ficam no histórico do git.
@@ -5391,16 +5402,16 @@ pedido, para juntar o PR ao `main` e publicar sem esperar por mais nada.
 - **`/#faq` e `/us#faq` levam à página da FAQ** (`useSeccoesAntigas.js`, que
   substitui o `useSobreAntigo.js`). `/#exemplos` continua a funcionar.
 
-#### A descrição para o Google e o WhatsApp (por aprovar)
+#### A descrição para o Google e o WhatsApp (aprovada)
 
 - PT: "Restauração digital, só com a Nexugal: menu com vídeos, pedidos direto para
   a cozinha e reservas online. E menos trabalho manual em qualquer empresa."
 - EN: "Restaurants go digital, only with Nexugal: video menus, orders straight to
   the kitchen and online reservations. And less manual work in any business."
 
-Já está no ramo, para a pré-visualização ser o que vai para o ar: na `DESCRICAO`
-do `SEO.js` (PT e EN), nas três etiquetas do `public/index.html` e no
-`manifest.json`. Se ele a mudar, muda em todos. O `<title>` continua "Nexugal".
+Está em cinco sítios, e muda-se em todos: na `DESCRICAO` do `SEO.js` (PT e EN),
+nas três etiquetas do `public/index.html` e no `manifest.json`. O `<title>`
+continua "Nexugal".
 
 #### O que se apagou
 
@@ -5433,3 +5444,24 @@ do `SEO.js` (PT e EN), nas três etiquetas do `public/index.html` e no
 - **Hidratação** (7.32), nas oito páginas desenhadas, 96 casos: zero avisos. Para
   isso o `VideoDoPrato` leva `suppressHydrationWarning`: o React não escreve o
   `muted` no HTML, e em desenvolvimento queixava-se da diferença.
+
+#### Verificado no site publicado
+
+- As treze páginas respondem 200, e o `/` e o `/us` trazem o título e a descrição
+  novos no HTML, como o WhatsApp os lê.
+- A página inicial a 375 e a 1440px, em PT e EN, é igual, ponto por ponto, à que
+  o Rui aprovou. As imagens, as letras e o vídeo são iguais aos do repositório, e
+  os ficheiros apagados já não existem.
+- O mesmo percurso de visitante e a mesma auditoria de aspeto, com o envio do
+  formulário preso no teste: os mesmos resultados que em local.
+
+#### Fica por fazer
+
+- **Pedir ao Google**, no Search Console, para indexar outra vez a página inicial
+  e a `/us`, e ver o cartão novo no WhatsApp (7.10: com `?v=2` no endereço, se
+  ainda mostrar o antigo).
+- "Automação de processos" só aparece agora na FAQ. O Rui foi avisado.
+
+**O que isto torna velho:** em 7.48, a tabela da página, o FAQ do menu, os textos
+do topo e a parte da fotografia da esplanada; a tira das ferramentas em 7.1 e
+7.2, ponto 4; e o vídeo de 7.28, que saiu do repositório.
