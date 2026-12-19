@@ -5493,18 +5493,19 @@ junta ao `main` nem se publica sem o OK expresso do Rui.**
 
 #### Os ecrãs do exemplo 2
 
-- **A demo publicada é `nexufood-demo.geral-063.workers.dev/mesa/7`** (o endereço
-  está no Plano-NexuFood do Rui), com os dados da Tasca Nexu. Outro estilo:
-  `?estilo=programa`, `creditos` ou `mosaico`; sem nada, é o Cartaz.
+- **Vêm da demo publicada da NexuFood**, com os dados da Tasca Nexu. O endereço
+  está no Plano-NexuFood do Rui, e não se escreve aqui, porque este repositório é
+  público. Outro estilo: `?estilo=programa`, `creditos` ou `mosaico`; sem nada, é
+  o Cartaz.
 - `images/nexufood/app-empregado-420.webp` é o "Chamar empregado", no estilo
   Programa, e `app-pedido-420.webp` o "Pedido", no estilo Créditos, com o polvo do
   vídeo. Capturas a 390 × 844 e 3x, só reduzidas para 420px, como as dos estilos.
 - **Porquê esses estilos:** no Cartaz, o do vídeo, a folha é preta, e em pequeno,
   sobre o painel preto, não se lia nada.
 - **O registo ficou de fora:** a demo mostra lá uma caixa a dizer "Demonstração".
-- **O painel da demo é partilhado por todos.** Pedir ou chamar em `/mesa/7`
-  aparece no `/painel` de quem o tiver aberto. As capturas foram feitas sem
-  carregar em enviar, e com tudo o que não fosse leitura bloqueado.
+- **A demo é partilhada por todos:** o que se pede ou chama numa mesa aparece a
+  quem a estiver a mostrar. As capturas foram feitas sem carregar em enviar, e com
+  tudo o que não fosse leitura bloqueado.
 
 #### À espera do Rui
 

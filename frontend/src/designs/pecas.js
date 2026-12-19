@@ -133,7 +133,7 @@ export function TelemovelEstilo({ estilo, ...resto }) {
 
 /**
  * Outra parte da app, que não o menu: 'empregado' ou 'pedido'. São capturas da
- * demo publicada (nexufood-demo, /mesa/7), com os dados da Tasca Nexu e sem
+ * demo publicada da NexuFood, com os dados da Tasca Nexu e sem
  * nada editado. O empregado está no estilo Programa e o pedido no Créditos: a
  * folha clara dos dois lê-se em pequeno. No Cartaz, o do vídeo, era preto sobre
  * preto.
