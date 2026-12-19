@@ -133,7 +133,7 @@ function Servico({ bloco, fotoAEsquerda }) {
   );
 }
 
-function OutrosServicos() {
+export function OutrosServicos() {
   const { t } = useLanguage();
   const e = t.exemplos;
 

@@ -13,6 +13,9 @@ const PARES = {
   '/design-2': '/us/design-2',
   '/design-3': '/us/design-3',
   '/design-4': '/us/design-4',
+  '/exemplo-1': '/us/exemplo-1',
+  '/exemplo-2': '/us/exemplo-2',
+  '/exemplo-3': '/us/exemplo-3',
 };
 
 export function LanguageProvider({ children }) {

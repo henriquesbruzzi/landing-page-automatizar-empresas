@@ -33,6 +33,9 @@ const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 // escolhido passar para a página inicial (Layout, mais abaixo).
 const PaginaDeTeste = lazy(() => import('./designs/PaginaDeTeste'));
 const DESIGNS = [1, 2, 3, 4];
+// E os três exemplos da mistura que ele pediu a seguir (designs/Mistura.js):
+// /exemplo-1 a /exemplo-3 e /us/exemplo-1 a /us/exemplo-3.
+const EXEMPLOS = [1, 2, 3];
 
 // Enquanto o ficheiro da página chega, fica o branco da página.
 function APedido({ children }) {
@@ -195,6 +198,19 @@ function App() {
               element={
                 <APedido>
                   <PaginaDeTeste numero={numero} />
+                </APedido>
+              }
+            />
+          ))
+        )}
+        {EXEMPLOS.flatMap((numero) =>
+          ['/exemplo-', '/us/exemplo-'].map((base) => (
+            <Route
+              key={base + numero}
+              path={base + numero}
+              element={
+                <APedido>
+                  <PaginaDeTeste exemplo={numero} />
                 </APedido>
               }
             />

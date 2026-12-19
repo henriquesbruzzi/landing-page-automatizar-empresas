@@ -101,15 +101,13 @@ export function TelemovelVideo({ escuro, className }) {
   );
 }
 
-/** O ecrã de um dos estilos de menu, inteiro, na moldura do telemóvel. */
-export function TelemovelEstilo({ estilo, escuro, className }) {
-  const { t } = useLanguage();
-  const ficheiro = estilo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+/** Uma captura da app, inteira, na moldura do telemóvel. */
+function TelemovelCaptura({ ficheiro, descricao, escuro, className }) {
   return (
     <Telemovel escuro={escuro} className={className}>
       <img
-        src={`/images/nexufood/menu-${ficheiro}-420.webp`}
-        alt={t.nexufood.menu.replace('{estilo}', estilo)}
+        src={`/images/nexufood/${ficheiro}-420.webp`}
+        alt={descricao}
         width="420"
         height="909"
         loading="lazy"
@@ -120,22 +118,55 @@ export function TelemovelEstilo({ estilo, escuro, className }) {
   );
 }
 
+/** O ecrã de um dos estilos de menu. */
+export function TelemovelEstilo({ estilo, ...resto }) {
+  const { t } = useLanguage();
+  const nome = estilo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return (
+    <TelemovelCaptura
+      ficheiro={`menu-${nome}`}
+      descricao={t.nexufood.menu.replace('{estilo}', estilo)}
+      {...resto}
+    />
+  );
+}
+
 /**
- * O telemóvel do vídeo e, ao lado, dois estilos um por cima do outro, com a
- * mesma altura dos dois lados. A largura do telemóvel vem da variável --p
- * (por exemplo [--p:180px]); a dos estilos é a conta que a faz bater certo com
- * o espaço de 16px entre eles.
+ * Outra parte da app, que não o menu: 'empregado' ou 'pedido'. São capturas da
+ * demo publicada (nexufood-demo, /mesa/7), com os dados da Tasca Nexu e sem
+ * nada editado. O empregado está no estilo Programa e o pedido no Créditos: a
+ * folha clara dos dois lê-se em pequeno. No Cartaz, o do vídeo, era preto sobre
+ * preto.
  */
-export function Montra({ estilos, escuro, className = '' }) {
+export function TelemovelEcra({ ecra, ...resto }) {
+  const { t } = useLanguage();
+  return <TelemovelCaptura ficheiro={`app-${ecra}`} descricao={t.nexufood.ecras[ecra]} {...resto} />;
+}
+
+/**
+ * O telemóvel do vídeo e, ao lado, dois ecrãs um por cima do outro, com a
+ * mesma altura dos dois lados: dois estilos de menu (`estilos`) ou duas partes
+ * da app (`ecras`, que ganham aos estilos). A largura do telemóvel vem da
+ * variável --p (por exemplo [--p:180px]); a dos ecrãs é a conta que a faz
+ * bater certo com o espaço de 16px entre eles.
+ */
+export function Montra({ estilos, ecras, escuro, className = '' }) {
+  const medida = '[--w:calc(var(--p)/2-4px)]';
   return (
     <div className={`flex items-center justify-center gap-4 md:gap-6 ${className}`}>
       <TelemovelVideo escuro={escuro} className="[--w:var(--p)]" />
       <ul className="flex flex-col gap-4">
-        {estilos.map((estilo) => (
-          <li key={estilo}>
-            <TelemovelEstilo estilo={estilo} escuro={escuro} className="[--w:calc(var(--p)/2-4px)]" />
-          </li>
-        ))}
+        {ecras
+          ? ecras.map((ecra) => (
+              <li key={ecra}>
+                <TelemovelEcra ecra={ecra} escuro={escuro} className={medida} />
+              </li>
+            ))
+          : estilos.map((estilo) => (
+              <li key={estilo}>
+                <TelemovelEstilo estilo={estilo} escuro={escuro} className={medida} />
+              </li>
+            ))}
       </ul>
     </div>
   );

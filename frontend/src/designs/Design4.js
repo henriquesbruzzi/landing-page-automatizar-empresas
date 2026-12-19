@@ -34,7 +34,8 @@ const ENQUADRAMENTO = {
   'exemplo-numeros': 'object-[56%_50%]',
 };
 
-function Restaurantes({ versao }) {
+// Serve também a mistura (Mistura.js), que troca os dois ecrãs ao lado do vídeo
+export function Restaurantes({ versao, estilos = ['Mosaico', 'Créditos'], ecras }) {
   const { t } = useLanguage();
   const dados = t.exemplos.nexufood;
 
@@ -53,7 +54,8 @@ function Restaurantes({ versao }) {
             </div>
             <Montra
               escuro
-              estilos={['Mosaico', 'Créditos']}
+              estilos={estilos}
+              ecras={ecras}
               className="bg-nf-preto py-10 [--p:min(184px,calc((100vw-90px)/1.5))] md:py-14 md:[--p:240px] lg:[--p:236px] xl:py-16 xl:[--p:272px]"
             />
           </div>
@@ -178,7 +180,7 @@ function Integracoes() {
   );
 }
 
-function ComoTrabalhamos() {
+export function ComoTrabalhamos() {
   const { t } = useLanguage();
   const p = t.process;
 
@@ -215,7 +217,7 @@ function ComoTrabalhamos() {
   );
 }
 
-function ConviteFinal() {
+export function ConviteFinal() {
   const { t } = useLanguage();
   const c = t.cta;
 

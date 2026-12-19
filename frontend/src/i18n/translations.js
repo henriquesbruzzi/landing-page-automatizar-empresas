@@ -15,6 +15,18 @@ const translations = {
       // A segunda frase do título. O `foco` sai a vermelho.
       segunda: 'O nosso foco: ',
       foco: 'restaurantes.',
+      // Os seis títulos em teste, do Rui (19/12/2026), para as páginas
+      // /exemplo-1 a /exemplo-3. Uma frase por linha, e a parte a vermelho
+      // entre [ ]. O \u00A0 é um espaço que não deixa partir a linha ali.
+      // Quando ele escolher um, passa para cima e a lista sai.
+      titulos: [
+        ['Mais clientes [à mesa].', 'Menos papelada no escritório.'],
+        ['Do [menu] à\u00A0fatura, tudo a\u00A0trabalhar por\u00A0si.'],
+        ['[Clientes que voltam].', 'Trabalho que se faz sozinho.'],
+        ['Tecnologia que [enche\u00A0mesas] e\u00A0esvazia secretárias.'],
+        ['O seu [restaurante] cheio.', 'O resto, tratamos nós.'],
+        ['Feito para [restaurantes].', 'Pronto para qualquer empresa.'],
+      ],
       frase: 'Para a restauração criámos a NexuFood, a app que ajuda a fidelizar clientes, a servir melhor e a faturar mais.',
       botao: 'Conhecer a NexuFood',
       ligacao: 'Outros serviços',
@@ -404,6 +416,36 @@ const translations = {
           question: 'A avaliação é gratuita?',
           answer: 'Sim, a avaliação é [totalmente gratuita e sem compromisso]. Nela, analisamos as suas necessidades, apresentamos possíveis soluções e respondemos a todas as suas questões. A proposta que sai dela também não tem custo: só paga se aceitar avançar. Pode agendar a avaliação através do nosso formulário de contacto.',
         },
+        // As da NexuFood, aprovadas pelo Rui a 19/12/2026. Só dizem o que está
+        // na página da NexuFood ou o que ele confirmou.
+        {
+          question: 'O que é a NexuFood?',
+          answer: 'É a [app da Nexugal para restaurantes]. Tem opções como menu digital e dinâmico, com vídeos dos pratos, pedidos direto para a cozinha, reservas online, ligação à equipa do restaurante e contacto com os clientes, para fidelizações e ofertas promocionais.',
+        },
+        {
+          question: 'Como é que o cliente abre o menu?',
+          answer: 'Lê o QR code ou encosta o telemóvel ao NFC da mesa, e o menu abre no telemóvel, [sem instalar nada].',
+        },
+        {
+          question: 'Em que línguas está o menu?',
+          answer: 'Nas línguas que o restaurante quiser.',
+        },
+        {
+          question: 'O menu pode ter o visual do meu restaurante?',
+          answer: 'Sim. [Cada restaurante tem o seu visual]. O menu é digital e dinâmico, com vídeos dos pratos.',
+        },
+        {
+          question: 'O cliente pode chamar o empregado pela app?',
+          answer: 'Sim. A app tem o botão "Chamar empregado", e a equipa do restaurante [recebe o aviso na hora].',
+        },
+        {
+          question: 'Como chegam os pedidos à cozinha?',
+          answer: 'Os pedidos vão [direto para a cozinha], e a equipa do restaurante recebe os avisos na hora.',
+        },
+        {
+          question: 'Quanto custa a NexuFood?',
+          answer: 'A partir de [19,95 € + IVA por mês]. O que está incluído depende do plano.',
+        },
       ],
     },
     cta: {
@@ -447,6 +489,10 @@ const translations = {
       // Só para leitores de ecrã
       video: 'O menu de um restaurante na NexuFood, com o vídeo de um prato a correr.',
       menu: 'O menu de um restaurante na NexuFood, no estilo {estilo}.',
+      ecras: {
+        empregado: 'O ecrã da NexuFood para chamar o empregado: quero pedir, tenho uma dúvida ou pedir a conta.',
+        pedido: 'O ecrã da NexuFood com o pedido da mesa, pronto a enviar.',
+      },
     },
     footer: {
       brand: {
@@ -496,6 +542,14 @@ const translations = {
       titulo: 'Process automation for businesses.',
       segunda: 'Our focus: ',
       foco: 'restaurants.',
+      titulos: [
+        ['More guests [at the table].', 'Less paperwork in the office.'],
+        ['From [menu] to\u00A0invoice, it\u00A0all works for\u00A0you.'],
+        ['[Customers who come back].', 'Work that does itself.'],
+        ['Technology that [fills\u00A0tables] and\u00A0clears desks.'],
+        ['Your [restaurant], full.', 'We take care of the rest.'],
+        ['Made for [restaurants].', 'Ready for any business.'],
+      ],
       frase: 'For restaurants we created NexuFood, the app that helps you build loyalty, serve better and sell more.',
       botao: 'Discover NexuFood',
       ligacao: 'Other services',
@@ -811,6 +865,35 @@ const translations = {
           question: 'Is the assessment free?',
           answer: 'Yes, the assessment is [completely free and with no obligation]. In it, we analyze your needs, present possible solutions and answer all your questions. The proposal that comes out of it is also free: you only pay if you agree to go ahead. You can schedule the assessment through our contact form.',
         },
+        {
+          question: 'What is NexuFood?',
+          answer: 'NexuFood is [Nexugal\'s app for restaurants]. It has options such as a digital, dynamic menu with videos of the dishes, orders straight to the kitchen, online reservations, a connection to the restaurant team and a way to reach your customers, with loyalty and promotional offers.',
+        },
+        {
+          question: 'How do customers open the menu?',
+          answer: 'They scan the QR code or hold their phone to the NFC tag on the table, and the menu opens on the phone, [with nothing to install].',
+        },
+        {
+          question: 'What languages is the menu in?',
+          answer: 'Any languages the restaurant wants.',
+        },
+        {
+          question: 'Can the menu have my restaurant\'s own look?',
+          answer: 'Yes. [Every restaurant has its own look]. The menu is digital and dynamic, with videos of the dishes.',
+        },
+        {
+          question: 'Can customers call the waiter from the app?',
+          // "Call waiter" é o que o botão diz na app, em inglês
+          answer: 'Yes. The app has a "Call waiter" button, and the restaurant team [gets the alert right away].',
+        },
+        {
+          question: 'How do orders reach the kitchen?',
+          answer: 'Orders go [straight to the kitchen], and the restaurant team gets alerts as they happen.',
+        },
+        {
+          question: 'How much does NexuFood cost?',
+          answer: 'From [€19.95 + VAT per month]. What is included depends on the plan.',
+        },
       ],
     },
     cta: {
@@ -846,6 +929,10 @@ const translations = {
       estilos: 'Every restaurant with its own look',
       video: 'A restaurant menu in NexuFood, with the video of a dish playing.',
       menu: 'A restaurant menu in NexuFood, in the {estilo} style.',
+      ecras: {
+        empregado: 'The NexuFood screen to call the waiter: ready to order, a question, or asking for the bill.',
+        pedido: 'The NexuFood screen with the table\'s order, ready to send.',
+      },
     },
     footer: {
       brand: {

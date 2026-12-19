@@ -17,8 +17,33 @@ import { BOTAO_NEXUFOOD, enderecoNexuFood } from './NexuFood';
  * (Hero.js): é o que o Google e quem não tem JavaScript leem primeiro.
  *
  * O id "home" diz ao botão flutuante que o topo ainda está no ecrã.
+ *
+ * Com a propriedade `titulo`, mostra esse em vez do atual. Só a usam as
+ * páginas de teste (src/designs), para o Rui escolher entre seis.
  */
-function Topo() {
+
+// Os títulos em teste (topo.titulos no translations.js): uma frase por linha,
+// com a parte a vermelho entre [ ]
+function TituloEmTeste({ frases }) {
+  return frases.map((frase, i) => (
+    <React.Fragment key={frase}>
+      {i > 0 && ' '}
+      <span className={`block [text-wrap:balance] ${i > 0 ? 'mt-3.5' : ''}`}>
+        {frase.split(/\[([^\]]+)\]/).map((parte, j) =>
+          j % 2 ? (
+            <span key={j} className="text-nf-vermelho">
+              {parte}
+            </span>
+          ) : (
+            parte
+          )
+        )}
+      </span>
+    </React.Fragment>
+  ));
+}
+
+function Topo({ titulo }) {
   const { lang, t } = useLanguage();
   const topo = t.topo;
 
@@ -31,11 +56,17 @@ function Topo() {
             id="topo-titulo"
             className="font-display text-[length:clamp(34px,10.4vw,42px)] font-bold leading-[1.12] tracking-[-0.01em] text-azul-profundo md:text-[50px]"
           >
-            <span className="block">{topo.titulo}</span>{' '}
-            <span className="mt-3.5 block">
-              {topo.segunda}
-              <span className="text-nf-vermelho">{topo.foco}</span>
-            </span>
+            {titulo ? (
+              <TituloEmTeste frases={titulo} />
+            ) : (
+              <>
+                <span className="block">{topo.titulo}</span>{' '}
+                <span className="mt-3.5 block">
+                  {topo.segunda}
+                  <span className="text-nf-vermelho">{topo.foco}</span>
+                </span>
+              </>
+            )}
           </h1>
 
           <p className="mt-5 max-w-xl text-[17px] leading-[1.6] text-texto [text-wrap:pretty] md:mt-6 md:text-[18px] lg:max-w-none">
