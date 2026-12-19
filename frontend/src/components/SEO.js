@@ -32,10 +32,11 @@ import { semDestaques } from '../utils/destaques';
 const BASE_URL = process.env.REACT_APP_SITE_URL || 'https://www.nexugal.com';
 
 // A mesma frase descreve a página inicial e a empresa (Organization, no JSON-LD
-// mais abaixo). A portuguesa está também escrita à mão no public/index.html.
+// mais abaixo). A portuguesa está também escrita à mão no public/index.html e
+// no public/manifest.json. Começa pelo título do topo da página.
 const DESCRICAO = {
-  pt: 'A sua empresa em piloto automático. Automação de processos para empresas: contabilidade, apoio ao cliente, stock, faturação e mais, sem trabalho manual.',
-  en: 'Your business on autopilot. Process automation for businesses: accounting, customer support, stock, invoicing and more, without manual work.',
+  pt: 'Restauração digital, só com a Nexugal: menu com vídeos, pedidos direto para a cozinha e reservas online. E menos trabalho manual em qualquer empresa.',
+  en: 'Restaurants go digital, only with Nexugal: video menus, orders straight to the kitchen and online reservations. And less manual work in any business.',
 };
 
 // Dados SEO por idioma e página

@@ -29,34 +29,31 @@ vercel.json  na raiz: manda a Vercel construir SÓ o frontend
 
 ### Frontend (`frontend/`)
 
-Estado a 17/12/2026, no `main`. O que cada peça faz, e porquê, está na secção 7.
+Estado a 19/12/2026. O que cada peça faz, e porquê, está na secção 7.
 
 - `src/components/`
-  - **A página inicial, por ordem (desde 17/12, 7.48):** `Header` (menu fixo),
-    `Topo`, `Restaurantes`, `OutrosServicos`, `Integracoes` (a tira das
-    ferramentas), `Process` ("Como trabalhamos"), `PerguntasFrequentes`,
+  - **A página inicial, por ordem (desde 19/12, 7.51):** `Header` (menu fixo),
+    `Topo`, `Restaurantes`, `OutrosServicos`, `Process` ("Como trabalhamos"),
     `CallToAction` (convite final) e `Footer`; por cima, `CookieBanner` e
     `BotaoContactoFlutuante`. A `Fotografia` mostra uma fotografia em várias
-    larguras
-  - **Sem uso desde 17/12, à espera do OK do Rui para saírem (7.48):** `Hero` (o
-    topo antigo), `EsquemaIntegracoes` (o desenho dele), `Exemplos`,
-    `VisuaisExemplos` (os quatro desenhos dos exemplos) e `VideoNexugal`
+    larguras, e o `PecasInicio` tem as medidas, as letras e o botão de contacto
+    que esses blocos partilham
   - `ContactPage`, `FAQPage`, `Dropdown` (lista de escolha do formulário de
     contacto). O `About`, o "quem somos" da página do Sobre, saiu a 02/10 (7.18)
   - `NexuFood` (as peças da NexuFood, a app para restaurantes: o logótipo, a
-    moldura do telemóvel, a etiqueta "Novo" e o botão vermelho; desde 04/12, 7.42)
+    moldura do telemóvel e o botão vermelho; desde 04/12, 7.42)
   - `SEO` (título, descrição, canonical e JSON-LD de cada página), `Entrada`
     (invólucro que hoje não anima nada, ver 7.4)
+  - `VideoDoPrato` (o vídeo do prato, da página da NexuFood e do bloco dos
+    restaurantes, desde 19/12, 7.51)
 - `src/pages/`: `PrivacyPolicyPage`, `AdminLoginPage`, `AdminLeadsPage`.
   Desde 21/09 (no ramo `rui/velocidade`) a política de privacidade e as duas do
   admin vêm em ficheiros à parte, só quando são abertas (7.11). A `SobrePage`
   saiu a 02/10 (7.18) e voltou a 16/12, com texto novo (7.46). A `NexuFoodPage` (a página da NexuFood, desde 04/12,
   7.42) vai no ficheiro principal, porque vem já desenhada no HTML
-- `src/hooks/`: `useTypewriter` (o título do hero antigo a escrever-se; sem uso
-  desde 17/12, 7.48),
-  `usePrefersReducedMotion`, `useAncoraAoChegar` (quem chega com `/#faq` cai
-  na secção, 7.18), `useSobreAntigo` (quem chega com `/#sobre` vai para a página
-  do Sobre, 7.46), `useAncora` (no menu e no rodapé, faz as ligações às
+- `src/hooks/`: `usePrefersReducedMotion`, `useAncoraAoChegar` (quem chega com
+  `/#processo` cai na secção, 7.18), `useSeccoesAntigas` (quem chega com `/#sobre`
+  ou `/#faq` vai para a página, 7.46 e 7.51), `useAncora` (no menu e no rodapé, faz as ligações às
   secções levarem à página inicial quando se está noutra página, 7.42),
   `useRevealOnScroll` (sem uso, ver 7.4)
 - `src/utils/`: `avisoCookies.js` (liga o aviso de cookies ao botão flutuante),
@@ -73,11 +70,10 @@ Estado a 17/12/2026, no `main`. O que cada peça faz, e porquê, está na secç�
   As exceções estão em 7.4.
 - `public/`: as fotografias da página inicial em `images/inicio/` (desde 17/12,
   7.48), imagens (`images/nexugal-partilha-2.png` a imagem das
-  pré-visualizações do WhatsApp e das redes, desde 18/09, 7.10), ícones, `logos/`
-  (tira de ferramentas), sitemap.xml, robots.txt. A `images/foto principal.png`
+  pré-visualizações do WhatsApp e das redes, desde 18/09, 7.10), ícones, sitemap.xml, robots.txt. A `images/foto principal.png`
   (o hero antigo, 5 MB) foi apagada a 18/09 (7.8). **No ramo `rui/velocidade`
   (21/09, 7.11)** as imagens passaram ao tamanho a que aparecem, com nomes novos:
-  o N do hero é `images/nexugal-n-132.png` (era `nexugal-n.png`, 1001 px e 464 KB),
+  o N do hero era `images/nexugal-n-132.png` (apagado a 19/12, 7.51),
   a fotografia do Sobre `images/rui-240.jpg` (apagada a 02/10 com a página, 7.18),
   o ícone do site `icons/favicon-48.png`,
   `icons/apple-touch-icon.png`, `icons/icon-192.png` e `icons/icon-512.png` (era um
@@ -1949,33 +1945,20 @@ Não apagar sem o Rui decidir.
   o hero usava para o subtítulo, os botões e o esquema, à espera do título. Saiu
   do hero porque atrasava a página composta 1,5 s num telemóvel (7.11). Se uma
   entrada animada voltar ao topo da página, não a pôr à espera de nada.
-- No `EsquemaIntegracoes.js`: as medidas `FILA.de5` (só entram com mais de quatro
-  origens, e o hero tem quatro), a linha de entrega opcional, o número de origens
-  variável e o realce marcado à mão. Genéricos de propósito (7.3).
+
+O resto do que estava sem uso (o topo com o esquema de setas, os desenhos dos
+exemplos, o vídeo, a tira das ferramentas) foi apagado a 19/12, por ordem do Rui
+(7.51). Está no histórico do git, até ao commit `d7610c2`.
 
 #### Outras armadilhas pequenas mas reais
 
 - **O Tailwind só gera as classes que estão escritas por extenso no código.**
   Montar `'lg:' + 'hidden'`, ou escolher o ponto de corte juntando texto, não dá
   erro nenhum: simplesmente não há CSS. Ver o caso do `Seta` em 7.2, ponto 1.
-- **A regra dos números a negrito no cartão do hero** (`comNumeros`, no
-  `EsquemaIntegracoes.js`; os cartões dos exemplos não a usam, o número vem num
-  campo próprio): sem asteriscos numa linha, todos os números dessa linha levam
-  peso; com asteriscos em qualquer parte da linha, só o marcado leva peso e o
-  resto fica normal. A regra nasceu de uma linha do
-  guião v2, "1 repetida, já lançada a 12/08", em que o 1 tinha peso e a data não:
-  a procura automática partia "12/08" em dois números a negrito. Hoje só a nota do
-  stock do hero usa asteriscos (`*8/09*`, `*2 dias*`).
-- **Os realces levam `whitespace-nowrap`**, para "2 dias" e "3 à espera de si" não
-  se partirem com a última palavra sozinha na linha seguinte.
 - **O botão flutuante depende de três ids** (desde 17/12, 7.48): `home` no
   `Topo.js`, `restaurantes` no `Restaurantes.js` e `contacto-final` no
   `CallToAction.js`. Mudar o nome de um deles não parte nada à vista: o botão
-  simplesmente deixa de aparecer, ou aparece por cima do telemóvel de uma
-  fotografia. Os ids estão em constantes no topo do `BotaoContactoFlutuante.js`.
-- **Um logótipo novo na tira entra também no mapa `PROPORCAO`**, no
-  `Integracoes.js`, com a largura e a altura do ficheiro (7.48). Sem isso a tira
-  muda de altura quando ele carrega, e o FAQ do menu para ao lado da secção.
+  simplesmente deixa de aparecer, ou aparece por cima dos telemóveis. Os ids estão em constantes no topo do `BotaoContactoFlutuante.js`.
 - **O id de cada exemplo é também o nome da fotografia dele** (7.48): o
   `exemplo-stock` mostra `images/inicio/exemplo-stock-640.webp`, `-1000` e
   `-1400`. Mudar o id, ou juntar um exemplo, obriga a ter lá os ficheiros.
@@ -2009,7 +1992,7 @@ Não apagar sem o Rui decidir.
   limite de tempo, ou olhar para o que o formulário mostra.
 - **Há browsers com o redirecionamento antigo do `/sobre` guardado** (7.46).
   Entre 03/10 e 16/12/2026 a Vercel respondeu ao `/sobre` com um 308, que é permanente, para `/#sobre`. Por isso a passagem do `/#sobre` para a página
-  (`useSobreAntigo.js`) faz-se com a navegação do react-router, **nunca com
+  (`useSeccoesAntigas.js`) faz-se com a navegação do react-router, **nunca com
   `window.location`**: esses browsers ficavam em ciclo entre os dois endereços.
   Pela mesma razão, as ligações ao Sobre são `Link`, e não `<a href>`. Não
   voltar a pôr um redirecionamento do `/sobre` no `vercel.json`.
@@ -5159,7 +5142,7 @@ Rui, com o texto do Sobre escrito por ele, aprovado na pré-visualização.
   `sitemap.xml` ganhou as duas páginas (são doze).
 - **Saíram os redirecionamentos** de `/sobre` e `/us/about`, no `vercel.json` e
   no `App.js`. Agora é ao contrário: quem chega a `/#sobre` ou `/us#sobre` vai
-  para a página (`hooks/useSobreAntigo.js`).
+  para a página (hoje `hooks/useSeccoesAntigas.js`).
 
 #### "Como trabalhamos" sozinho
 
@@ -5226,8 +5209,8 @@ PR #48, junto ao `main` no `c71722a` e **publicado a 17/12, às 00h22** (secçã
 `PROMPT-pagina-inicial.md` do `nexugal-pagina-inicial-v3.zip` (na pasta dele,
 `C:\Users\ruipe\Desktop\Nexugal\Nexufood`). O topo foi escolhido por ele, num
 esboço; o desenho do resto da página é proposta do Claude. O Rui autorizou juntar
-e publicar enquanto dormia, com uma lista de condições. **Falta ele dizer se
-aprova.**
+e publicar enquanto dormia, com uma lista de condições. **Do topo para baixo, o
+desenho foi substituído a 19/12 (7.51).**
 
 #### As decisões do Rui (substituem as de 7.1, 7.3, 7.28 e 7.43)
 
@@ -5293,16 +5276,6 @@ aprova.**
 - **São provisórias.** As definitivas chegam depois de o Rui aprovar, e entram
   com nomes novos (7.4). Com outro enquadramento, refazer as contas do `.topo`.
 
-#### Sem uso, à espera do OK do Rui para se apagarem
-
-`Hero.js`, `EsquemaIntegracoes.js`, `Exemplos.js`, `VisuaisExemplos.js`,
-`VideoNexugal.js` e `useTypewriter.js`. No `translations.js`, os blocos `hero` e
-`video` e, em `exemplos`, o `rotulo`, o `titulo`, o `indiceTitulo`, o `fecho` e,
-em cada bloco, o `visual` e a `arte`. Em `public/`, os `video/nexugal-video*`
-(quase 16 MB), o `video/pausa-nexugal.svg` e o `images/nexugal-n-132.png`.
-**Ficam**, porque ainda servem: o `indice` de cada bloco (é a lista de serviços
-do rodapé) e o `video/nexufood-prato.mp4` (página da NexuFood).
-
 #### Verificado em local
 
 - `CI=true npm run build`, e teste de contraste com 36 de 36 (17 pares novos).
@@ -5343,3 +5316,120 @@ do rodapé) e o `video/nexufood-prato.mp4` (página da NexuFood).
 exemplos; o vídeo de 7.28; as entradas da NexuFood na página inicial de 7.42; a
 faixa preta de 7.43 (uma página com este cabeçalho volta a precisar de 80px em
 cima, e não de 116); e a linha do tempo do "Como trabalhamos" de 7.18 e 7.46.
+
+### 7.49 Quatro designs da página inicial, para o Rui escolher (19/12/2026)
+
+Ramo `rui/quatro-designs`, PR #50. Foram quatro páginas de teste, `/design-1` a
+`/design-4`, inspiradas no menudigital.pt, com o topo, o menu e o rodapé iguais.
+**Já não existem**: o Rui pediu uma mistura do 4 e do 2 (7.50). O código está no
+histórico, no commit `8be03c5`.
+
+**As decisões do Rui que ficam:**
+
+- **Botão flutuante só onde o "Contactar" do menu não está à vista**: até
+  1023px, que é onde há menu de telemóvel.
+- **O FAQ do menu abre a página `/faq`** (EN `/us/faq`), como já fazia o do
+  rodapé. **As perguntas saem da página inicial.**
+- **Volta a frase "Tem tarefas que se repetem todas as semanas..."** com o botão
+  "Entre em contacto", logo a seguir aos outros serviços. O título "Isto é o que
+  fazemos, em concreto" e os atalhos "Saltar para" ficam de fora.
+- **A fotografia da esplanada sai**, porque repete o telemóvel do topo.
+- **As sombras leves passam a ser permitidas.**
+
+### 7.50 A mistura dos designs 4 e 2, em três exemplos (19/12/2026)
+
+Mesmo ramo e mesmo PR. Três páginas de teste, `/exemplo-1` a `/exemplo-3`, que só
+mudavam no que estava ao lado do vídeo no bloco dos restaurantes, com seis títulos
+em teste. **Já não existem**: o Rui escolheu o exemplo 1, com um título novo
+(7.51). O código está no commit `2d11ef2`.
+
+**O que fica:**
+
+- **A página, por ordem:** o topo, os restaurantes do design 4, os outros
+  serviços do design 2, o cartão da frase "Tem tarefas que se repetem..." do
+  design 2, o "Como trabalhamos" e o convite final do design 4, e o rodapé.
+- **A tira "Fazemos integrações com" saiu.**
+- **Sete perguntas da NexuFood na `/faq`**, aprovadas pelo Rui, no fim de
+  `faq.items`, PT e EN: o que é, como se abre o menu, línguas, visual, chamar o
+  empregado, como chegam os pedidos à cozinha e preço. A FAQ tem catorze.
+- **A demo da NexuFood é partilhada por todos:** o que se pede ou chama numa mesa
+  aparece a quem a estiver a mostrar. O endereço está no Plano-NexuFood do Rui, e
+  não se escreve aqui, porque este repositório é público.
+
+### 7.51 O exemplo 1 passa a página inicial, e a limpeza (19/12/2026)
+
+Ramo `rui/quatro-designs`, PR #50. **À espera de o Rui aprovar a descrição para o
+Google e o WhatsApp.** Quando ele aprovar, há autorização dele, dada neste
+pedido, para juntar o PR ao `main` e publicar sem esperar por mais nada.
+
+#### As decisões do Rui
+
+- **Título:** "Restauração digital, só com a Nexugal", com "Restauração digital" a
+  vermelho, sem ponto final. O inglês, do Claude e por aprovar: "Restaurants go
+  digital, only with Nexugal".
+- **"Automação de processos" não entra no topo.** A frase por baixo fica igual.
+- As páginas de teste saem, e **apagam-se os ficheiros sem uso**, incluindo o
+  vídeo antigo e a fotografia da esplanada. Ficam no histórico do git.
+
+#### A página, por ordem
+
+| Bloco | Ficheiro | Fundo | Id |
+|---|---|---|---|
+| Topo | `Topo.js` | branco | `home` |
+| Restaurantes | `Restaurantes.js` | cartão branco e preto sobre `neve` | `restaurantes` |
+| Outros serviços | `OutrosServicos.js` | caixinhas brancas sobre `neve` | `outros-servicos` |
+| Como trabalhamos | `Process.js` | cartões brancos sobre `neve` | `processo` |
+| Convite final | `CallToAction.js` | cartão azul e branco sobre `neve` | `contacto-final` |
+| Rodapé | `Footer.js` | `neve` | |
+
+- É igual ao `/exemplo-1`, do topo para baixo: 1704 peças comparadas em oito
+  larguras, em PT e EN, sem uma diferença.
+- **O título** está em `topo.titulo`, com a parte a vermelho entre `[ ]`. Os
+  `\u00A0` são espaços que não deixam partir a linha: "só com a Nexugal" fica
+  sempre inteiro. No telemóvel a letra é uma conta sobre a largura dessa linha
+  (`Topo.js`), por isso **um título novo obriga a refazer a conta**.
+- **`/#faq` e `/us#faq` levam à página da FAQ** (`useSeccoesAntigas.js`, que
+  substitui o `useSobreAntigo.js`). `/#exemplos` continua a funcionar.
+
+#### A descrição para o Google e o WhatsApp (por aprovar)
+
+- PT: "Restauração digital, só com a Nexugal: menu com vídeos, pedidos direto para
+  a cozinha e reservas online. E menos trabalho manual em qualquer empresa."
+- EN: "Restaurants go digital, only with Nexugal: video menus, orders straight to
+  the kitchen and online reservations. And less manual work in any business."
+
+Já está no ramo, para a pré-visualização ser o que vai para o ar: na `DESCRICAO`
+do `SEO.js` (PT e EN), nas três etiquetas do `public/index.html` e no
+`manifest.json`. Se ele a mudar, muda em todos. O `<title>` continua "Nexugal".
+
+#### O que se apagou
+
+- `src/designs/`, e os componentes `Hero`, `EsquemaIntegracoes`, `Exemplos`,
+  `VisuaisExemplos`, `VideoNexugal`, `Integracoes`, `PerguntasFrequentes` e o
+  `useTypewriter`.
+- Em `public/`: os `video/nexugal-video*` e o `pausa-nexugal.svg` (17 MB), a
+  `logos/`, as fotografias da esplanada, o `images/nexugal-n-132.png` e os dois
+  ecrãs do exemplo 2. O build passou de 21 MB para 4,7 MB.
+- No `translations.js`, os textos que só eles liam; no `tailwind.config.js`, as
+  animações do vídeo; no `vercel.json`, os cabeçalhos das páginas de teste.
+- **Ficaram** o `useRevealOnScroll.js` e o `utils/entrada.js`, que já estavam sem
+  uso antes disto e estão guardados de propósito (7.4), e a cor de alerta, que
+  continua na paleta sem ser usada.
+
+#### Verificado em local
+
+- `CI=true npm run build` com `Compiled successfully.` e teste de contraste, 29 de
+  29 (a lista passou a ser só a da página de hoje). O título sobre a fotografia
+  esbatida tem, no pior ponto, 4,65 (mínimo 3).
+- As doze páginas, em PT e EN, a 320, 375, 768, 1024, 1280, 1440 e 1920px, e seis
+  delas em mais oito larguras: nada cortado, sobreposto ou a sair do ecrã, e
+  consola limpa. A tabela de cookies da política continua a arrastar-se dentro da
+  caixa dela no telemóvel (7.1).
+- Um percurso de visitante, no computador e no telemóvel, sem enviar o
+  formulário: menu, rodapé, botões, bandeira, âncoras, endereços antigos, vídeo,
+  botão flutuante, aviso de cookies e as catorze perguntas. 262 verificações
+  certas; as outras 4 são a ligação do rodapé para a própria página (NexuFood e
+  Sobre), que não sobe ao topo, e já era assim.
+- **Hidratação** (7.32), nas oito páginas desenhadas, 96 casos: zero avisos. Para
+  isso o `VideoDoPrato` leva `suppressHydrationWarning`: o React não escreve o
+  `muted` no HTML, e em desenvolvimento queixava-se da diferença.

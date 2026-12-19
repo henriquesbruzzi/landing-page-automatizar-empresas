@@ -1,7 +1,6 @@
 /**
- * Auditoria de contraste WCAG 2.1 dos pares de cor da página inicial: os da
- * página nova (16/12/2026), e os do topo antigo, que ficam enquanto os
- * ficheiros dele cá estiverem (Hero.js e EsquemaIntegracoes.js, sem uso).
+ * Auditoria de contraste WCAG 2.1 dos pares de cor da página inicial, bloco a
+ * bloco, pela ordem em que aparecem.
  *
  * Corre com:  npm test -- contraste
  *
@@ -11,8 +10,7 @@
  * Limiares (texto sobre fundo):
  *   AA  normal  4.5:1     AA  grande (>=24px, ou >=18.66px a bold)  3:1
  *   AAA normal  7:1       AAA grande                                4.5:1
- * Elementos gráficos que carregam informação: 3:1. As setas do esquema
- * contam, porque é delas que se percebe o sentido do desenho.
+ * Elementos gráficos que carregam informação: 3:1.
  */
 
 const COR = {
@@ -58,8 +56,7 @@ function contraste(a, b) {
 
 /**
  * Cor com transparência por cima de um fundo opaco, resolvida na cor real
- * que o olho vê. O subtítulo do cabeçalho do cartão é branco a 80% sobre
- * azul-profundo: sem isto media-se um branco que não está lá.
+ * que o olho vê. Sem isto media-se uma cor que não está lá.
  */
 function sobrepor(hex, alfa, fundoHex) {
   const f = paraRGB(hex);
@@ -68,71 +65,75 @@ function sobrepor(hex, alfa, fundoHex) {
   return '#' + m.map((c) => c.toString(16).padStart(2, '0')).join('');
 }
 
-const BRANCO_80_SOBRE_PROFUNDO = sobrepor(COR.branco, 0.8, COR.azulProfundo);
+const CONVITE = sobrepor(COR.azulClaro, 0.15, COR.neve);
+const NUMEROS = sobrepor(COR.azulClaro, 0.2, COR.branco);
 
-/* Onde cada par aparece no hero, e que limiar tem de cumprir. */
+/* Onde cada par aparece, e que limiar tem de cumprir. O topo está sobre branco,
+   e os blocos seguintes sobre o neve, com cartões brancos. */
 const PARES = [
-  // coluna esquerda
-  { onde: 'título (azul-profundo sobre branco)', fg: COR.azulProfundo, bg: COR.branco, minimo: 3, nota: 'texto grande' },
-  { onde: 'destaque do título (azul-vivo sobre branco)', fg: COR.azulVivo, bg: COR.branco, minimo: 3, nota: 'texto grande' },
-  { onde: 'subtítulo (texto sobre branco)', fg: COR.texto, bg: COR.branco, minimo: 4.5, nota: 'texto normal' },
-  { onde: 'botão cheio (branco sobre azul-medio)', fg: COR.branco, bg: COR.azulMedio, minimo: 4.5, nota: 'texto normal' },
-  { onde: 'ligação Ver exemplos (azul-medio sobre branco)', fg: COR.azulMedio, bg: COR.branco, minimo: 4.5, nota: 'texto normal' },
-  { onde: 'sublinhado da ligação (azul-claro sobre branco)', fg: COR.azulClaro, bg: COR.branco, minimo: 3, nota: 'elemento gráfico', divida: true },
+  // menu
+  { onde: 'menu, NEXUFOOD (nf-preto sobre branco)', fg: COR.nfPreto, bg: COR.branco, minimo: 4.5 },
+  { onde: 'menu, itens (texto sobre branco)', fg: COR.texto, bg: COR.branco, minimo: 4.5 },
+  { onde: 'menu, botão Contactar (branco sobre azul-medio)', fg: COR.branco, bg: COR.azulMedio, minimo: 4.5 },
 
-  // esquema
-  { onde: 'nome da origem (azul-profundo sobre branco)', fg: COR.azulProfundo, bg: COR.branco, minimo: 4.5, nota: 'texto normal' },
-  { onde: 'símbolo da origem (azul-medio sobre branco)', fg: COR.azulMedio, bg: COR.branco, minimo: 3, nota: 'elemento gráfico' },
-  { onde: 'setas convergentes (azul-claro sobre branco)', fg: COR.azulClaro, bg: COR.branco, minimo: 3, nota: 'elemento gráfico', divida: true },
-  { onde: 'seta de saída (azul-medio sobre branco)', fg: COR.azulMedio, bg: COR.branco, minimo: 3, nota: 'elemento gráfico' },
+  // topo
+  { onde: 'topo, título (azul-profundo sobre branco)', fg: COR.azulProfundo, bg: COR.branco, minimo: 3 },
+  { onde: 'topo, "Restauração digital" (nf-vermelho sobre branco)', fg: COR.nfVermelho, bg: COR.branco, minimo: 3 },
+  { onde: 'topo, frase (texto sobre branco)', fg: COR.texto, bg: COR.branco, minimo: 4.5 },
+  { onde: 'topo, botão da NexuFood (branco sobre nf-vermelho)', fg: COR.branco, bg: COR.nfVermelho, minimo: 4.5 },
+  { onde: 'topo, ligação Outros serviços (azul-medio sobre branco)', fg: COR.azulMedio, bg: COR.branco, minimo: 4.5 },
+  { onde: 'topo, traço da ligação (azul-claro sobre branco)', fg: COR.azulClaro, bg: COR.branco, minimo: 3, divida: true },
 
-  // cartão de resultado
-  { onde: 'cartão, título do cabeçalho (branco sobre azul-profundo)', fg: COR.branco, bg: COR.azulProfundo, minimo: 4.5, nota: 'texto normal' },
-  { onde: 'cartão, hora de entrega (branco a 80% sobre azul-profundo)', fg: BRANCO_80_SOBRE_PROFUNDO, bg: COR.azulProfundo, minimo: 4.5, nota: 'texto normal' },
-  { onde: 'cartão, números (azul-profundo sobre branco)', fg: COR.azulProfundo, bg: COR.branco, minimo: 4.5, nota: 'texto normal' },
-  { onde: 'cartão, texto corrido (texto sobre branco)', fg: COR.texto, bg: COR.branco, minimo: 4.5, nota: 'texto normal' },
-  { onde: 'cartão, linha destacada (azul-medio sobre branco)', fg: COR.azulMedio, bg: COR.branco, minimo: 4.5, nota: 'texto normal' },
-  { onde: 'nota sob o cartão (suave sobre branco)', fg: COR.suave, bg: COR.branco, minimo: 4.5, nota: 'texto normal' },
+  // restaurantes, no lado branco do cartão
+  { onde: 'restaurantes, rótulo (nf-escuro sobre branco)', fg: COR.nfEscuro, bg: COR.branco, minimo: 4.5 },
+  { onde: 'restaurantes, título (azul-profundo sobre branco)', fg: COR.azulProfundo, bg: COR.branco, minimo: 3 },
+  { onde: 'restaurantes, frase (texto sobre branco)', fg: COR.texto, bg: COR.branco, minimo: 4.5 },
+
+  // outros serviços
+  { onde: 'outros serviços, títulos (azul-profundo sobre neve)', fg: COR.azulProfundo, bg: COR.neve, minimo: 3 },
+  { onde: 'outros serviços, frase (texto sobre neve)', fg: COR.texto, bg: COR.neve, minimo: 4.5 },
+  { onde: 'outros serviços, rótulos (azul-medio sobre neve)', fg: COR.azulMedio, bg: COR.neve, minimo: 4.5 },
+  { onde: 'outros serviços, caixinhas (texto sobre branco)', fg: COR.texto, bg: COR.branco, minimo: 4.5 },
+  { onde: 'convite a contar a tarefa (azul-profundo sobre azul claro)', fg: COR.azulProfundo, bg: CONVITE, minimo: 4.5 },
+
+  // como trabalhamos
+  { onde: 'passos, destaque do título (azul-vivo sobre neve)', fg: COR.azulVivo, bg: COR.neve, minimo: 3 },
+  { onde: 'passos, números (azul-medio sobre azul claro)', fg: COR.azulMedio, bg: NUMEROS, minimo: 4.5 },
+  { onde: 'passos, nomes (azul-profundo sobre branco)', fg: COR.azulProfundo, bg: COR.branco, minimo: 4.5 },
+  { onde: 'passos, texto (texto sobre branco)', fg: COR.texto, bg: COR.branco, minimo: 4.5 },
+
+  // convite final
+  { onde: 'convite final, título (branco sobre azul-profundo)', fg: COR.branco, bg: COR.azulProfundo, minimo: 3 },
+  { onde: 'convite final, destaque (azul-claro sobre azul-profundo)', fg: COR.azulClaro, bg: COR.azulProfundo, minimo: 3 },
+  { onde: 'convite final, frase e nota (texto sobre branco)', fg: COR.texto, bg: COR.branco, minimo: 4.5 },
+
+  // rodapé e botão flutuante
+  { onde: 'rodapé, textos (texto sobre neve)', fg: COR.texto, bg: COR.neve, minimo: 4.5 },
+  { onde: 'rodapé, títulos (azul-profundo sobre neve)', fg: COR.azulProfundo, bg: COR.neve, minimo: 4.5 },
+  { onde: 'botões azuis (branco sobre azul-medio)', fg: COR.branco, bg: COR.azulMedio, minimo: 4.5 },
+  { onde: 'texto secundário do site (suave sobre branco)', fg: COR.suave, bg: COR.branco, minimo: 4.5 },
 ];
 
-describe('contraste do hero', () => {
-  PARES.filter((p) => !p.divida).forEach(({ onde, fg, bg, minimo, nota }) => {
-    test(`${onde} cumpre ${minimo}:1 (${nota})`, () => {
-      const r = contraste(fg, bg);
-      expect(Number(r.toFixed(2))).toBeGreaterThanOrEqual(minimo);
+describe('contraste da página inicial', () => {
+  PARES.filter((p) => !p.divida).forEach(({ onde, fg, bg, minimo }) => {
+    test(`${onde} cumpre ${minimo}:1`, () => {
+      expect(Number(contraste(fg, bg).toFixed(2))).toBeGreaterThanOrEqual(minimo);
     });
   });
 
   /**
    * Dívida conhecida, à espera de decisão do Rui.
    *
-   * O azul-claro (#4FA3DC) dá 2.76:1 sobre branco e o mínimo para um
-   * elemento gráfico que carrega informação é 3:1. É a cor das setas, e são
-   * as setas que dizem que aquilo tudo converge num sítio só.
-   *
-   * Não se muda a cor por iniciativa própria: é escolha de desenho e está
-   * escrita no pedido. Mas também não se finge que passa. Estes testes
-   * travam a PIORA e imprimem o número, para não cair no esquecimento.
-   *
-   * Sair daqui é escolher uma de duas: escurecer o azul-claro 5%, para
-   * #4B9BD1, que dá 3.04:1 e é indistinguível a olho, ou passar as setas
-   * para azul-medio, que já dá 6.83:1.
+   * O azul-claro (#4FA3DC) dá 2,76:1 sobre branco, e o mínimo para um elemento
+   * gráfico que carrega informação é 3:1. Hoje só faz o traço por baixo da
+   * ligação do topo, que se lê sem ele. Este teste trava a PIORA e imprime o
+   * número. Sair daqui é escurecer o azul-claro para #4B9BD1 (3,04:1), ou
+   * passar o traço a azul-medio (6,83:1).
    */
   PARES.filter((p) => p.divida).forEach(({ onde, fg, bg, minimo }) => {
     test(`DIVIDA CONHECIDA, nao piora: ${onde} (minimo ${minimo}:1)`, () => {
-      const r = contraste(fg, bg);
-      expect(Number(r.toFixed(2))).toBeGreaterThanOrEqual(2.76);
+      expect(Number(contraste(fg, bg).toFixed(2))).toBeGreaterThanOrEqual(2.76);
     });
-  });
-
-  test('o destaque do cartão não depende só da cor', () => {
-    // O azul-medio do destaque e o texto corrido têm quase a mesma
-    // luminosidade (1.19:1): quem não distinga matizes não vê ali cor
-    // nenhuma a mudar. O que faz a linha saltar é o peso da letra, e é
-    // por isso que ela tem de continuar a bold. Colorir sem engrossar
-    // deixaria o destaque invisível para essas pessoas.
-    const soCor = contraste(COR.azulMedio, COR.texto);
-    expect(soCor).toBeLessThan(1.5);
   });
 
   test('tabela', () => {
@@ -144,60 +145,6 @@ describe('contraste do hero', () => {
     // eslint-disable-next-line no-console
     console.log('\n' + linhas.join('\n') + '\n');
     expect(linhas.length).toBe(PARES.length);
-  });
-});
-
-/* A página inicial nova: cada texto sobre o fundo do seu bloco. Os fundos com
-   transparência contam-se já misturados com o branco da página. */
-const FUNDO_RESTAURANTES = sobrepor(COR.nfCreme, 0.45, COR.branco);
-const FUNDO_INTEGRACOES = sobrepor(COR.azulClaro, 0.1, COR.branco);
-
-const PARES_INICIO = [
-  // menu
-  { onde: 'menu, NEXUFOOD (nf-preto sobre branco)', fg: COR.nfPreto, bg: COR.branco, minimo: 4.5 },
-  { onde: 'menu, itens (texto sobre branco)', fg: COR.texto, bg: COR.branco, minimo: 4.5 },
-  { onde: 'menu, botão Contactar (branco sobre azul-medio)', fg: COR.branco, bg: COR.azulMedio, minimo: 4.5 },
-
-  // topo
-  { onde: 'topo, título (azul-profundo sobre branco)', fg: COR.azulProfundo, bg: COR.branco, minimo: 3 },
-  { onde: 'topo, "restaurantes." (nf-vermelho sobre branco)', fg: COR.nfVermelho, bg: COR.branco, minimo: 3 },
-  { onde: 'topo, botão da NexuFood (branco sobre nf-vermelho)', fg: COR.branco, bg: COR.nfVermelho, minimo: 4.5 },
-  { onde: 'topo, ligação Outros serviços (azul-medio sobre branco)', fg: COR.azulMedio, bg: COR.branco, minimo: 4.5 },
-
-  // restaurantes, sobre o creme
-  { onde: 'restaurantes, rótulo (nf-escuro sobre creme)', fg: COR.nfEscuro, bg: FUNDO_RESTAURANTES, minimo: 4.5 },
-  { onde: 'restaurantes, título (azul-profundo sobre creme)', fg: COR.azulProfundo, bg: FUNDO_RESTAURANTES, minimo: 3 },
-  { onde: 'restaurantes, frase (texto sobre creme)', fg: COR.texto, bg: FUNDO_RESTAURANTES, minimo: 4.5 },
-
-  // integrações, sobre o azul claro
-  { onde: 'integrações, título (suave sobre azul claro)', fg: COR.suave, bg: FUNDO_INTEGRACOES, minimo: 4.5 },
-  { onde: 'integrações, nomes escritos (texto sobre azul claro)', fg: COR.texto, bg: FUNDO_INTEGRACOES, minimo: 4.5 },
-
-  // como trabalhamos e convite final, sobre branco
-  { onde: 'passos, números (azul-vivo sobre branco)', fg: COR.azulVivo, bg: COR.branco, minimo: 3 },
-  { onde: 'passos, nomes (azul-profundo sobre branco)', fg: COR.azulProfundo, bg: COR.branco, minimo: 4.5 },
-
-  // perguntas frequentes, sobre neve
-  { onde: 'FAQ, rótulo (azul-medio sobre neve)', fg: COR.azulMedio, bg: COR.neve, minimo: 4.5 },
-  { onde: 'FAQ, destaque do título (azul-vivo sobre neve)', fg: COR.azulVivo, bg: COR.neve, minimo: 3 },
-  { onde: 'FAQ, descrição (texto sobre neve)', fg: COR.texto, bg: COR.neve, minimo: 4.5 },
-];
-
-describe('contraste da página inicial nova', () => {
-  PARES_INICIO.forEach(({ onde, fg, bg, minimo }) => {
-    test(`${onde} cumpre ${minimo}:1`, () => {
-      expect(Number(contraste(fg, bg).toFixed(2))).toBeGreaterThanOrEqual(minimo);
-    });
-  });
-
-  test('tabela', () => {
-    const linhas = PARES_INICIO.map(({ onde, fg, bg, minimo }) => {
-      const r = contraste(fg, bg);
-      return `${r.toFixed(2).padStart(6)}:1  min ${String(minimo).padStart(3)}  ${r >= minimo ? 'passa' : 'FALHA'}  ${onde}`;
-    });
-    // eslint-disable-next-line no-console
-    console.log('\n' + linhas.join('\n') + '\n');
-    expect(linhas.length).toBe(PARES_INICIO.length);
   });
 });
 

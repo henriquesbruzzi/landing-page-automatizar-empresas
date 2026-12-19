@@ -1,9 +1,15 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+// O que já foi uma secção da página inicial e agora é uma página
+const PAGINAS = {
+  '#sobre': { pt: '/sobre', en: '/us/about' },
+  '#faq': { pt: '/faq', en: '/us/faq' },
+};
+
 /**
- * Leva à página do Sobre quem chega à página inicial com o endereço antigo,
- * /#sobre ou /us#sobre, de quando o "O nosso percurso" era uma secção dela.
+ * Leva à página certa quem chega à página inicial com o endereço antigo de uma
+ * secção: /#sobre (até 16/12/2026) ou /#faq (até 19/12/2026), e o mesmo em /us.
  *
  * Com a navegação do react-router, e nunca com window.location. Entre 02/10 e
  * 16/12/2026 a Vercel respondia ao /sobre com um redirecionamento permanente
@@ -14,13 +20,14 @@ import { useLocation, useNavigate } from 'react-router-dom';
  * useEffect, e não antes de pintar: só depois dele é que o BrowserRouter está
  * à escuta das mudanças de endereço.
  */
-export function useSobreAntigo(lang) {
+export function useSeccoesAntigas(lang) {
   const { hash, search } = useLocation();
   const navigate = useNavigate();
   // O redirecionamento antigo podia deixar a query depois do # (#sobre?x=1)
-  const antigo = hash.split('?')[0] === '#sobre';
+  const pagina = PAGINAS[hash.split('?')[0]];
+  const destino = pagina ? pagina[lang] : null;
 
   useEffect(() => {
-    if (antigo) navigate(`${lang === 'pt' ? '/sobre' : '/us/about'}${search}`, { replace: true });
-  }, [antigo, lang, navigate, search]);
+    if (destino) navigate(`${destino}${search}`, { replace: true });
+  }, [destino, navigate, search]);
 }

@@ -8,13 +8,12 @@ const translations = {
       // O botão cheio, no fim do menu
       contactar: 'Contactar',
     },
-    // O topo da página inicial (Topo.js). Textos do pedido do Rui de
-    // 16/12/2026, ainda provisórios.
+    // O topo da página inicial (Topo.js). O título é do Rui, de 19/12/2026, sem
+    // ponto final.
     topo: {
-      titulo: 'Automação de processos para empresas.',
-      // A segunda frase do título. O `foco` sai a vermelho.
-      segunda: 'O nosso foco: ',
-      foco: 'restaurantes.',
+      // O que fica entre [ ] sai a vermelho. O \u00A0 é um espaço que não deixa
+      // partir a linha ali.
+      titulo: '[Restauração digital], só\u00A0com\u00A0a\u00A0Nexugal',
       frase: 'Para a restauração criámos a NexuFood, a app que ajuda a fidelizar clientes, a servir melhor e a faturar mais.',
       botao: 'Conhecer a NexuFood',
       ligacao: 'Outros serviços',
@@ -23,238 +22,64 @@ const translations = {
     },
     // O botão de contacto que acompanha a página (BotaoContactoFlutuante.js)
     flutuante: 'Falar connosco',
-    // SEM USO desde 16/12/2026: são os textos do topo antigo (Hero.js, com o
-    // esquema de setas). Ficam, com os ficheiros, até o Rui aprovar a página
-    // inicial nova.
-    hero: {
-      title_line1: 'Automação de processos',
-      title_line2_start: 'para ',
-      title_line2_highlight: 'empresas',
-      // Uma frase por linha
-      subtitle: ['A sua empresa em piloto automático.'],
-      cta: 'Falar connosco',
-      ctaSecundario: 'Ver exemplos',
-      esquema: {
-        // Lido por quem usa leitor de ecrã, em vez do desenho
-        descricao: 'Quatro origens de informação, email, Excel, o seu ERP e WhatsApp, juntam-se num sítio só e dão origem a um resumo semanal.',
-        // A ORDEM destas quatro é a mesma das linhas do resumo, e é ela que faz
-        // a correspondência entre origem e resultado. Mexer numa obriga a mexer
-        // na outra, senão o esquema passa a mentir.
-        origens: [
-          { id: 'email', nome: 'Email' },
-          { id: 'excel', nome: 'Excel' },
-          { id: 'erp', nome: 'O seu ERP' },
-          { id: 'whatsapp', nome: 'WhatsApp' },
-        ],
-        resumo: {
-          titulo: 'O seu resumo de segunda-feira',
-          entrega: 'chega ao email às 7h30',
-          // Uma linha por origem, pela mesma ordem. Os números ganham peso
-          // sozinhos, o componente encontra-os: não é preciso marcá-los aqui.
-          linhas: [
-            { texto: '47 faturas lançadas, 2 por rever' },
-            // A `nota` continua a linha em vez de abrir uma nova: o cartão tem
-            // de ficar com quatro linhas, uma por cada caixa do esquema.
-            {
-              texto: '3 artigos em rutura de stock',
-              nota: 'fornecedor alertado a *8/09*, sem resposta há *2 dias*',
-            },
-            { texto: '18 420 € vendidos, 6 310 € por receber' },
-            // O `destaque` é a única parte realçada do cartão, porque é a
-            // única que pede acção a quem o lê
-            { texto: '20 pedidos respondidos,', destaque: '3 à espera de si' },
-          ],
-          rodape: 'agende este resumo ao seu gosto',
-        },
-      },
-    },
-    // SEM USO desde 16/12/2026: o vídeo que estava ao lado do cabeçalho dos
-    // exemplos (VideoNexugal.js) saiu da página inicial.
-    video: {
-      // false esconde o vídeo nesta língua
-      mostrar: true,
-      // O botão que põe o vídeo a tocar
-      aria: 'Ver o vídeo da Nexugal',
-      // O vídeo em si, já a tocar
-      rotuloVideo: 'Vídeo da Nexugal',
-      // Os botões da vista grande
-      aumentar: 'Ver o vídeo em grande',
-      fechar: 'Fechar o vídeo',
-      // Os controlos do vídeo
-      reproduzir: 'Reproduzir',
-      pausar: 'Pausar',
-      ligarSom: 'Ligar o som',
-      desligarSom: 'Desligar o som',
-      volume: 'Volume',
-      tempo: 'Tempo do vídeo',
-      // Para o leitor de ecrã, enquanto o vídeo demora a arrancar
-      aCarregar: 'A carregar',
-      // Para o leitor de ecrã: "0:12 de 0:42"
-      de: 'de',
-      // Ficheiros em public/video. `vertical` (9:16) no telemóvel, abaixo de
-      // 640px; `larga` (3:2) no tablet e no computador. Sem `larga`, a
-      // vertical serve todas as larguras.
-      versoes: {
-        vertical: { ficheiro: '/video/nexugal-video.mp4', capa: '/video/nexugal-video-poster.jpg', largura: 720, altura: 1280 },
-        larga: { ficheiro: '/video/nexugal-video-3x2.mp4', capa: '/video/nexugal-video-poster-3x2.jpg', largura: 1440, altura: 960 },
-      },
-    },
-    // Os exemplos da página inicial: os restaurantes (Restaurantes.js), os
-    // outros serviços (OutrosServicos.js) e a tira das integrações
-    // (Integracoes.js). SEM USO desde 16/12/2026, com o Exemplos.js antigo:
-    // rotulo, titulo, indiceTitulo, convite, e em cada bloco o `visual` e a
-    // `arte` (os desenhos do VisuaisExemplos.js).
+    // Os exemplos da página inicial: os restaurantes (Restaurantes.js) e os
+    // outros serviços (OutrosServicos.js).
     exemplos: {
-      rotulo: 'EXEMPLOS',
-      titulo: 'Isto é o que fazemos, em concreto',
       // Uma frase só, de propósito. A anterior dava a entender que estava aqui
       // tudo o que a Nexugal faz, e não está.
       subtitulo: 'Alguns exemplos do que fazemos.',
       // O título da secção com os quatro blocos (#outros-servicos)
       tituloOutros: 'Outros serviços',
-      indiceTitulo: 'Saltar para',
       // A entrada para a página da NexuFood (/nexufood), a app para
       // restaurantes: o primeiro exemplo, e o maior. Fora de `blocos` de
       // propósito: os blocos são também a lista de serviços do rodapé, e este
       // tem um botão que leva a outra página. O título do bloco é o da página
       // (nexufood.titulo).
       nexufood: {
-        indice: 'Restaurantes',
-        novo: 'Novo',
         rotulo: 'RESTAURANTES',
         texto: 'NexuFood, um produto Nexugal.',
         botao: 'Conhecer a NexuFood',
-        imagem: 'O menu de um restaurante na NexuFood, num telemóvel.',
-        // Texto alternativo da fotografia do bloco
-        fotografia: 'Um telemóvel com a app NexuFood aberta, numa mesa de esplanada com amêijoas, pão e cerveja.',
       },
       // Cada bloco tem uma fotografia (OutrosServicos.js). O campo `fotografia`
       // é o texto alternativo dela, e o `indice` o nome no rodapé.
       blocos: [
         {
           id: 'exemplo-faturacao',
-          visual: 'papel',
           indice: 'Contabilidade e faturação',
           rotulo: 'CONTABILIDADE E FATURAÇÃO',
           fotografia: 'Uma pessoa confere faturas em papel, com uma calculadora e um portátil na mesa.',
           dor: 'Alguém passa duas manhãs por mês a lançar faturas de fornecedor.',
           explicacao: 'Chegam por email, por WhatsApp e em papel. Passam a ser lidas e transformadas em dados sozinhas, e o que precisa mesmo de olhos fica numa lista curta.',
-          arte: {
-            descricao: 'Uma pilha de faturas em papel dá origem a uma tabela de dados já preenchida.',
-            papelEtiqueta: 'FATURA',
-            papelLegenda: 'Não interessa como chega, em PDF, em papel ou numa foto.',
-            colunas: ['FORNECEDOR', 'DOC', 'VALOR'],
-            linhas: [
-              { fornecedor: 'Malhas do Ave', doc: 'FT 1184', valor: '1 240,00' },
-              { fornecedor: 'Tintex', doc: 'FT A/9042', valor: '418,60' },
-              { fornecedor: 'Fios e Cores', doc: 'FT 331', valor: '96,40' },
-            ],
-            // Duas linhas por preencher, desenhadas como barras: mostram que o
-            // trabalho continua a andar depois de a imagem ficar parada.
-            porPreencher: 2,
-            // "sozinhas" é o argumento todo: sem essa palavra o 214 não prova nada
-            resumo: { total: '214', totalTexto: 'faturas lançadas sozinhas em setembro,', rever: '3', reverTexto: 'precisaram de si' },
-          },
         },
         {
           id: 'exemplo-pedidos',
-          visual: 'conversa',
           indice: 'Pedidos de clientes',
           rotulo: 'PEDIDOS DE CLIENTES',
           fotografia: 'Uma pessoa vê mensagens no telemóvel ao balcão de uma loja, ao lado de encomendas embaladas.',
           dor: 'As mesmas cinco perguntas todos os dias, e as encomendas anotadas num papel.',
           explicacao: 'O que chega por email, por WhatsApp e pelo formulário é lido, cruzado com a encomenda, e a resposta fica escrita à espera de um clique. Nada sai sem alguém aprovar.',
-          arte: {
-            descricao: 'Uma pergunta de cliente e a resposta já escrita, ao lado do que o dia rendeu.',
-            pergunta: 'Boa tarde, a minha encomenda 4471 ainda não chegou.',
-            perguntaOrigem: 'cliente, WhatsApp, 14h02',
-            resposta: 'Saiu do armazém ontem às 17h20, entrega prevista para amanhã, dia 10.',
-            contadores: [
-              { numero: '34', legenda: 'mensagens tratadas hoje' },
-              { numero: '0', legenda: 'chamadas atendidas', realce: true },
-            ],
-            nota: '5 à espera de si',
-          },
         },
         {
           id: 'exemplo-stock',
-          visual: 'discordancia',
           indice: 'Stock e compras',
           rotulo: 'STOCK E COMPRAS',
           fotografia: 'Uma pessoa confere caixas nas prateleiras de um armazém, com um tablet na mão.',
           dor: 'O stock do programa diz uma coisa e o armazém diz outra.',
           explicacao: 'O ERP, a loja e o portal da transportadora passam a falar entre si. As diferenças aparecem numa lista de manhã, em vez de aparecerem ao cliente na hora de entregar.',
-          arte: {
-            descricao: 'O mesmo artigo com dois números diferentes, um no programa e outro na loja e armazém, e o resultado da verificação da manhã.',
-            // Um artigo só, em grande. Quatro artigos obrigavam quem lia a
-            // comparar número a número para encontrar a diferença.
-            //
-            // A ordem dos números é a da frase de baixo: o programa promete 19,
-            // na prateleira há 12, e faltam sete. Ao contrário, as correias
-            // existiam todas e a frase não tinha pé. O mesmo no bloco EN.
-            colunas: ['NO PROGRAMA', 'NA LOJA/ARMAZÉM'],
-            artigo: 'Correias',
-            numeros: ['19', '12'],
-            consequencia: 'Sete clientes iam comprar uma coisa que não existe.',
-            cartao: {
-              titulo: 'Hoje, 6h05',
-              linhas: [
-                { numero: '5 487', texto: 'referências verificadas', proprioBloco: true },
-                { numero: '9', texto: 'corrigidas sozinhas' },
-                { numero: '3', texto: 'precisam de decisão', destaque: true },
-              ],
-            },
-          },
         },
         {
           id: 'exemplo-numeros',
-          visual: 'margem',
           indice: 'Números do negócio',
           rotulo: 'NÚMEROS DO NEGÓCIO',
           fotografia: 'Uma pessoa vê gráficos num portátil, numa mesa junto à janela.',
           dor: 'Só se sabe se o mês correu bem quando o contabilista fecha as contas.',
           explicacao: 'Os números que andam espalhados por quatro programas juntam-se num só e chegam por email na segunda de manhã. Ninguém refaz tabelas no fim do mês.',
-          arte: {
-            descricao: 'Margem por artigo na semana 37: quatro artigos acima de zero e um abaixo.',
-            titulo: 'MARGEM POR ARTIGO, SEMANA 37',
-            zero: '0%',
-            // `valor` é o número que manda no comprimento da barra. Negativo
-            // atravessa para a esquerda do zero e acende a cor de alerta.
-            barras: [
-              { nome: 'Filtros', valor: 38, etiqueta: '38%' },
-              { nome: 'Correias', valor: 31, etiqueta: '31%' },
-              { nome: 'Baterias', valor: 22, etiqueta: '22%' },
-              { nome: 'Juntas', valor: 9, etiqueta: '9%' },
-              { nome: 'Óleos', valor: -7, etiqueta: '-7%' },
-            ],
-            remate: 'Um artigo a dar prejuízo, e ninguém sabia.',
-          },
         },
       ],
+      // O cartão no fim dos outros serviços
       convite: {
         frase: 'Tem tarefas que se repetem todas as semanas e comem tempo a alguém? Conte-nos qual é. Muitas vezes há forma de ganhar esse tempo.',
         botao: 'Entre em contacto',
-      },
-      // A tira cresce quando houver capacidade real de integrar mais uma coisa,
-      // não se enche à partida. Cada entrada leva `logo` quando o ficheiro
-      // existir, e passa a imagem sem a tira ser refeita.
-      //
-      // O Moloni fica como nome. O ficheiro que chegou tem as letras a branco,
-      // é a versão para fundo escuro, e nesta tira branca só se via a flor.
-      // Quando houver a versão para fundo claro, é acrescentar o `logo`.
-      tira: {
-        texto: 'Fazemos integrações com',
-        ferramentas: [
-          { id: 'gmail', nome: 'Gmail', logo: '/logos/gmail.svg' },
-          { id: 'outlook', nome: 'Outlook', logo: '/logos/outlook.svg' },
-          { id: 'excel', nome: 'Excel', logo: '/logos/excel.svg' },
-          { id: 'google-sheets', nome: 'Google Sheets', logo: '/logos/google-sheets.svg' },
-          { id: 'primavera', nome: 'Cegid Primavera', logo: '/logos/cegid.svg' },
-          { id: 'moloni', nome: 'Moloni' },
-          { id: 'invoicexpress', nome: 'InvoiceXpress', logo: '/logos/invoicexpress.png' },
-          { id: 'shopify', nome: 'Shopify', logo: '/logos/shopify.svg' },
-          { id: 'woocommerce', nome: 'WooCommerce', logo: '/logos/woocommerce.svg' },
-        ],
       },
     },
     process: {
@@ -404,6 +229,36 @@ const translations = {
           question: 'A avaliação é gratuita?',
           answer: 'Sim, a avaliação é [totalmente gratuita e sem compromisso]. Nela, analisamos as suas necessidades, apresentamos possíveis soluções e respondemos a todas as suas questões. A proposta que sai dela também não tem custo: só paga se aceitar avançar. Pode agendar a avaliação através do nosso formulário de contacto.',
         },
+        // As da NexuFood, aprovadas pelo Rui a 19/12/2026. Só dizem o que está
+        // na página da NexuFood ou o que ele confirmou.
+        {
+          question: 'O que é a NexuFood?',
+          answer: 'É a [app da Nexugal para restaurantes]. Tem opções como menu digital e dinâmico, com vídeos dos pratos, pedidos direto para a cozinha, reservas online, ligação à equipa do restaurante e contacto com os clientes, para fidelizações e ofertas promocionais.',
+        },
+        {
+          question: 'Como é que o cliente abre o menu?',
+          answer: 'Lê o QR code ou encosta o telemóvel ao NFC da mesa, e o menu abre no telemóvel, [sem instalar nada].',
+        },
+        {
+          question: 'Em que línguas está o menu?',
+          answer: 'Nas línguas que o restaurante quiser.',
+        },
+        {
+          question: 'O menu pode ter o visual do meu restaurante?',
+          answer: 'Sim. [Cada restaurante tem o seu visual]. O menu é digital e dinâmico, com vídeos dos pratos.',
+        },
+        {
+          question: 'O cliente pode chamar o empregado pela app?',
+          answer: 'Sim. A app tem o botão "Chamar empregado", e a equipa do restaurante [recebe o aviso na hora].',
+        },
+        {
+          question: 'Como chegam os pedidos à cozinha?',
+          answer: 'Os pedidos vão [direto para a cozinha], e a equipa do restaurante recebe os avisos na hora.',
+        },
+        {
+          question: 'Quanto custa a NexuFood?',
+          answer: 'A partir de [19,95 € + IVA por mês]. O que está incluído depende do plano.',
+        },
       ],
     },
     cta: {
@@ -493,196 +348,58 @@ const translations = {
       contactar: 'Contact us',
     },
     topo: {
-      titulo: 'Process automation for businesses.',
-      segunda: 'Our focus: ',
-      foco: 'restaurants.',
+      titulo: '[Restaurants go\u00A0digital], only\u00A0with\u00A0Nexugal',
       frase: 'For restaurants we created NexuFood, the app that helps you build loyalty, serve better and sell more.',
       botao: 'Discover NexuFood',
       ligacao: 'Other services',
       fotografia: 'A hand holding a phone with the NexuFood app open, at a restaurant table.',
     },
     flutuante: 'Talk to us',
-    // SEM USO desde 16/12/2026 (ver o mesmo bloco em português)
-    hero: {
-      title_line1: 'Process automation',
-      title_line2_start: 'for ',
-      title_line2_highlight: 'businesses',
-      subtitle: ['Your business on autopilot.'],
-      cta: 'Talk to us',
-      ctaSecundario: 'See examples',
-      esquema: {
-        descricao: 'Four sources of information, email, Excel, your ERP and WhatsApp, come together in one place and produce a weekly summary.',
-        // Same order as the summary lines below. The order is what pairs each
-        // source with its result, so the two lists move together or not at all.
-        origens: [
-          { id: 'email', nome: 'Email' },
-          { id: 'excel', nome: 'Excel' },
-          { id: 'erp', nome: 'Your ERP' },
-          { id: 'whatsapp', nome: 'WhatsApp' },
-        ],
-        resumo: {
-          titulo: 'Your Monday summary',
-          entrega: 'arrives by email at 7:30',
-          linhas: [
-            { texto: '47 invoices posted, 2 to review' },
-            {
-              texto: '3 items out of stock',
-              nota: 'supplier alerted on *Sep 8*, no reply for *2 days*',
-            },
-            { texto: '€18,420 sold, €6,310 outstanding' },
-            { texto: '20 requests answered,', destaque: '3 waiting on you' },
-          ],
-          rodape: 'schedule this summary to suit you',
-        },
-      },
-    },
-    // SEM USO desde 16/12/2026 (ver o mesmo bloco em português)
-    video: {
-      // O vídeo e a capa em inglês (17/10/2026). `mostrar: false` esconde-o.
-      mostrar: true,
-      aria: 'Watch the Nexugal video',
-      rotuloVideo: 'Nexugal video',
-      aumentar: 'Watch the video full size',
-      fechar: 'Close the video',
-      reproduzir: 'Play',
-      pausar: 'Pause',
-      ligarSom: 'Unmute',
-      desligarSom: 'Mute',
-      volume: 'Volume',
-      tempo: 'Video time',
-      aCarregar: 'Loading',
-      de: 'of',
-      versoes: {
-        vertical: { ficheiro: '/video/nexugal-video-en.mp4', capa: '/video/nexugal-video-poster-en.jpg', largura: 720, altura: 1280 },
-        larga: { ficheiro: '/video/nexugal-video-en-3x2.mp4', capa: '/video/nexugal-video-poster-en-3x2.jpg', largura: 1440, altura: 960 },
-      },
-    },
     exemplos: {
-      rotulo: 'EXAMPLES',
-      titulo: 'This is what we do, in practice',
       subtitulo: 'Some examples of what we do.',
       tituloOutros: 'Other services',
-      indiceTitulo: 'Jump to',
       nexufood: {
-        indice: 'Restaurants',
-        novo: 'New',
         rotulo: 'RESTAURANTS',
         texto: 'NexuFood, a Nexugal product.',
         botao: 'Discover NexuFood',
-        imagem: 'A restaurant menu in NexuFood, on a phone.',
-        fotografia: 'A phone with the NexuFood app open, at an outdoor table with clams, bread and beer.',
       },
       blocos: [
         {
           id: 'exemplo-faturacao',
-          visual: 'papel',
           indice: 'Accounting and invoicing',
           rotulo: 'ACCOUNTING AND INVOICING',
           fotografia: 'A person checking paper invoices, with a calculator and a laptop on the table.',
           dor: 'Someone spends two mornings a month entering supplier invoices.',
           explicacao: 'They arrive by email, by WhatsApp and on paper. They start being read and turned into data on their own, and whatever really needs a human eye ends up on a short list.',
-          arte: {
-            descricao: 'A stack of paper invoices turns into a table of data that is already filled in.',
-            papelEtiqueta: 'INVOICE',
-            papelLegenda: 'It does not matter how it arrives, as a PDF, on paper or in a photo.',
-            colunas: ['SUPPLIER', 'DOC', 'AMOUNT'],
-            linhas: [
-              { fornecedor: 'Malhas do Ave', doc: 'FT 1184', valor: '1 240,00' },
-              { fornecedor: 'Tintex', doc: 'FT A/9042', valor: '418,60' },
-              { fornecedor: 'Fios e Cores', doc: 'FT 331', valor: '96,40' },
-            ],
-            porPreencher: 2,
-            resumo: { total: '214', totalTexto: 'invoices entered on their own in September,', rever: '3', reverTexto: 'needed you' },
-          },
         },
         {
           id: 'exemplo-pedidos',
-          visual: 'conversa',
           indice: 'Customer requests',
           rotulo: 'CUSTOMER REQUESTS',
           fotografia: 'A person reading messages on a phone at a shop counter, next to packed orders.',
           dor: 'The same five questions every day, and orders written down on a piece of paper.',
           explicacao: 'What arrives by email, by WhatsApp and through the form is read, matched against the order, and the reply is written and waiting for one click. Nothing goes out without someone approving it.',
-          arte: {
-            descricao: 'A customer question and the reply already written, next to what the day brought in.',
-            pergunta: 'Good afternoon, my order 4471 still has not arrived.',
-            perguntaOrigem: 'customer, WhatsApp, 14:02',
-            resposta: 'It left the warehouse yesterday at 17:20, delivery expected tomorrow, the 10th.',
-            contadores: [
-              { numero: '34', legenda: 'messages handled today' },
-              { numero: '0', legenda: 'calls answered', realce: true },
-            ],
-            nota: '5 waiting on you',
-          },
         },
         {
           id: 'exemplo-stock',
-          visual: 'discordancia',
           indice: 'Stock and purchasing',
           rotulo: 'STOCK AND PURCHASING',
           fotografia: 'A person checking boxes on warehouse shelves, with a tablet in hand.',
           dor: 'The stock in the system says one thing and the warehouse says another.',
           explicacao: 'The ERP, the shop and the carrier portal start talking to each other. Differences show up on a list in the morning, instead of showing up to the customer at delivery time.',
-          arte: {
-            descricao: 'The same product with two different numbers, one in the system and one in the shop and warehouse, and the result of the morning check.',
-            // O \u200B é um ponto de quebra invisível: lê-se "IN THE
-            // SHOP/WAREHOUSE", mas a linha pode partir depois da barra. Sem
-            // ele, o browser não parte ali, e a partir de 1280px
-            // "SHOP/WAREHOUSE" saía 6px da coluna do número.
-            colunas: ['IN THE SYSTEM', 'IN THE SHOP/\u200BWAREHOUSE'],
-            artigo: 'Belts',
-            numeros: ['19', '12'],
-            consequencia: 'Seven customers were about to buy something that does not exist.',
-            cartao: {
-              titulo: 'Today, 6:05',
-              linhas: [
-                { numero: '5 487', texto: 'references checked', proprioBloco: true },
-                { numero: '9', texto: 'corrected on their own' },
-                { numero: '3', texto: 'need a decision', destaque: true },
-              ],
-            },
-          },
         },
         {
           id: 'exemplo-numeros',
-          visual: 'margem',
           indice: 'Business numbers',
           rotulo: 'BUSINESS NUMBERS',
           fotografia: 'A person looking at charts on a laptop, at a table by the window.',
           dor: 'You only know whether the month went well once the accountant closes the books.',
           explicacao: 'The numbers scattered across four systems come together in one place and arrive by email on Monday morning. Nobody rebuilds spreadsheets at the end of the month.',
-          arte: {
-            descricao: 'Margin per product in week 37: four products above zero and one below.',
-            titulo: 'MARGIN PER PRODUCT, WEEK 37',
-            zero: '0%',
-            barras: [
-              { nome: 'Filters', valor: 38, etiqueta: '38%' },
-              { nome: 'Belts', valor: 31, etiqueta: '31%' },
-              { nome: 'Batteries', valor: 22, etiqueta: '22%' },
-              { nome: 'Gaskets', valor: 9, etiqueta: '9%' },
-              { nome: 'Oils', valor: -7, etiqueta: '-7%' },
-            ],
-            remate: 'One product losing money, and nobody knew.',
-          },
         },
       ],
       convite: {
         frase: 'Do you have tasks that repeat every week and eat up someone\'s time? Tell us which one. There is often a way to win that time back.',
         botao: 'Get in touch',
-      },
-      tira: {
-        texto: 'We integrate with',
-        ferramentas: [
-          { id: 'gmail', nome: 'Gmail', logo: '/logos/gmail.svg' },
-          { id: 'outlook', nome: 'Outlook', logo: '/logos/outlook.svg' },
-          { id: 'excel', nome: 'Excel', logo: '/logos/excel.svg' },
-          { id: 'google-sheets', nome: 'Google Sheets', logo: '/logos/google-sheets.svg' },
-          { id: 'primavera', nome: 'Cegid Primavera', logo: '/logos/cegid.svg' },
-          { id: 'moloni', nome: 'Moloni' },
-          { id: 'invoicexpress', nome: 'InvoiceXpress', logo: '/logos/invoicexpress.png' },
-          { id: 'shopify', nome: 'Shopify', logo: '/logos/shopify.svg' },
-          { id: 'woocommerce', nome: 'WooCommerce', logo: '/logos/woocommerce.svg' },
-        ],
       },
     },
     process: {
@@ -810,6 +527,35 @@ const translations = {
         {
           question: 'Is the assessment free?',
           answer: 'Yes, the assessment is [completely free and with no obligation]. In it, we analyze your needs, present possible solutions and answer all your questions. The proposal that comes out of it is also free: you only pay if you agree to go ahead. You can schedule the assessment through our contact form.',
+        },
+        {
+          question: 'What is NexuFood?',
+          answer: 'NexuFood is [Nexugal\'s app for restaurants]. It has options such as a digital, dynamic menu with videos of the dishes, orders straight to the kitchen, online reservations, a connection to the restaurant team and a way to reach your customers, with loyalty and promotional offers.',
+        },
+        {
+          question: 'How do customers open the menu?',
+          answer: 'They scan the QR code or hold their phone to the NFC tag on the table, and the menu opens on the phone, [with nothing to install].',
+        },
+        {
+          question: 'What languages is the menu in?',
+          answer: 'Any languages the restaurant wants.',
+        },
+        {
+          question: 'Can the menu have my restaurant\'s own look?',
+          answer: 'Yes. [Every restaurant has its own look]. The menu is digital and dynamic, with videos of the dishes.',
+        },
+        {
+          question: 'Can customers call the waiter from the app?',
+          // "Call waiter" é o que o botão diz na app, em inglês
+          answer: 'Yes. The app has a "Call waiter" button, and the restaurant team [gets the alert right away].',
+        },
+        {
+          question: 'How do orders reach the kitchen?',
+          answer: 'Orders go [straight to the kitchen], and the restaurant team gets alerts as they happen.',
+        },
+        {
+          question: 'How much does NexuFood cost?',
+          answer: 'From [€19.95 + VAT per month]. What is included depends on the plan.',
         },
       ],
     },

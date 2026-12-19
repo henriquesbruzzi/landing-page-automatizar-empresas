@@ -9,7 +9,7 @@ import Footer from '../components/Footer';
  *
  * Entre 02/10 e 16/12/2026 foi uma coluna da secção "Como trabalhamos", na
  * página inicial. Quem chega por uma ligação desse tempo (/#sobre, /us#sobre)
- * vem cá parar pelo useSobreAntigo.
+ * vem cá parar pelo useSeccoesAntigas.
  *
  * Vem já desenhada no HTML (scripts/pre-renderizar.js): o primeiro desenho não
  * pode depender do ecrã nem do que está guardado no browser (CLAUDE.md, 7.4).
