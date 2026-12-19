@@ -47,6 +47,10 @@ Estado a 17/12/2026, no `main`. O que cada peça faz, e porquê, está na secç�
     moldura do telemóvel, a etiqueta "Novo" e o botão vermelho; desde 04/12, 7.42)
   - `SEO` (título, descrição, canonical e JSON-LD de cada página), `Entrada`
     (invólucro que hoje não anima nada, ver 7.4)
+  - `VideoDoPrato` (o vídeo do prato, da página da NexuFood e dos designs em
+    teste, desde 19/12, 7.49)
+- `src/designs/`: **os quatro designs da página inicial em teste**, desde 19/12
+  (7.49). Só existe no ramo `rui/quatro-designs`
 - `src/pages/`: `PrivacyPolicyPage`, `AdminLoginPage`, `AdminLeadsPage`.
   Desde 21/09 (no ramo `rui/velocidade`) a política de privacidade e as duas do
   admin vêm em ficheiros à parte, só quando são abertas (7.11). A `SobrePage`
@@ -5226,8 +5230,8 @@ PR #48, junto ao `main` no `c71722a` e **publicado a 17/12, às 00h22** (secçã
 `PROMPT-pagina-inicial.md` do `nexugal-pagina-inicial-v3.zip` (na pasta dele,
 `C:\Users\ruipe\Desktop\Nexugal\Nexufood`). O topo foi escolhido por ele, num
 esboço; o desenho do resto da página é proposta do Claude. O Rui autorizou juntar
-e publicar enquanto dormia, com uma lista de condições. **Falta ele dizer se
-aprova.**
+e publicar enquanto dormia, com uma lista de condições. **Fica no ar tal como
+está até ele escolher um dos quatro designs de 19/12 (7.49).**
 
 #### As decisões do Rui (substituem as de 7.1, 7.3, 7.28 e 7.43)
 
@@ -5343,3 +5347,127 @@ do rodapé) e o `video/nexufood-prato.mp4` (página da NexuFood).
 exemplos; o vídeo de 7.28; as entradas da NexuFood na página inicial de 7.42; a
 faixa preta de 7.43 (uma página com este cabeçalho volta a precisar de 80px em
 cima, e não de 116); e a linha do tempo do "Como trabalhamos" de 7.18 e 7.46.
+
+### 7.49 Quatro designs da página inicial, para o Rui escolher (19/12/2026)
+
+Ramo `rui/quatro-designs`, feito a partir do `main` no `2811ba5`. **Nada disto se
+junta ao `main` nem se publica sem o OK expresso do Rui.** A página publicada a
+17/12 (7.48) fica no ar até ele escolher.
+
+#### As decisões do Rui
+
+- **Botão flutuante só onde o "Contactar" do menu não está à vista**: até
+  1023px, que é onde há menu de telemóvel.
+- **O FAQ do menu abre a página `/faq`** (EN `/us/faq`), como já fazia o do
+  rodapé. **A secção "Dúvidas Frequentes" sai da página inicial.**
+- **Volta a frase "Tem tarefas que se repetem todas as semanas..."** com o botão
+  "Entre em contacto", logo a seguir aos outros serviços. O título "Isto é o que
+  fazemos, em concreto" e os atalhos "Saltar para" ficam de fora.
+- **A fotografia da esplanada sai**, porque repete o telemóvel do topo. Os
+  ficheiros dela não se apagam.
+- **O bloco dos restaurantes tem duas versões:** "Vídeo e estilos" (o telemóvel
+  com o vídeo do prato e 2 ou 3 ecrãs dos estilos de menu) e "Sem imagem" (só o
+  rótulo, o título, a frase e o botão).
+- **Quatro designs, do topo ao rodapé, inspirados no menudigital.pt.** O topo, o
+  menu e o rodapé são iguais nos quatro. Só design: os textos são os que já
+  havia. Nada de legendas, ícones, selos ou imagens novas, nem do rosa, do
+  laranja e da letra com serifas deles. Números de ordem só se o design os pedir.
+- **As sombras leves passam a ser permitidas.**
+
+#### O que está feito
+
+- **As páginas:** `/design-1` a `/design-4` e `/us/design-1` a `/us/design-4`,
+  com `noindex` na página e no `vercel.json`, e fora do `sitemap.xml`.
+- **A barra de teste**, fixa no fundo, troca a versão do bloco dos restaurantes e
+  leva ao bloco. A versão fica no endereço (`?restaurantes=sem-imagem`), e a
+  bandeira mantém o design e a versão. A barra está só em português.
+- **`src/designs/`:** `PaginaDeTeste.js` (a casca e a barra), `pecas.js` (o que os
+  quatro partilham) e um ficheiro por design:
+
+| Design | No computador | No telemóvel |
+|---|---|---|
+| 1, cartões | fotografia em cima e número, dois por linha | filas que se arrastam com o dedo, com o cartão seguinte a espreitar |
+| 2, blocos alternados | fotografia grande e o texto em caixinhas brancas, a trocar de lado | a fotografia encosta a uma margem do ecrã, ora à esquerda ora à direita, e a caixinha sobe para cima dela |
+| 3, mosaico | fotografias de tamanhos diferentes, ligadas às caixas pelo número | o mosaico é o menu: toca-se numa fotografia e abre o texto dela. Os passos funcionam igual, com os números |
+| 4, meio a meio | cartões divididos, dois por linha, em xadrez | o título de um lado e a fotografia do outro, com o texto por baixo |
+
+- **A página inicial (`/`) do ramo não mudou**, fora o menu e o botão flutuante:
+  a frase que volta e a saída da FAQ estão só nos designs.
+
+#### Armadilhas
+
+- **No design 3, no telemóvel, três dos quatro textos estão fechados.** As
+  ligações do rodapé (`#exemplo-stock`) abrem o texto certo, com um efeito no
+  `OutrosServicos` dele. Continuam todos no HTML.
+- **`overflow-x-clip`, e não `hidden`**, no invólucro da página: com `hidden`, o
+  título que fica preso ao descer (design 2) deixa de prender.
+- **`--barra-de-teste`** é a altura da barra. O aviso de cookies e o botão
+  flutuante somam-na ao fundo, com 0 por omissão nas outras páginas.
+- **`Texto`** (em `pecas.js`) não deixa partir no hífen as palavras como
+  "conte-nos". Passar por ele qualquer frase nova.
+
+#### À espera do Rui
+
+PR #50, em rascunho. Pré-visualização (pede a sessão da Vercel):
+`https://nexusgal-laddingpage-ojw4eako1-nexugal.vercel.app/design-1`.
+
+- **Qual dos quatro designs, e qual das duas versões.**
+- **A descrição nova para o Google e o WhatsApp.** Se aprovar, muda a `DESCRICAO`
+  no `SEO.js` (PT e EN), as três etiquetas do `public/index.html` e o
+  `manifest.json`:
+  - PT: "Automação de processos para empresas, com foco nos restaurantes. Criámos a
+    NexuFood, a app que ajuda a fidelizar clientes, a servir melhor e a faturar
+    mais."
+  - EN: "Process automation for businesses, with a focus on restaurants. We created
+    NexuFood, the app that helps you build loyalty, serve better and sell more."
+- **Quatro perguntas novas para a FAQ** (`faq.items`, PT e EN), só com o que está na
+  página da NexuFood:
+  - "O que é a NexuFood?" / "É a app da Nexugal para restaurantes. Tem opções como
+    menu digital e dinâmico, com vídeos dos pratos, pedidos direto para a cozinha,
+    reservas online, ligação à equipa do restaurante e contacto com os clientes,
+    para fidelizações e ofertas promocionais."
+  - "Como chegam os pedidos à cozinha?" / "Os pedidos vão direto para a cozinha, e
+    a equipa do restaurante recebe os avisos na hora."
+  - "O menu pode ter o visual do meu restaurante?" / "Sim. Cada restaurante tem o
+    seu visual. O menu é digital e dinâmico, com vídeos dos pratos."
+  - "Quanto custa a NexuFood?" / "A partir de 19,95 € + IVA por mês. O que está
+    incluído depende do plano."
+  - EN: "What is NexuFood?" / "NexuFood is Nexugal's app for restaurants. It has
+    options such as a digital, dynamic menu with videos of the dishes, orders
+    straight to the kitchen, online reservations, a connection to the restaurant
+    team and a way to reach your customers, with loyalty and promotional offers."
+  - EN: "How do orders reach the kitchen?" / "Orders go straight to the kitchen, and
+    the restaurant team gets alerts as they happen."
+  - EN: "Can the menu have my restaurant's own look?" / "Yes. Every restaurant has
+    its own look. The menu is digital and dynamic, with videos of the dishes."
+  - EN: "How much does NexuFood cost?" / "From €19.95 + VAT per month. What is
+    included depends on the plan."
+
+#### Quando ele escolher
+
+1. O design escolhido passa para o `Layout` do `App.js`, no lugar de
+   `Restaurantes`, `OutrosServicos`, `Integracoes`, `Process`,
+   `PerguntasFrequentes` e `CallToAction`, só com a versão escolhida dos
+   restaurantes.
+2. Saem os outros três, a `PaginaDeTeste.js`, as rotas, os endereços do
+   `useAncora.js` e do `LanguageContext.js`, os cabeçalhos do `vercel.json` e a
+   `--barra-de-teste`.
+3. O `/#faq` deixa de ter secção na página inicial: levar quem lá chegue à `/faq`,
+   como o `useSobreAntigo.js` faz com o `/#sobre`.
+4. A `/` é desenhada em Node no build: refazer o teste de hidratação (7.32).
+5. Perguntar-lhe se os componentes antigos se apagam.
+
+#### Verificado em local
+
+- `CI=true npm run build` com `Compiled successfully.` e teste de contraste, 49 de
+  49 (13 pares novos).
+- Os quatro designs, em PT e EN e com as duas versões, em 18 larguras de 320 a
+  2560px (as cinco pedidas incluídas): sem scroll para o lado, nenhum texto cortado,
+  sobreposto ou fora da caixa, telemóveis inteiros, fotografias carregadas e consola
+  limpa. Auditoria de contraste de 7.5 sem falhas: o mais justo é o "andar sozinho"
+  sobre o neve (3,07, para um mínimo de 3).
+- Um percurso em cada um, no computador e no telemóvel: menu, rodapé, âncoras,
+  bandeira, barra, botões, aviso de cookies acima da barra, botão flutuante sem
+  tapar os telemóveis, vídeo a tocar sem som, e os seletores do design 3.
+- `/`, `/us`, `/nexufood`, `/us/nexufood` e `/faq` medidas peça a peça contra o site
+  publicado, a 375, 768 e 1440px: iguais.

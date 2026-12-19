@@ -201,4 +201,34 @@ describe('contraste da página inicial nova', () => {
   });
 });
 
+/* Os quatro designs em teste (src/designs): os fundos que a página inicial
+   ainda não tinha. O fundo geral é o neve, e os cartões são brancos. */
+const CLARO_15 = sobrepor(COR.azulClaro, 0.15, COR.neve);
+const CLARO_20 = sobrepor(COR.azulClaro, 0.2, COR.branco);
+const CLARO_25 = sobrepor(COR.azulClaro, 0.25, COR.neve);
+
+const PARES_DESIGNS = [
+  { onde: 'restaurantes, rótulo (nf-escuro sobre neve)', fg: COR.nfEscuro, bg: COR.neve, minimo: 4.5 },
+  { onde: 'restaurantes, rótulo (nf-escuro sobre branco)', fg: COR.nfEscuro, bg: COR.branco, minimo: 4.5 },
+  { onde: 'design 3, frase dos restaurantes (texto sobre creme)', fg: COR.texto, bg: COR.nfCreme, minimo: 4.5 },
+  { onde: 'design 4, rótulo dos restaurantes (creme sobre nf-preto)', fg: COR.nfCreme, bg: COR.nfPreto, minimo: 4.5 },
+  { onde: 'design 4, título dos restaurantes (branco sobre nf-preto)', fg: COR.branco, bg: COR.nfPreto, minimo: 3 },
+  { onde: 'títulos (azul-profundo sobre neve)', fg: COR.azulProfundo, bg: COR.neve, minimo: 3 },
+  { onde: 'design 2, integrações (suave sobre neve)', fg: COR.suave, bg: COR.neve, minimo: 4.5 },
+  { onde: 'design 2, convite (azul-profundo sobre azul claro)', fg: COR.azulProfundo, bg: CLARO_15, minimo: 4.5 },
+  { onde: 'design 3, integrações (azul-profundo sobre azul claro)', fg: COR.azulProfundo, bg: CLARO_25, minimo: 4.5 },
+  { onde: 'design 3, nota do convite final (texto sobre azul claro)', fg: COR.texto, bg: CLARO_25, minimo: 4.5 },
+  { onde: 'design 4, números dos passos (azul-medio sobre azul claro)', fg: COR.azulMedio, bg: CLARO_20, minimo: 4.5 },
+  { onde: 'designs 3 e 4, rótulo e título (branco sobre azul-profundo)', fg: COR.branco, bg: COR.azulProfundo, minimo: 4.5 },
+  { onde: 'designs 3 e 4, destaque do título (azul-claro sobre azul-profundo)', fg: COR.azulClaro, bg: COR.azulProfundo, minimo: 3 },
+];
+
+describe('contraste dos quatro designs em teste', () => {
+  PARES_DESIGNS.forEach(({ onde, fg, bg, minimo }) => {
+    test(`${onde} cumpre ${minimo}:1`, () => {
+      expect(Number(contraste(fg, bg).toFixed(2))).toBeGreaterThanOrEqual(minimo);
+    });
+  });
+});
+
 module.exports = { contraste, luminancia, sobrepor, COR };

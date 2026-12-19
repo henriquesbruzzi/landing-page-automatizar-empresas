@@ -28,6 +28,12 @@ const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'));
 const AdminLeadsPage = lazy(() => import('./pages/AdminLeadsPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 
+// Os quatro designs da página inicial, de 19/12/2026, para o Rui escolher um:
+// /design-1 a /design-4 e /us/design-1 a /us/design-4. Saem todos quando o
+// escolhido passar para a página inicial (Layout, mais abaixo).
+const PaginaDeTeste = lazy(() => import('./designs/PaginaDeTeste'));
+const DESIGNS = [1, 2, 3, 4];
+
 // Enquanto o ficheiro da página chega, fica o branco da página.
 function APedido({ children }) {
   return <Suspense fallback={null}>{children}</Suspense>;
@@ -179,6 +185,21 @@ function App() {
             </>
           }
         />
+
+        {/* Páginas de teste dos designs */}
+        {DESIGNS.flatMap((numero) =>
+          ['/design-', '/us/design-'].map((base) => (
+            <Route
+              key={base + numero}
+              path={base + numero}
+              element={
+                <APedido>
+                  <PaginaDeTeste numero={numero} />
+                </APedido>
+              }
+            />
+          ))
+        )}
 
         {/* Admin — Login */}
         <Route
