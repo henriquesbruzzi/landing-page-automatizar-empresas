@@ -554,6 +554,17 @@ comandos vão um por linha. Ver 7.5.
     `npx vercel rollback dpl_C6vQ8v5GWpzGMmtVhEusvrLATYh6 --yes`. Isso repõe a
     página de 17/12 inteira, com o título e a descrição antigos; depois, ler o
     ponto do rollback, logo abaixo.
+  - **A 27/12/2026, às 16h16 (Lisboa), o Claude publicou o `main` com o PR #52**
+    (o merge `d92fb61`: o preço da NexuFood a 24,95 €, 7.52), com `npx vercel
+    --prod --yes`, autorizado pelo Rui ("Publica"): deployment
+    `dpl_7Y5i38CQtPZaFiW83aRpSHpKdfbg`, em
+    `https://nexusgal-laddingpage-6vaqngxb0-nexugal.vercel.app`. O site serve o
+    `main.b3f68d77.js`. **Passou à primeira** (confirmado com `npx vercel
+    inspect`: `target production` e o www.nexugal.com e o nexugal.com nos
+    `Aliases`). A publicação anterior era a `dpl_ASfp2ryL5ecUCT6piNid5gAszTUn`
+    (a do PR #50, commit `f7df723`). Para voltar a ela, na pasta principal:
+    `npx vercel rollback dpl_ASfp2ryL5ecUCT6piNid5gAszTUn --yes`. Isso repõe o
+    preço antigo; depois, ler o ponto do rollback, logo abaixo.
   - **Voltar atrás (rollback): o que é preciso saber**, segundo a documentação da
     Vercel, lida a 06/10:
     - no plano Hobby só se pode voltar à publicação de produção imediatamente
@@ -5469,7 +5480,8 @@ do topo e a parte da fotografia da esplanada; a tira das ferramentas em 7.1 e
 
 ### 7.52 O preço da NexuFood passa a 24,95 € (27/12/2026)
 
-Ramo `rui/preco-nexufood`. Pedido do Rui: de 19,95 € para 24,95 € por mês, mais
+PR #52, junto ao `main` no `d92fb61` e **publicado a 27/12, às 16h16** (secção
+6). Pedido do Rui: de 19,95 € para 24,95 € por mês, mais
 IVA (EN €24.95), sem mudar mais nada nas frases nem no aspeto.
 
 **O preço está agora escrito num só sítio:** `PRECO_NEXUFOOD`, no topo do
@@ -5480,3 +5492,8 @@ escrito em seis sítios. As imagens de partilha não têm preço.
 
 **Fica com o preço antigo:** o ramo `rui/nexufood-dois-ecras` (7.43), que não está
 no site. Se um dia se juntar ao `main`, acertar lá o preço.
+
+**Verificado no site publicado:** as doze páginas públicas respondem 200, e nem o
+HTML delas nem o JavaScript têm o preço antigo. Num browser, a 1280 e a 375px, as
+quatro páginas mostram o preço novo, também nas descrições e nos dados da FAQ
+para o Google, sem erros na consola nem scroll para o lado.
