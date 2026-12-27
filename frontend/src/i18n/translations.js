@@ -1,3 +1,8 @@
+// O preço da NexuFood, por mês e sem IVA. Está escrito só aqui: a página da
+// NexuFood, a resposta da FAQ e a descrição para o Google e as partilhas
+// (SEO.js) vão buscá-lo a este sítio.
+const PRECO_NEXUFOOD = { pt: '24,95 €', en: '€24.95' };
+
 const translations = {
   pt: {
     nav: {
@@ -257,7 +262,7 @@ const translations = {
         },
         {
           question: 'Quanto custa a NexuFood?',
-          answer: 'A partir de [19,95 € + IVA por mês]. O que está incluído depende do plano.',
+          answer: `A partir de [${PRECO_NEXUFOOD.pt} + IVA por mês]. O que está incluído depende do plano.`,
         },
       ],
     },
@@ -296,7 +301,7 @@ const translations = {
         { titulo: 'Reservas', mais: 'online' },
         { titulo: 'Contactar os clientes', mais: 'fidelizações e ofertas promocionais' },
       ],
-      preco: { antes: 'A partir de', valor: '19,95 €', depois: ' + IVA/mês' },
+      preco: { antes: 'A partir de', valor: PRECO_NEXUFOOD.pt, depois: ' + IVA/mês' },
       botao: 'Falar connosco',
       estilos: 'Cada restaurante com o seu visual',
       // Só para leitores de ecrã
@@ -555,7 +560,7 @@ const translations = {
         },
         {
           question: 'How much does NexuFood cost?',
-          answer: 'From [€19.95 + VAT per month]. What is included depends on the plan.',
+          answer: `From [${PRECO_NEXUFOOD.en} + VAT per month]. What is included depends on the plan.`,
         },
       ],
     },
@@ -587,7 +592,7 @@ const translations = {
         { titulo: 'Reservations', mais: 'online' },
         { titulo: 'Reach your customers', mais: 'loyalty and promotional offers' },
       ],
-      preco: { antes: 'From', valor: '€19.95', depois: ' + VAT/month' },
+      preco: { antes: 'From', valor: PRECO_NEXUFOOD.en, depois: ' + VAT/month' },
       botao: 'Talk to us',
       estilos: 'Every restaurant with its own look',
       video: 'A restaurant menu in NexuFood, with the video of a dish playing.',
