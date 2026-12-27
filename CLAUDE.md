@@ -5048,7 +5048,8 @@ NexuFood fica como está até haver as imagens do painel.
   o da página (`nexufood.titulo`), com a segunda frase sem se partir ao meio
   ("faça-os" partia no hífen); saiu o `exemplos.nexufood.titulo`.
 - **Preço:** "A partir de 19,95 € + IVA/mês" (EN "From €19.95 + VAT/month"), em
-  `nexufood.preco.depois` e nas duas descrições do `SEO.js`.
+  `nexufood.preco.depois` e nas duas descrições do `SEO.js`. (O valor mudou a
+  27/12, 7.52.)
 
 **Armadilhas:**
 
@@ -5465,3 +5466,17 @@ continua "Nexugal".
 **O que isto torna velho:** em 7.48, a tabela da página, o FAQ do menu, os textos
 do topo e a parte da fotografia da esplanada; a tira das ferramentas em 7.1 e
 7.2, ponto 4; e o vídeo de 7.28, que saiu do repositório.
+
+### 7.52 O preço da NexuFood passa a 24,95 € (27/12/2026)
+
+Ramo `rui/preco-nexufood`. Pedido do Rui: de 19,95 € para 24,95 € por mês, mais
+IVA (EN €24.95), sem mudar mais nada nas frases nem no aspeto.
+
+**O preço está agora escrito num só sítio:** `PRECO_NEXUFOOD`, no topo do
+`translations.js`, em PT e EN. Vão lá buscá-lo a página da NexuFood (duas vezes),
+a resposta "Quanto custa a NexuFood?" da FAQ (e os dados dela para o Google) e a
+descrição da página para o Google e as partilhas (`SEO.js`). Antes estava
+escrito em seis sítios. As imagens de partilha não têm preço.
+
+**Fica com o preço antigo:** o ramo `rui/nexufood-dois-ecras` (7.43), que não está
+no site. Se um dia se juntar ao `main`, acertar lá o preço.
